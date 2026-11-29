@@ -4,7 +4,7 @@ import type { VideoHeroProps } from './video-hero-types';
 import { getHeroHeightClasses } from '@/utils/heroHeights';
 import HeroBackdrop from './HeroBackdrop';
 import HeroContent from './HeroContent';
-import { HeroHolidayScene } from '@/components/seasonal/HolidaySeason';
+import { HeroHolidayPause, HeroHolidayScene } from '@/components/seasonal/HolidaySeason';
 
 const DesktopVideoHero: React.FC<VideoHeroProps> = ({
   vimeoId,
@@ -50,6 +50,8 @@ const DesktopVideoHero: React.FC<VideoHeroProps> = ({
           isMobile={false}
         />
       </div>
+
+      {seasonal && <HeroHolidayPause />}
 
       <div className="hero-rise pointer-events-none absolute bottom-7 left-1/2 z-20 hidden -translate-x-1/2 lg:block" style={{ '--d': '1400ms' } as React.CSSProperties} aria-hidden="true">
         <div className="scroll-cue" />

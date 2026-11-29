@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96">
+  <!-- Exquisite Dentistry · Christmas 2026: the bow tails (one layer of the Christmas Eve bow; stacks with the others in the same frame). -->
+  <defs><linearGradient id="t" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9b977"/>
+      <stop offset="0.55" stop-color="#b08843"/>
+      <stop offset="1" stop-color="#e9d08f"/>
+    </linearGradient></defs>
+  <path d="M55 44c-5 12-12 26-24 44l8.5-1.8 4.7 7.8C53 78 58.5 62 61.5 47z" fill="url(#t)"/>
+  <path d="M65 44c5 12 12 26 24 44l-8.5-1.8-4.7 7.8C67 78 61.5 62 58.5 47z" fill="url(#t)"/>
+  <path d="M57.5 48c-3.6 11-8.4 22.5-16.5 36" fill="none" stroke="#fff3cf" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M62.5 48c3.6 11 8.4 22.5 16.5 36" fill="none" stroke="#5f431a" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

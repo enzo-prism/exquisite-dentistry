@@ -82,9 +82,14 @@ test('reduced motion keeps the decorations but plays no seasonal motion', async 
 
 for (const viewport of [
   { width: 320, height: 568 },
+  { width: 360, height: 780 },
   { width: 375, height: 812 },
+  { width: 390, height: 844 },
+  { width: 430, height: 932 },
   { width: 768, height: 1024 },
+  { width: 1024, height: 768 },
   { width: 1440, height: 900 },
+  { width: 1920, height: 1080 },
 ]) {
   test(`hero decorations stay clear of copy and actions at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
@@ -102,8 +107,8 @@ for (const viewport of [
         const style = getComputedStyle(element);
         return style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) > 0;
       };
-      // Ornaments, bow and stars by their boxes.
-      const art = [...hero.querySelectorAll('.ex-hero-scene .ex-bow, .ex-hero-scene .ex-hang .ex-art, .ex-hero-scene .ex-spark')]
+      // Ornaments, bow, stars, tap targets and the pause button by their boxes.
+      const art = [...hero.querySelectorAll('.ex-hero-scene .ex-bow, .ex-hero-scene .ex-hang .ex-art, .ex-hero-scene .ex-spark, .ex-hero-scene .ex-hit, .ex-pause')]
         .filter(shown)
         .map((element) => rect(element.getBoundingClientRect()))
         .filter((box) => box.width > 0);
@@ -120,7 +125,7 @@ for (const viewport of [
       // Copy by its rendered line boxes; actions by their full boxes.
       const copy: Array<ReturnType<typeof rect>> = [];
       for (const element of hero.querySelectorAll('h1, p, a, button, .ex-greeting__script')) {
-        if (!shown(element) || element.closest('.ex-hero-scene')) continue;
+        if (!shown(element) || element.closest('.ex-hero-scene') || element.matches('.ex-pause')) continue;
         if (element.matches('a, button')) {
           copy.push(rect(element.getBoundingClientRect()));
           continue;
@@ -151,3 +156,71 @@ for (const viewport of [
     expect(overflow).toBeLessThanOrEqual(0);
   });
 }
+
+test('the pause control stops the looping ambience and remembers the choice', async ({ page }) => {
+  await preparePage(page, IN_SEASON);
+  await page.goto('/');
+  const pause = page.getByRole('button', { name: 'Pause holiday animations' });
+  await expect(pause).toBeVisible();
+  await expect(pause).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.ex-amb .ex-mote').first()).toBeAttached();
+  const playState = () =>
+    page.evaluate(() => getComputedStyle(document.querySelector('.ex-amb .ex-mote')!).animationPlayState);
+  expect(await playState()).toBe('running');
+
+  await pause.click();
+  await expect(pause).toHaveAttribute('aria-pressed', 'true');
+  expect(await playState()).toBe('paused');
+  expect(await page.evaluate(() => localStorage.getItem('ex-season-paused'))).toBe('1');
+
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Pause holiday animations' })).toHaveAttribute('aria-pressed', 'true');
+  expect(await playState()).toBe('paused');
+});
+
+test('reduced motion hides the pause control and runs no loops', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await preparePage(page, IN_SEASON);
+  await page.goto('/');
+  await expect(page.locator('.ex-hero-scene .ex-bow')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Pause holiday animations' })).toBeHidden();
+  await expect(page.locator('.ex-amb')).toHaveCount(0);
+});
+
+test('the greeting follows the phase: Christmas Eve and New Year', async ({ page }) => {
+  await preparePage(page, new Date('2026-12-24T20:00:00Z'));
+  await page.goto('/');
+  await expect(page.locator('.ex-greeting__script:visible')).toHaveText(/^Merry Christmas/);
+  await expect(page.locator('.ex-footer-greeting__script:visible')).toHaveText('Merry Christmas');
+  // The once-per-session Eve bow plays on the first homepage view.
+  await expect(page.locator('.ex-hero-scene[data-moment="eve"]')).toHaveCount(1);
+  await page.reload();
+  await expect(page.locator('.ex-hero-scene[data-moment="eve"]')).toHaveCount(0);
+
+  await page.clock.setFixedTime(new Date('2026-12-27T20:00:00Z'));
+  await page.goto('/');
+  expect(await page.evaluate(() => document.documentElement.getAttribute('data-ex-phase'))).toBe('newyear');
+  await expect(page.locator('.ex-greeting__script:visible')).toHaveText(/^Happy New Year/);
+});
+
+test('the hero reveal waits for the analytics banner, then plays', async ({ page }) => {
+  await page.clock.setFixedTime(IN_SEASON);
+  await page.route('https://player.vimeo.com/**', (route) => route.abort());
+  await page.route('https://files.withcherry.com/**', (route) => route.abort());
+  await page.goto('/');
+  const held = () => page.evaluate(() => document.documentElement.hasAttribute('data-ex-hold'));
+  await expect(page.getByRole('region', { name: 'Analytics preferences' })).toBeVisible();
+  expect(await held()).toBe(true);
+  await page.getByRole('button', { name: 'Decline' }).click();
+  await expect.poll(held).toBe(false);
+});
+
+test('tapping an ornament swings it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await preparePage(page, IN_SEASON);
+  await page.goto('/');
+  await page.waitForTimeout(3_500);
+  const ornament = page.locator('.ex-hero-scene .ex-hang').nth(1);
+  await ornament.locator('.ex-hit').click();
+  await expect(ornament).toHaveAttribute('data-tap', '');
+});

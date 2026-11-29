@@ -1,6 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
-import { activeSeason, goldDustStorageKey, seasonIsOn, seasonalMotionAllowed } from '@/lib/seasonal';
+import {
+  SEASON_PAUSED_ATTRIBUTE,
+  SEASON_PAUSE_KEY,
+  activeSeason,
+  currentSeasonPhase,
+  eveMomentStorageKey,
+  seasonIsOn,
+  seasonalMotionAllowed,
+} from '@/lib/seasonal';
 
 /*
  * Christmas 2026 seasonal layer (champagne, gold foil and black lacquer).
@@ -14,7 +22,33 @@ import { activeSeason, goldDustStorageKey, seasonIsOn, seasonalMotionAllowed } f
  * Styles: src/components/seasonal/seasonal.css (imported from main.tsx —
  * never import CSS from a component; prerender and unit tests load
  * components in plain Node). See docs/SEASONAL_CHRISTMAS_2026.md.
+ *
+ * The head script also sets data-ex-phase (advent / eve / newyear) and
+ * data-ex-daypart (day / dusk / night); CSS keys the greeting, the light
+ * and the ambience off those. Looping ambience (gold dust, the satin's
+ * light) only runs with motion allowed, and the hero's pause button
+ * (data-ex-paused on <html>, remembered in localStorage) stops it.
  */
+
+// SSR-safe layout effect: the prerender renders these components in Node.
+const useClientLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+/** Replays a one-off pointer reaction (data-tap) on `element`. */
+function react(element: Element | null) {
+  if (!element || !seasonalMotionAllowed()) return;
+  element.removeAttribute('data-tap');
+  // Force a style flush so the same animation can start again.
+  void (element as HTMLElement).offsetWidth;
+  element.setAttribute('data-tap', '');
+}
+
+/** Tap (any pointer) or hover (mouse) on a decoration's hit area. */
+const hitHandlers = (target: string) => ({
+  onClick: (event: React.MouseEvent<HTMLElement>) => react(event.currentTarget.closest(target)),
+  onPointerEnter: (event: React.PointerEvent<HTMLElement>) => {
+    if (event.pointerType === 'mouse') react(event.currentTarget.closest(target));
+  },
+});
 
 type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
 
@@ -104,33 +138,104 @@ function Hanging({
           <span className="ex-hang__thread" />
           <span className={`ex-art ex-art--${art}`} />
           {glint && <span className="ex-glint" />}
+          {/* Tap or hover target (≥32px) over the ornament only; never over copy. */}
+          <span className="ex-hit" {...hitHandlers('.ex-hang')} />
         </span>
       </span>
     </span>
   );
 }
 
-// Gold dust for the homepage hero: [left %, top %, size px, delay ms, duration ms, drift px, fall px, star?]
-const DUST: ReadonlyArray<readonly [number, number, number, number, number, number, number, boolean]> = [
-  [8, 10, 3, 900, 3600, 10, 300, false],
-  [14, 22, 2, 1250, 3300, -8, 260, false],
-  [21, 6, 7, 1050, 3700, 14, 340, true],
-  [27, 16, 2.5, 1500, 3200, -12, 240, false],
-  [33, 26, 3, 950, 3800, 6, 380, false],
-  [39, 9, 2, 1350, 3400, -6, 280, false],
-  [45, 19, 8, 1150, 3600, -14, 320, true],
-  [51, 12, 3, 1650, 3100, 10, 230, false],
-  [57, 30, 2, 1000, 3800, -10, 360, false],
-  [62, 8, 3.5, 1400, 3300, 12, 290, false],
-  [68, 21, 2, 1200, 3500, -4, 330, false],
-  [73, 13, 6, 1700, 3100, 8, 250, true],
-  [79, 27, 2.5, 950, 3800, -12, 370, false],
-  [84, 7, 3, 1450, 3400, 6, 300, false],
-  [89, 18, 2, 1100, 3700, -8, 340, false],
-  [94, 11, 3, 1600, 3200, 10, 260, false],
-  [36, 4, 2, 1800, 3000, 4, 220, false],
-  [66, 3, 2.5, 1300, 3500, -6, 310, false],
-];
+type Mote = {
+  layer: 'far' | 'mid' | 'near';
+  star: boolean;
+  /** left %, size px, fall s, delay s (negative: already falling), sway px, sway s, opacity */
+  x: number;
+  size: number;
+  fall: number;
+  delay: number;
+  sway: number;
+  swayFor: number;
+  opacity: number;
+};
+
+/** Deterministic scatter (stable between renders and builds). */
+function scatter(seed: number) {
+  let state = seed;
+  return () => {
+    state = (state * 16807) % 2147483647;
+    return (state - 1) / 2147483646;
+  };
+}
+
+type LayerSpec = { count: number; stars?: number; size: [number, number]; fall: [number, number]; sway: [number, number]; opacity: [number, number] };
+
+function buildMotes(seed: number, layers: Record<Mote['layer'], LayerSpec>): Mote[] {
+  const random = scatter(seed);
+  const between = ([low, high]: [number, number]) => low + (high - low) * random();
+  const motes: Mote[] = [];
+  for (const layer of ['far', 'mid', 'near'] as const) {
+    const spec = layers[layer];
+    for (let index = 0; index < spec.count; index += 1) {
+      const fall = between(spec.fall);
+      motes.push({
+        layer,
+        star: index < (spec.stars ?? 0),
+        // Spread evenly across the region, then jitter, so no clumps.
+        x: Math.round(((index + 0.15 + random() * 0.7) / spec.count) * 1000) / 10,
+        size: Math.round(between(spec.size) * 10) / 10,
+        fall: Math.round(fall * 10) / 10,
+        delay: -Math.round(random() * fall * 10) / 10,
+        sway: Math.round(between(spec.sway)),
+        swayFor: Math.round(between([3.2, 6.4]) * 10) / 10,
+        opacity: Math.round(between(spec.opacity) * 100) / 100,
+      });
+    }
+  }
+  return motes;
+}
+
+// Gold dust in three depths: far (tiny, slow, faint), mid, near (large, soft,
+// faster). Desktop 36 motes over the empty right of the hero; phones 18 in
+// the corner beside the greeting. On 26–31 Dec they rise as champagne.
+const DESKTOP_MOTES = buildMotes(2026, {
+  far: { count: 12, size: [1.4, 2.4], fall: [24, 32], sway: [4, 10], opacity: [0.3, 0.5] },
+  mid: { count: 14, stars: 4, size: [2.6, 4], fall: [16, 22], sway: [8, 16], opacity: [0.6, 0.85] },
+  near: { count: 10, size: [7, 11], fall: [10, 14], sway: [14, 26], opacity: [0.45, 0.65] },
+});
+const PHONE_MOTES = buildMotes(1224, {
+  far: { count: 6, size: [1.2, 2], fall: [9, 12], sway: [3, 6], opacity: [0.35, 0.55] },
+  mid: { count: 7, stars: 2, size: [2.2, 3.4], fall: [6.5, 8.5], sway: [5, 9], opacity: [0.65, 0.9] },
+  near: { count: 5, size: [5, 7.5], fall: [4.5, 6], sway: [7, 12], opacity: [0.45, 0.6] },
+});
+
+/** Looping gold dust (champagne bubbles at New Year). Pausable; static
+ *  visitors (reduced motion, Save-Data) never get it. */
+function AmbientGold({ motes }: { motes: readonly Mote[] }) {
+  return (
+    <div className="ex-amb">
+      {motes.map((mote, index) => (
+        <span
+          key={index}
+          className={cn('ex-mote', `ex-mote--${mote.layer}`, mote.star && 'ex-mote--star')}
+          style={
+            {
+              left: `${mote.x}%`,
+              '--s': `${mote.size}px`,
+              '--t': `${mote.fall}s`,
+              '--d': `${mote.delay}s`,
+              '--a': `${mote.sway}px`,
+              '--ta': `${mote.swayFor}s`,
+              '--o': mote.opacity,
+            } as Vars
+          }
+        >
+          <i />
+        </span>
+      ))}
+    </div>
+  );
+}
 
 // Resting starlight under the swag (desktop): [left %, top %, size px, delay ms]
 const HERO_SPARKS: ReadonlyArray<readonly [number, number, number, number]> = [
@@ -142,31 +247,58 @@ const HERO_SPARKS: ReadonlyArray<readonly [number, number, number, number]> = [
   [86, 108, 6, 2800],
 ];
 
+// Champagne-star burst around the bow on Christmas Eve: [x px, y px, size px]
+const EVE_BURST: ReadonlyArray<readonly [number, number, number]> = [
+  [-46, -14, 9],
+  [-34, 22, 6],
+  [-12, 40, 7],
+  [16, 42, 6],
+  [38, 20, 8],
+  [50, -12, 7],
+  [26, -30, 5],
+  [-22, -30, 5],
+];
+
 /** Desktop swag geometry (viewBox 900×240): where the satin ribbon dips. */
 const SWAG_PATH =
   'M-24 -8C54 66 146 96 215 94C300 92 390 40 470 15C545 42 640 106 725 104C805 102 864 52 928 -10';
 
+/** Phone swag (viewBox 390×96): a shallow dip over the greeting, a deeper
+ *  one in the empty corner beside it where the ornaments hang. */
+const PHONE_SWAG_PATH = 'M-10 1C34 22 74 30 114 29C160 28 200 16 230 6C258 22 290 47 320 47C348 47 374 30 402 -8';
+
 /**
- * The satin ribbon. Desktop scales uniformly with its box. Mobile draws a
- * flatter swag (stretched to a short box) with fixed-width strokes, so it
- * stays in the hero's top padding, clear of the greeting and copy.
+ * The satin ribbon. Desktop scales uniformly with its box. The phone swag
+ * stretches to whatever height the hero's free top band allows (measured,
+ * see usePhoneBand) with fixed-width strokes, so it never reaches the
+ * greeting. `lit` draws only the satin's highlight, for the moving light.
  */
-function RibbonSwag({ idPrefix, flat = false }: { idPrefix: string; flat?: boolean }) {
-  // Stroke widths in viewBox units (desktop) or screen px (flat/mobile), and
-  // vertical offsets in viewBox units for each mode.
-  const w = flat ? [7, 6, 4.8, 0.8, 0.6] : [15, 13, 10.5, 1.5, 1];
-  const dy = flat ? [9, -4.5, 6.5] : [5, -2.4, 3.4];
-  const stroke = flat ? { vectorEffect: 'non-scaling-stroke' as const } : {};
+function RibbonSwag({ idPrefix, phone = false, lit = false }: { idPrefix: string; phone?: boolean; lit?: boolean }) {
+  // Stroke widths (viewBox units on desktop, screen px on phones) and
+  // vertical offsets in viewBox units.
+  const w = phone ? [8, 7, 5.6, 0.9, 0.7] : [15, 13, 10.5, 1.5, 1];
+  const dy = phone ? [5, -2.6, 3.6] : [5, -2.4, 3.4];
+  const path = phone ? PHONE_SWAG_PATH : SWAG_PATH;
+  const width = phone ? 390 : 900;
+  const stroke = phone ? { vectorEffect: 'non-scaling-stroke' as const } : {};
+  const box = {
+    className: 'ex-swag__ribbon',
+    viewBox: phone ? '0 0 390 96' : '0 0 900 240',
+    preserveAspectRatio: phone ? 'none' : undefined,
+    'aria-hidden': true,
+    focusable: false,
+  } as const;
+  if (lit) {
+    return (
+      <svg {...box}>
+        <path d={path} fill="none" stroke="#fffaf0" strokeOpacity="0.85" strokeLinecap="round" strokeWidth={w[2] * 0.82} {...stroke} />
+      </svg>
+    );
+  }
   return (
-    <svg
-      className="ex-swag__ribbon"
-      viewBox="0 0 900 240"
-      preserveAspectRatio={flat ? 'none' : undefined}
-      aria-hidden="true"
-      focusable="false"
-    >
+    <svg {...box}>
       <defs>
-        <linearGradient id={`${idPrefix}-satin`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="0">
+        <linearGradient id={`${idPrefix}-satin`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={width} y2="0">
           <stop offset="0" stopColor="#8a6a33" />
           <stop offset="0.1" stopColor="#e9d29c" />
           <stop offset="0.17" stopColor="#fff1cc" />
@@ -179,55 +311,210 @@ function RibbonSwag({ idPrefix, flat = false }: { idPrefix: string; flat?: boole
           <stop offset="1" stopColor="#8a6a33" />
         </linearGradient>
       </defs>
-      <path d={SWAG_PATH} fill="none" stroke="#000" strokeOpacity="0.35" strokeWidth={w[0]} transform={`translate(0 ${dy[0]})`} {...stroke} />
-      <path d={SWAG_PATH} fill="none" stroke="#4f3914" strokeWidth={w[1]} {...stroke} />
-      <path d={SWAG_PATH} fill="none" stroke={`url(#${idPrefix}-satin)`} strokeWidth={w[2]} {...stroke} />
-      <path d={SWAG_PATH} fill="none" stroke="#fff8e3" strokeOpacity="0.55" strokeWidth={w[3]} transform={`translate(0 ${dy[1]})`} {...stroke} />
-      <path d={SWAG_PATH} fill="none" stroke="#3f2b10" strokeOpacity="0.4" strokeWidth={w[4]} transform={`translate(0 ${dy[2]})`} {...stroke} />
+      <path d={path} fill="none" stroke="#000" strokeOpacity="0.35" strokeWidth={w[0]} transform={`translate(0 ${dy[0]})`} {...stroke} />
+      <path d={path} fill="none" stroke="#4f3914" strokeWidth={w[1]} {...stroke} />
+      <path d={path} fill="none" stroke={`url(#${idPrefix}-satin)`} strokeWidth={w[2]} {...stroke} />
+      <path d={path} fill="none" stroke="#fff8e3" strokeOpacity="0.55" strokeWidth={w[3]} transform={`translate(0 ${dy[1]})`} {...stroke} />
+      <path d={path} fill="none" stroke="#3f2b10" strokeOpacity="0.4" strokeWidth={w[4]} transform={`translate(0 ${dy[2]})`} {...stroke} />
     </svg>
   );
+}
+
+/** Holds the hero's one-off reveal while the first-visit analytics banner
+ *  is up, so it plays when the visitor can see it: released when the banner
+ *  leaves the page, or after 8s anyway (the reveal lives in the hero's top
+ *  band, which the bottom-docked banner never covers). Observes the banner
+ *  element only; never touches it. */
+const CONSENT_BANNER = 'section[aria-label="Analytics preferences"]';
+const HOLD_ATTRIBUTE = 'data-ex-hold';
+const HOLD_LIMIT_MS = 8000;
+
+function useConsentHold() {
+  useClientLayoutEffect(() => {
+    if (!seasonIsOn() || !seasonalMotionAllowed()) return;
+    const banner = document.querySelector(CONSENT_BANNER);
+    const parent = banner?.parentNode;
+    if (!banner || !parent || typeof MutationObserver !== 'function') return;
+    const root = document.documentElement;
+    root.setAttribute(HOLD_ATTRIBUTE, '');
+    const observer = new MutationObserver(() => {
+      if (!banner.isConnected) release();
+    });
+    const timer = window.setTimeout(() => release(), HOLD_LIMIT_MS);
+    function release() {
+      root.removeAttribute(HOLD_ATTRIBUTE);
+      observer.disconnect();
+      window.clearTimeout(timer);
+    }
+    observer.observe(parent, { childList: true });
+    return release;
+  }, []);
+}
+
+/**
+ * Phones: the hero copy is bottom-aligned, so the free band above the
+ * greeting runs from ~30px (most phones) to 130px+ (tall ones). Measure it
+ * and size the phone swag so the ribbon clears the greeting and the
+ * ornaments clear the eyebrow (and park the pause button under the
+ * ribbon's end). Sets CSS variables on the hero; without them the CSS
+ * falls back to the most compact staging.
+ */
+const PHONE_SWAG = {
+  /** Lowest point of the ribbon over the greeting, as a share of the box. */
+  overGreeting: 30 / 96,
+  /** Lowest point where the bauble hangs, as a share of the box. */
+  overCorner: 47 / 96,
+  /** Bauble thread + body below that point (px), and the ribbon at the pause button. */
+  bauble: 3 + 34 * (82 / 64),
+  atPause: 34 / 96,
+};
+
+function usePhoneBand(scene: React.RefObject<HTMLDivElement | null>, enabled: boolean) {
+  useClientLayoutEffect(() => {
+    const element = scene.current;
+    const hero = element?.parentElement;
+    if (!enabled || !element || !hero || !seasonIsOn()) return;
+    // Layout boxes (offsetTop), not painted ones: the copy is mid-rise
+    // (translated) when this first runs.
+    const topIn = (element: HTMLElement) => {
+      let top = 0;
+      for (let node: HTMLElement | null = element; node && node !== hero; node = node.offsetParent as HTMLElement | null) {
+        top += node.offsetTop;
+      }
+      return top;
+    };
+    const measure = () => {
+      const greeting = hero.querySelector<HTMLElement>('.ex-greeting');
+      const next = greeting?.nextElementSibling as HTMLElement | null | undefined;
+      if (!greeting || !next) return;
+      const band = topIn(greeting);
+      const below = topIn(next) - 10;
+      const width = hero.clientWidth;
+      const height = Math.max(
+        22,
+        Math.min(width * (96 / 390), (band - 12) / PHONE_SWAG.overGreeting, (below - PHONE_SWAG.bauble) / PHONE_SWAG.overCorner),
+      );
+      // The pause button (34px, 6px from the edge) clears the eyebrow
+      // sideways when it can, or sits above it.
+      const range = document.createRange();
+      range.selectNodeContents(next);
+      const textRight = range.getBoundingClientRect().right - hero.getBoundingClientRect().left;
+      const clearsSideways = width - 6 - 34 >= textRight + 8;
+      const underRibbon = height * PHONE_SWAG.atPause + 9;
+      const pause = Math.max(4, clearsSideways ? underRibbon : Math.min(underRibbon, below - 34));
+      // The bow ties at 59% of the width. When it can't clear the greeting
+      // sideways (narrow phones), shrink it until its tails clear it above.
+      const greetingRange = document.createRange();
+      greetingRange.selectNodeContents(greeting);
+      const greetingRight = greetingRange.getBoundingClientRect().right - hero.getBoundingClientRect().left;
+      const clearOfGreeting = width * 0.59 - 21 >= greetingRight + 6;
+      const bow = clearOfGreeting ? 42 : Math.max(28, Math.min(42, (band - 9 - height * 0.0625) / (0.8 * 0.82)));
+      hero.style.setProperty('--ex-bow-w', `${Math.round(bow)}px`);
+      hero.style.setProperty('--ex-swag-h', `${Math.round(height)}px`);
+      hero.style.setProperty('--ex-pause-top', `${Math.round(pause)}px`);
+      hero.style.setProperty('--ex-band', `${Math.round(below)}px`);
+    };
+    measure();
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
+    // The hero keeps its size while the copy above it grows or shrinks
+    // (fonts, the live office status), so watch the copy block too.
+    ro?.observe(hero);
+    const copy = hero.querySelector('.ex-greeting')?.parentElement;
+    if (copy) ro?.observe(copy);
+    document.fonts?.ready.then(measure).catch(() => undefined);
+    return () => ro?.disconnect();
+  }, [enabled]);
 }
 
 /**
  * Homepage hero signature moment: a champagne satin ribbon unfurls across
  * the top of the hero and ties itself into a bow, gold-foil ornaments drop
- * in on fine threads and swing to rest, and (once per session) a slow gold
- * dust drifts down through the empty side of the frame. Everything sits in
- * the hero's top band and right side, clear of the copy and actions.
+ * in on fine threads and swing to rest, and gold dust drifts in three
+ * depths through the empty side of the frame. Phones get their own staging:
+ * a swag across the top with the ornaments clustered in the empty corner
+ * beside the greeting. At dusk and night a slow light crosses the satin and
+ * the ornaments glow; on Christmas Eve the bow ties itself once per
+ * session; at New Year the dust rises as champagne. Ornaments and the bow
+ * swing when tapped. Everything stays clear of the copy and actions.
  */
 export function HeroHolidayScene({ variant }: { variant: 'desktop' | 'mobile' }) {
-  const [dust, setDust] = useState(false);
+  const scene = useRef<HTMLDivElement | null>(null);
+  const [motion, setMotion] = useState(false);
+  const [eve, setEve] = useState(false);
 
-  useEffect(() => {
+  useConsentHold();
+  usePhoneBand(scene, variant === 'mobile');
+
+  useClientLayoutEffect(() => {
     if (!activeSeason || !seasonIsOn() || !seasonalMotionAllowed()) return;
-    const key = goldDustStorageKey(activeSeason);
+    setMotion(true);
+    if (currentSeasonPhase() !== 'eve') return;
+    const key = eveMomentStorageKey(activeSeason);
     try {
       if (window.sessionStorage.getItem(key)) return;
       window.sessionStorage.setItem(key, '1');
     } catch {
       return;
     }
-    setDust(true);
-    // Every mote has faded out by then; drop them from the DOM.
-    const done = window.setTimeout(() => setDust(false), 5000);
-    return () => window.clearTimeout(done);
+    setEve(true);
   }, []);
+
+  // Loops rest while the hero is off screen or the tab is hidden.
+  useEffect(() => {
+    const element = scene.current;
+    if (!motion || !element) return;
+    let visible = true;
+    const sync = () => {
+      if (visible && document.visibilityState !== 'hidden') element.removeAttribute('data-idle');
+      else element.setAttribute('data-idle', '');
+    };
+    const io =
+      typeof window.IntersectionObserver === 'function'
+        ? new IntersectionObserver((entries) => {
+            visible = entries.some((entry) => entry.isIntersecting);
+            sync();
+          })
+        : null;
+    io?.observe(element);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      io?.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, [motion]);
 
   const mobile = variant === 'mobile';
 
   return (
-    <div className={cn('ex-season-only ex-hero-scene', mobile ? 'ex-hero-scene--mobile' : 'ex-hero-scene--desktop')} aria-hidden="true">
+    <div
+      ref={scene}
+      className={cn('ex-season-only ex-hero-scene', mobile ? 'ex-hero-scene--mobile' : 'ex-hero-scene--desktop')}
+      data-moment={eve ? 'eve' : undefined}
+      aria-hidden="true"
+    >
+      {motion && <AmbientGold motes={mobile ? PHONE_MOTES : DESKTOP_MOTES} />}
       <div className="ex-swag">
+        <span className="ex-swag__glow" />
         <div className="ex-swag__wipe ex-swag__wipe--l">
-          <RibbonSwag idPrefix={mobile ? 'ex-swag-ml' : 'ex-swag-dl'} flat={mobile} />
+          <RibbonSwag idPrefix={mobile ? 'ex-swag-ml' : 'ex-swag-dl'} phone={mobile} />
         </div>
         <div className="ex-swag__wipe ex-swag__wipe--r">
-          <RibbonSwag idPrefix={mobile ? 'ex-swag-mr' : 'ex-swag-dr'} flat={mobile} />
+          <RibbonSwag idPrefix={mobile ? 'ex-swag-mr' : 'ex-swag-dr'} phone={mobile} />
         </div>
+        {/* A slow light across the satin at dusk and night: a soft window
+            slides across while the lit ribbon inside slides back, so the
+            light travels along the satin whatever its shape. */}
+        <span className="ex-swag__sheen">
+          <span className="ex-swag__sheen-window">
+            <span className="ex-swag__sheen-ribbon">
+              <RibbonSwag idPrefix={mobile ? 'ex-swag-ms' : 'ex-swag-ds'} phone={mobile} lit />
+            </span>
+          </span>
+        </span>
         {mobile ? (
           <>
-            <Hanging art="gold-drop" width={10} thread={10} delay={1100} glint={false} style={{ left: '66%', top: '29%' }} />
-            <Hanging art="gold-bauble" width={20} thread={6} delay={1300} style={{ left: '80.5%', top: '43%' }} />
+            <Hanging art="gold-drop" width={12} thread={18} delay={1100} glint={false} style={{ left: '67.5%', top: '26%' }} />
+            <Hanging art="gold-bauble" width={34} thread={3} delay={1300} style={{ left: '78%', top: '45.5%' }} />
           </>
         ) : (
           <>
@@ -238,58 +525,114 @@ export function HeroHolidayScene({ variant }: { variant: 'desktop' | 'mobile' })
           </>
         )}
         <span className="ex-bow">
-          <span className="ex-art ex-art--bow" />
+          <span className="ex-bow__tap">
+            <span className="ex-art ex-art--bow" />
+            {/* Christmas Eve: the same bow in layers, so it can tie itself. */}
+            <span className="ex-bow__parts">
+              <span className="ex-bow__part ex-bow__part--tails" />
+              <span className="ex-bow__part ex-bow__part--loop-l" />
+              <span className="ex-bow__part ex-bow__part--loop-r" />
+              <span className="ex-bow__part ex-bow__part--knot" />
+              <span className="ex-bow__burst" />
+              {EVE_BURST.map(([x, y, size], index) => (
+                <span
+                  key={index}
+                  className="ex-bow__spark"
+                  style={{ '--bx': `${x}px`, '--by': `${y}px`, '--s': `${size}px`, '--d': `${index * 40}ms` } as Vars}
+                />
+              ))}
+            </span>
+          </span>
+          <span className="ex-hit" {...hitHandlers('.ex-bow__tap')} />
         </span>
         {!mobile &&
           HERO_SPARKS.map(([left, top, size, delay], index) => (
             <span
               key={index}
               className="ex-spark"
-              style={{ left: `${left}%`, top: `${top}%`, '--s': `${size}px`, '--d': `${delay}ms` } as Vars}
+              style={{ left: `${left}%`, top: `${top}%`, '--s': `${size}px`, '--d': `${delay}ms`, '--i': index } as Vars}
             />
           ))}
       </div>
-
-      {dust && (
-        <div className="ex-dust">
-          {(mobile ? DUST.filter((_, index) => index % 2 === 0) : DUST).map(
-            ([left, top, size, delay, duration, drift, fall, star], index) => (
-              <span
-                key={index}
-                className={star ? 'ex-dust__star' : 'ex-dust__mote'}
-                style={
-                  {
-                    left: `${left}%`,
-                    top: `${top}%`,
-                    '--s': `${mobile ? Math.max(2, size * 0.7) : size}px`,
-                    '--d': `${delay}ms`,
-                    '--t': `${Math.round(duration * 0.8)}ms`,
-                    '--x': `${drift}px`,
-                    '--y': `${mobile ? Math.round(fall * 0.22) : fall}px`,
-                  } as Vars
-                }
-              />
-            ),
-          )}
-        </div>
-      )}
     </div>
   );
 }
 
-/** "Happy Holidays" in the champagne display serif, above the hero eyebrow.
- *  Absolutely positioned inside the hero's top padding, so it never moves
- *  the copy below it. A single foil sheen passes across it once. */
+/**
+ * "Pause holiday animations": a small gold star button in the hero's top
+ * right corner, under the ribbon's end. It stops the looping ambience (gold
+ * dust, the light on the satin) and remembers the choice in this browser.
+ * Hidden, with nothing looping, under reduced motion or Save-Data. Render it
+ * after the hero copy so it comes after the hero's actions in tab order.
+ */
+export function HeroHolidayPause() {
+  const [paused, setPaused] = useState(false);
+
+  useClientLayoutEffect(() => {
+    let stored = false;
+    try {
+      stored = window.localStorage.getItem(SEASON_PAUSE_KEY) === '1';
+    } catch {
+      stored = false;
+    }
+    if (stored) {
+      document.documentElement.setAttribute(SEASON_PAUSED_ATTRIBUTE, '');
+      setPaused(true);
+    }
+  }, []);
+
+  const toggle = () => {
+    const next = !paused;
+    setPaused(next);
+    const root = document.documentElement;
+    if (next) root.setAttribute(SEASON_PAUSED_ATTRIBUTE, '');
+    else root.removeAttribute(SEASON_PAUSED_ATTRIBUTE);
+    try {
+      if (next) window.localStorage.setItem(SEASON_PAUSE_KEY, '1');
+      else window.localStorage.removeItem(SEASON_PAUSE_KEY);
+    } catch {
+      // Blocked storage: the choice still holds for this page.
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      className="ex-season-only ex-pause"
+      aria-pressed={paused}
+      aria-label="Pause holiday animations"
+      onClick={toggle}
+    >
+      <span className="ex-pause__star" aria-hidden="true" />
+      <span className="ex-pause__state" aria-hidden="true" />
+    </button>
+  );
+}
+
+const GREETINGS = [
+  ['advent', 'Happy Holidays'],
+  ['eve', 'Merry Christmas'],
+  ['newyear', 'Happy New Year'],
+] as const;
+
+/** The hero greeting in the champagne display serif, above the eyebrow:
+ *  "Happy Holidays" through Advent, "Merry Christmas" (with a hairline
+ *  flourish) on the 24th and 25th, "Happy New Year" from the 26th. CSS shows
+ *  the one for the current phase, so the right words are there before first
+ *  paint. Absolutely positioned inside the hero's top padding, so it never
+ *  moves the copy below it. A single foil sheen passes across it once. */
 export function HeroHolidayGreeting() {
   return (
     <p className="ex-season-only ex-greeting hero-rise" style={{ '--d': '40ms' } as Vars}>
       <span className="ex-greeting__star" aria-hidden="true" />
-      <span className="ex-greeting__script">
-        Happy Holidays
-        <span className="ex-greeting__sheen" aria-hidden="true">
-          Happy Holidays
+      {GREETINGS.map(([phase, words]) => (
+        <span key={phase} className="ex-greeting__script" data-for={phase}>
+          {words}
+          <span className="ex-greeting__sheen" aria-hidden="true">
+            {words}
+          </span>
         </span>
-      </span>
+      ))}
       <span className="ex-greeting__star ex-greeting__star--small" aria-hidden="true" />
     </p>
   );
@@ -358,7 +701,17 @@ export function FooterHolidayGreeting() {
         <p className="ex-footer-greeting__title">
           <span className="ex-footer-greeting__rule" aria-hidden="true" />
           <span className="ex-greeting__star ex-greeting__star--small" aria-hidden="true" />
-          <span className="ex-footer-greeting__script">Season’s greetings</span>
+          {(
+            [
+              ['advent', 'Season’s greetings'],
+              ['eve', 'Merry Christmas'],
+              ['newyear', 'Happy New Year'],
+            ] as const
+          ).map(([phase, words]) => (
+            <span key={phase} className="ex-footer-greeting__script" data-for={phase}>
+              {words}
+            </span>
+          ))}
           <span className="ex-greeting__star ex-greeting__star--small" aria-hidden="true" />
           <span className="ex-footer-greeting__rule" aria-hidden="true" />
         </p>

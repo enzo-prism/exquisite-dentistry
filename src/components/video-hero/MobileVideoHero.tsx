@@ -4,7 +4,7 @@ import type { VideoHeroProps } from './video-hero-types';
 import { getHeroHeightClasses } from '@/utils/heroHeights';
 import HeroBackdrop from './HeroBackdrop';
 import HeroContent from './HeroContent';
-import { HeroHolidayScene } from '@/components/seasonal/HolidaySeason';
+import { HeroHolidayPause, HeroHolidayScene } from '@/components/seasonal/HolidaySeason';
 
 const MobileVideoHero: React.FC<VideoHeroProps> = ({
   vimeoId,
@@ -49,6 +49,8 @@ const MobileVideoHero: React.FC<VideoHeroProps> = ({
           isMobile
         />
       </div>
+
+      {seasonal && <HeroHolidayPause />}
     </section>
   );
 };

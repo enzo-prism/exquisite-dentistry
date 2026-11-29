@@ -6,9 +6,16 @@
      data-ex-season="christmas"   the season is on for this visitor
      data-ex-season-motion="on"   one-off seasonal motion may play
                                   (never under reduced motion or Save-Data)
+     data-ex-phase="advent|eve|newyear"   where we are in December
+     data-ex-daypart="day|dusk|night"     the practice's local time of day
+     data-ex-paused                       the visitor paused the ambience
+     data-ex-hold                         the analytics banner is up: the
+                                          hero reveal waits (8s at most)
    Off season no seasonal element is displayed and no rule below loads art.
    Motion is transform / opacity / clip-path only; every one-off animation
    finishes within 5s and every resting state is the final, visible state.
+   The only loops (hero gold dust, the light on the satin, New Year
+   sparkle) have a pause button and rest off screen or in hidden tabs.
    Docs: docs/SEASONAL_CHRISTMAS_2026.md.
    ========================================================================== */
 
@@ -55,7 +62,6 @@ html[data-ex-season='christmas'] .ex-art--bow {
 
 html[data-ex-season='christmas'] .ex-glint,
 html[data-ex-season='christmas'] .ex-spark,
-html[data-ex-season='christmas'] .ex-dust__star,
 html[data-ex-season='christmas'] .ex-greeting__star {
   background-image: url('/seasonal/christmas-2026/star.svg');
 }
@@ -122,13 +128,6 @@ html[data-ex-season='christmas'] .ex-greeting__star {
   100% { transform: rotate(0deg); }
 }
 
-@keyframes ex-sway {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(5deg); }
-  55% { transform: rotate(-3.5deg); }
-  80% { transform: rotate(1.5deg); }
-}
-
 @keyframes ex-glint {
   0% { opacity: 0; transform: scale(0.2) rotate(-45deg); }
   40% { opacity: 1; transform: scale(1.1) rotate(0deg); }
@@ -139,7 +138,9 @@ html[data-ex-season='christmas'] .ex-greeting__star {
 .ex-hero-scene {
   position: absolute;
   inset: 0;
-  z-index: 15;
+  /* Above the copy layer (z-20) so the ornaments can take a tap; the scene
+     itself never takes pointer events and never sits over copy. */
+  z-index: 21;
   pointer-events: none;
   overflow: hidden;
 }
@@ -150,12 +151,17 @@ html[data-ex-season='christmas'] .ex-greeting__star {
   right: 0;
   width: min(52vw, 760px);
   aspect-ratio: 900 / 240;
+  /* Where the two halves of the ribbon meet, under the bow. */
+  --split: 52.2%;
 }
 
+/* Phones: the whole width, as deep as the free band above the greeting
+   allows (measured: --ex-swag-h), ornaments in the corner beside it. */
 .ex-hero-scene--mobile .ex-swag {
   width: 100%;
   aspect-ratio: auto;
-  height: 46px;
+  height: var(--ex-swag-h, 22px);
+  --split: 59%;
 }
 
 .ex-swag__wipe {
@@ -165,8 +171,8 @@ html[data-ex-season='christmas'] .ex-greeting__star {
 
 /* The ribbon is drawn twice and each copy shows one half, so the two ends
    can travel in from the edges and meet under the bow. */
-.ex-swag__wipe--l { clip-path: inset(0 47.8% 0 0); }
-.ex-swag__wipe--r { clip-path: inset(0 0 0 52.2%); }
+.ex-swag__wipe--l { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.ex-swag__wipe--r { clip-path: inset(0 0 0 var(--split)); }
 
 .ex-swag__ribbon {
   display: block;
@@ -177,19 +183,280 @@ html[data-ex-season='christmas'] .ex-greeting__star {
 
 .ex-bow {
   position: absolute;
-  left: 52.2%;
+  left: var(--split);
   top: 6.25%;
   width: clamp(44px, 9.5%, 74px);
   transform: translate(-50%, -38%);
 }
 
 .ex-hero-scene--mobile .ex-bow {
-  width: 34px;
-  transform: translate(-50%, -26%);
+  width: var(--ex-bow-w, 30px);
+  transform: translate(-50%, -18%);
 }
 
-.ex-bow .ex-art {
+.ex-bow__tap {
+  position: relative;
+  display: block;
+  transform-origin: 50% 40%;
+}
+
+.ex-bow .ex-art,
+.ex-bow__parts {
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+}
+
+/* --- Christmas Eve: the bow in layers (same frame as bow.svg) ------------ */
+.ex-bow__parts {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.ex-hero-scene[data-moment='eve'] .ex-bow .ex-art--bow {
+  visibility: hidden;
+}
+
+.ex-hero-scene[data-moment='eve'] .ex-bow__parts {
+  display: block;
+}
+
+.ex-bow__part {
+  position: absolute;
+  inset: 0;
+  background: no-repeat center / contain;
+  /* The knot's centre in the 120×96 frame. */
+  transform-origin: 50% 40%;
+}
+
+html[data-ex-season='christmas'] .ex-hero-scene[data-moment='eve'] .ex-bow__part--tails { background-image: url('/seasonal/christmas-2026/bow-tails.svg'); }
+html[data-ex-season='christmas'] .ex-hero-scene[data-moment='eve'] .ex-bow__part--loop-l { background-image: url('/seasonal/christmas-2026/bow-loop-l.svg'); }
+html[data-ex-season='christmas'] .ex-hero-scene[data-moment='eve'] .ex-bow__part--loop-r { background-image: url('/seasonal/christmas-2026/bow-loop-r.svg'); }
+html[data-ex-season='christmas'] .ex-hero-scene[data-moment='eve'] .ex-bow__part--knot { background-image: url('/seasonal/christmas-2026/bow-knot.svg'); }
+
+.ex-bow__part--tails {
+  transform-origin: 50% 46%;
+}
+
+.ex-bow__burst,
+.ex-bow__spark {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  aspect-ratio: 1;
+  background: no-repeat center / contain;
+  opacity: 0;
+}
+
+.ex-bow__burst {
+  width: 150%;
+  margin: -75% 0 0 -75%;
+  background-image: radial-gradient(circle, rgba(255, 246, 220, 0.9) 0 6%, rgba(246, 222, 160, 0.45) 18%, rgba(232, 200, 130, 0.12) 42%, rgba(232, 200, 130, 0) 68%);
+}
+
+.ex-bow__spark {
+  width: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+}
+
+html[data-ex-season='christmas'] .ex-bow__spark {
+  background-image: url('/seasonal/christmas-2026/star.svg');
+}
+
+@keyframes ex-eve-tails {
+  0% { opacity: 0; transform: scaleY(0.1) rotate(0deg); }
+  55% { opacity: 1; transform: scaleY(1.08) rotate(2deg); }
+  80% { transform: scaleY(0.97) rotate(-1deg); }
+  100% { opacity: 1; transform: scaleY(1) rotate(0deg); }
+}
+
+@keyframes ex-eve-loop-l {
+  0% { opacity: 0; transform: rotate(70deg) scale(0.15); }
+  55% { opacity: 1; transform: rotate(-7deg) scale(1.08); }
+  80% { transform: rotate(2deg) scale(0.98); }
+  100% { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
+@keyframes ex-eve-loop-r {
+  0% { opacity: 0; transform: rotate(-70deg) scale(0.15); }
+  55% { opacity: 1; transform: rotate(7deg) scale(1.08); }
+  80% { transform: rotate(-2deg) scale(0.98); }
+  100% { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
+/* The knot cinches: squeezed tight, then settles. */
+@keyframes ex-eve-knot {
+  0% { opacity: 0; transform: scale(0.2); }
+  40% { opacity: 1; transform: scale(1.4, 0.78); }
+  70% { transform: scale(0.9, 1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ex-eve-burst {
+  0% { opacity: 0; transform: scale(0.2); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+
+@keyframes ex-eve-spark {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.3) rotate(-30deg); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--bx), var(--by), 0) scale(1) rotate(40deg); }
+}
+
+/* --- Pointer reactions: a tap (or mouse hover) swings an ornament or puffs
+       the bow. Hit areas cover the ornament only, at least 32px, and never
+       copy, links or controls. ------------------------------------------ */
+.ex-hit {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: max(36px, calc(var(--w, 36px) + 10px));
+  height: max(36px, calc(var(--w, 36px) * 1.1));
+  transform: translateX(-50%);
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ex-bow .ex-hit {
+  inset: 12% 0 0;
+  width: auto;
+  height: auto;
+  transform: none;
+}
+
+html[data-ex-season-motion='on'] .ex-hit {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.ex-hero-scene--mobile .ex-hang .ex-hit {
+  width: max(32px, calc(var(--w) + 6px));
+  height: max(32px, var(--w));
+}
+
+@keyframes ex-tap-swing {
+  0% { transform: rotate(0deg); }
+  14% { transform: rotate(9deg); }
+  34% { transform: rotate(-6.5deg); }
+  54% { transform: rotate(3.8deg); }
+  72% { transform: rotate(-1.8deg); }
+  88% { transform: rotate(0.6deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes ex-bow-puff {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(0.9, 1.08) rotate(-4deg); }
+  55% { transform: scale(1.07, 0.95) rotate(3deg); }
+  80% { transform: scale(0.98, 1.01) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+html[data-ex-season-motion='on'] .ex-hang[data-tap] {
+  transform-origin: 50% 0;
+  animation: ex-tap-swing 1.9s var(--ease-out);
+}
+
+html[data-ex-season-motion='on'] .ex-bow__tap[data-tap] {
+  animation: ex-bow-puff 0.8s var(--ease-out);
+}
+
+/* --- Light: by day the art rests softly; at dusk and night the ornaments
+       glow, a warm pool gathers under the swag and a slow light crosses
+       the satin. Halos are pre-rendered gradients, never live blur. ------ */
+.ex-hang__swing {
+  isolation: isolate;
+}
+
+.ex-hang__swing::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: calc(var(--w) * -0.55);
+  width: calc(var(--w) * 2.8);
+  aspect-ratio: 1;
+  margin-left: calc(var(--w) * -1.4);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 226, 160, 0.42) 0, rgba(240, 196, 120, 0.16) 34%, rgba(232, 190, 120, 0) 66%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ex-swag__glow {
+  position: absolute;
+  inset: -6% -4% -55%;
+  background:
+    radial-gradient(18% 34% at 52% 14%, rgba(255, 222, 156, 0.3), transparent 70%),
+    radial-gradient(30% 30% at 26% 46%, rgba(240, 200, 130, 0.14), transparent 72%),
+    radial-gradient(30% 30% at 78% 50%, rgba(240, 200, 130, 0.14), transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ex-hero-scene--mobile .ex-swag__glow {
+  inset: -10% -4% -60%;
+  background:
+    radial-gradient(14% 40% at 59% 10%, rgba(255, 222, 156, 0.32), transparent 70%),
+    radial-gradient(26% 46% at 79% 52%, rgba(240, 200, 130, 0.18), transparent 72%);
+}
+
+html[data-ex-daypart='dusk'] .ex-hang__swing::before,
+html[data-ex-daypart='dusk'] .ex-swag__glow {
+  opacity: 0.65;
+}
+
+html[data-ex-daypart='night'] .ex-hang__swing::before,
+html[data-ex-daypart='night'] .ex-swag__glow {
+  opacity: 1;
+}
+
+/* The satin's light: a soft-edged window slides right while the lit
+   ribbon inside it slides left by the same distance, so the highlight
+   travels along the satin (transform only, any ribbon shape). The window
+   is 25% of the swag; the ribbon inside is the swag's full width. */
+.ex-swag__sheen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html[data-ex-season-motion='on'][data-ex-daypart='dusk'] .ex-swag__sheen,
+html[data-ex-season-motion='on'][data-ex-daypart='night'] .ex-swag__sheen {
+  display: block;
+}
+
+.ex-swag__sheen-window {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 25%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.35) 25%, #000 50%, rgba(0, 0, 0, 0.35) 75%, transparent);
+  mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.35) 25%, #000 50%, rgba(0, 0, 0, 0.35) 75%, transparent);
+  transform: translate3d(-100%, 0, 0);
+}
+
+.ex-swag__sheen-ribbon {
+  position: absolute;
+  top: 8.333%;
+  bottom: 8.333%;
+  left: 0;
+  width: 400%;
+  transform: translate3d(25%, 0, 0);
+}
+
+@keyframes ex-satin-window {
+  0% { transform: translate3d(-100%, 0, 0); }
+  60%, 100% { transform: translate3d(400%, 0, 0); }
+}
+
+@keyframes ex-satin-ribbon {
+  0% { transform: translate3d(25%, 0, 0); }
+  60%, 100% { transform: translate3d(-100%, 0, 0); }
 }
 
 .ex-swag .ex-spark {
@@ -197,73 +464,117 @@ html[data-ex-season='christmas'] .ex-greeting__star {
   opacity: 0.75;
 }
 
-.ex-dust {
+/* --- Gold dust in three depths (looping; pausable) ------------------------ */
+.ex-amb {
   position: absolute;
   display: none;
+  pointer-events: none;
+  opacity: 0;
 }
 
-.ex-hero-scene--desktop .ex-dust {
+.ex-hero-scene--desktop .ex-amb {
   top: 0;
   right: 0;
-  bottom: 30%;
+  bottom: 12%;
   /* Clear of the hero copy: its column ends 744px into the container. */
   left: calc(max(744px, 50% + 124px) + 2.5rem);
 }
 
-.ex-hero-scene--mobile .ex-dust {
+/* Phones: the corner beside the greeting, above the eyebrow. */
+.ex-hero-scene--mobile .ex-amb {
   display: block;
   top: 0;
   right: 0;
-  width: 72%;
-  height: 112px;
+  left: 60%;
+  height: var(--ex-band, 60px);
 }
 
 @media (min-width: 1024px) {
-  .ex-hero-scene--desktop .ex-dust {
+  .ex-hero-scene--desktop .ex-amb {
     display: block;
   }
 }
 
-.ex-dust__mote,
-.ex-dust__star {
+/* Each mote is a full-height column that falls by its own height, so
+   translateY(100%) carries it from the top of the region to the bottom at
+   any size. The inner <i> is the mote, swaying. */
+.ex-mote {
   position: absolute;
+  top: 0;
+  bottom: 0;
   width: var(--s);
-  aspect-ratio: 1;
+  margin-left: calc(var(--s) / -2);
   opacity: 0;
 }
 
-.ex-dust__mote {
+.ex-mote > i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--s);
+  aspect-ratio: 1;
   border-radius: 50%;
+  opacity: var(--o);
   background: radial-gradient(circle, #fff8e4 0 30%, rgba(232, 200, 130, 0.85) 45%, rgba(232, 200, 130, 0) 72%);
 }
 
-.ex-dust__star {
+/* Near motes: a pre-rendered soft-edged sprite (no live blur). */
+.ex-mote--near > i {
+  background: radial-gradient(circle, rgba(255, 244, 214, 0.95) 0, rgba(240, 210, 150, 0.55) 22%, rgba(226, 190, 120, 0.18) 46%, rgba(226, 190, 120, 0) 70%);
+}
+
+.ex-mote--star {
+  --s: 7px;
+}
+
+.ex-mote--star > i {
+  border-radius: 0;
   background: no-repeat center / contain;
 }
 
-@keyframes ex-dust {
-  0% { opacity: 0; transform: translate3d(0, -12px, 0) scale(0.6); }
-  14% { opacity: 1; }
-  45% { opacity: 0.45; }
-  62% { opacity: 0.95; }
-  100% { opacity: 0; transform: translate3d(var(--x), var(--y), 0) scale(1); }
+html[data-ex-season='christmas'] .ex-mote--star > i {
+  background-image: url('/seasonal/christmas-2026/star.svg');
 }
 
-@keyframes ex-dust-star {
-  0% { opacity: 0; transform: translate3d(0, -12px, 0) rotate(-40deg) scale(0.4); }
-  20% { opacity: 1; transform: translate3d(calc(var(--x) * 0.2), calc(var(--y) * 0.15), 0) rotate(0deg) scale(1.1); }
-  55% { opacity: 0.5; }
-  100% { opacity: 0; transform: translate3d(var(--x), var(--y), 0) rotate(60deg) scale(0.6); }
+/* By day the dust is a touch quieter. */
+html:not([data-ex-daypart='night']):not([data-ex-daypart='dusk']) .ex-mote > i {
+  opacity: calc(var(--o) * 0.8);
+}
+
+@keyframes ex-fall {
+  0% { opacity: 0; transform: translate3d(0, -6%, 0); }
+  12% { opacity: 1; }
+  78% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(0, 100%, 0); }
+}
+
+@keyframes ex-mote-sway {
+  from { transform: translate3d(calc(var(--a) / -2), 0, 0) rotate(-20deg); }
+  to { transform: translate3d(calc(var(--a) / 2), 0, 0) rotate(25deg); }
+}
+
+@keyframes ex-amb-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* New Year (26–31 Dec): the dust rises as champagne. Mid and near motes
+   become bubbles with a bright rim; far ones stay as fine sparkle. */
+html[data-ex-phase='newyear'] .ex-mote--mid:not(.ex-mote--star) > i,
+html[data-ex-phase='newyear'] .ex-mote--near > i {
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255, 252, 240, 0.95) 0 9%, rgba(255, 252, 240, 0) 16%),
+    radial-gradient(circle, rgba(255, 240, 205, 0.06) 0 48%, rgba(255, 236, 190, 0.95) 58%, rgba(240, 210, 150, 0.3) 68%, rgba(240, 210, 150, 0) 74%);
 }
 
 @keyframes ex-wipe-l {
   from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 47.8% 0 0); }
+  to { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
 }
 
 @keyframes ex-wipe-r {
   from { clip-path: inset(0 0 0 100%); }
-  to { clip-path: inset(0 0 0 52.2%); }
+  to { clip-path: inset(0 0 0 var(--split)); }
 }
 
 @keyframes ex-bow-tie {
@@ -303,6 +614,45 @@ html[data-ex-season='christmas'] .ex-greeting__star {
   -webkit-text-fill-color: transparent;
   text-shadow: none;
   filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
+}
+
+.ex-greeting__script[data-for='eve'],
+.ex-greeting__script[data-for='newyear'],
+html[data-ex-phase='eve'] .ex-greeting__script[data-for='advent'],
+html[data-ex-phase='newyear'] .ex-greeting__script[data-for='advent'],
+.ex-footer-greeting__script[data-for='eve'],
+.ex-footer-greeting__script[data-for='newyear'],
+html[data-ex-phase='eve'] .ex-footer-greeting__script[data-for='advent'],
+html[data-ex-phase='newyear'] .ex-footer-greeting__script[data-for='advent'] {
+  display: none;
+}
+
+html[data-ex-phase='eve'] .ex-greeting__script[data-for='eve'],
+html[data-ex-phase='newyear'] .ex-greeting__script[data-for='newyear'],
+html[data-ex-phase='eve'] .ex-footer-greeting__script[data-for='eve'],
+html[data-ex-phase='newyear'] .ex-footer-greeting__script[data-for='newyear'] {
+  display: inline-block;
+}
+
+/* Christmas Eve and Day: a hairline calligraphic flourish under the words. */
+.ex-greeting__script[data-for='eve']::after {
+  content: '';
+  position: absolute;
+  left: 4%;
+  right: -16%;
+  bottom: -0.34em;
+  height: 0.42em;
+  background: no-repeat left center / 100% 100%;
+  pointer-events: none;
+}
+
+html[data-ex-season='christmas'] .ex-greeting__script[data-for='eve']::after {
+  background-image: url('/seasonal/christmas-2026/flourish.svg');
+}
+
+@keyframes ex-flourish {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
 }
 
 .ex-greeting__sheen {
@@ -413,7 +763,6 @@ html[data-ex-season='christmas'] .ex-lights::after {
 .ex-drop-anchor .ex-hang {
   left: 0;
   top: 0;
-  pointer-events: auto;
 }
 
 /* --- Sparkles --------------------------------------------------------------- */
@@ -549,12 +898,60 @@ html[data-ex-season-motion='on'] .ex-404 .ex-glint {
   animation: ex-glint 1.3s var(--ease-out) calc(var(--d, 0ms) + 1.4s) both;
 }
 
-html[data-ex-season-motion='on'] .ex-dust__mote {
-  animation: ex-dust var(--t) cubic-bezier(0.33, 0, 0.4, 1) var(--d) both;
+/* Gold dust: fades in once the ribbon has tied, then drifts on a loop. */
+html[data-ex-season-motion='on'] .ex-amb {
+  animation: ex-amb-in 1.8s ease 1.6s both;
 }
 
-html[data-ex-season-motion='on'] .ex-dust__star {
-  animation: ex-dust-star var(--t) cubic-bezier(0.33, 0, 0.4, 1) var(--d) both;
+html[data-ex-season-motion='on'] .ex-mote {
+  animation: ex-fall var(--t) linear var(--d) infinite;
+}
+
+html[data-ex-season-motion='on'] .ex-mote > i {
+  animation: ex-mote-sway var(--ta) ease-in-out var(--d) infinite alternate;
+}
+
+html[data-ex-season-motion='on'][data-ex-phase='newyear'] .ex-mote {
+  animation-direction: reverse;
+}
+
+/* Dusk and night: the light crosses the satin, one slow pass every 9s. */
+html[data-ex-season-motion='on'] .ex-swag__sheen-window {
+  animation: ex-satin-window 9s cubic-bezier(0.45, 0, 0.35, 1) 2.6s infinite both;
+}
+
+html[data-ex-season-motion='on'] .ex-swag__sheen-ribbon {
+  animation: ex-satin-ribbon 9s cubic-bezier(0.45, 0, 0.35, 1) 2.6s infinite both;
+}
+
+/* Christmas Eve, once per session: the bow ties itself (tails fall, loops
+   flip out, the knot cinches) and a little champagne starlight bursts. */
+html[data-ex-season-motion='on'] .ex-hero-scene[data-moment='eve'] .ex-bow__part--tails {
+  animation: ex-eve-tails 0.9s var(--ease-out) 1.3s both;
+}
+
+html[data-ex-season-motion='on'] .ex-hero-scene[data-moment='eve'] .ex-bow__part--loop-l {
+  animation: ex-eve-loop-l 1s cubic-bezier(0.2, 0.8, 0.3, 1) 1.5s both;
+}
+
+html[data-ex-season-motion='on'] .ex-hero-scene[data-moment='eve'] .ex-bow__part--loop-r {
+  animation: ex-eve-loop-r 1s cubic-bezier(0.2, 0.8, 0.3, 1) 1.62s both;
+}
+
+html[data-ex-season-motion='on'] .ex-hero-scene[data-moment='eve'] .ex-bow__part--knot {
+  animation: ex-eve-knot 0.75s var(--ease-out) 2.05s both;
+}
+
+html[data-ex-season-motion='on'] .ex-hero-scene[data-moment='eve'] .ex-bow__burst {
+  animation: ex-eve-burst 1.2s var(--ease-out) 2.3s both;
+}
+
+html[data-ex-season-motion='on'] .ex-hero-scene[data-moment='eve'] .ex-bow__spark {
+  animation: ex-eve-spark 1.3s var(--ease-out) calc(2.35s + var(--d)) both;
+}
+
+html[data-ex-season-motion='on'] .ex-greeting__script[data-for='eve']::after {
+  animation: ex-flourish 1.2s var(--ease-in-out) 2.4s both;
 }
 
 html[data-ex-season-motion='on'] .ex-greeting__sheen {
@@ -601,16 +998,140 @@ html[data-ex-season-motion='on'] .ex-404 .ex-spark {
   animation: ex-spark 1.6s var(--ease-out) var(--d) both;
 }
 
+/* At night, and through New Year, the hero's starlight keeps glimmering. */
+@keyframes ex-glimmer {
+  0%, 100% { opacity: 0.85; transform: scale(1) rotate(0deg); }
+  18% { opacity: 1; transform: scale(1.35) rotate(18deg); }
+  46% { opacity: 0.3; transform: scale(0.62) rotate(-6deg); }
+  70% { opacity: 0.9; transform: scale(1.05) rotate(4deg); }
+}
+
+html[data-ex-season-motion='on'][data-ex-daypart='night'] .ex-hero-scene .ex-spark,
+html[data-ex-season-motion='on'][data-ex-phase='newyear'] .ex-hero-scene .ex-spark {
+  animation:
+    ex-spark 1.6s var(--ease-out) var(--d) both,
+    ex-glimmer 3.4s ease-in-out calc(4.6s + var(--i, 0) * 0.55s) infinite;
+}
+
 html[data-ex-season-motion='on'] .ex-404__pendulum {
   animation: ex-pendulum 4.2s var(--ease-out) 0.3s both;
 }
 
-/* A gentle sway when an ornament is hovered (pointer devices only). */
-@media (hover: hover) {
-  html[data-ex-season-motion='on'] .ex-drop-anchor .ex-hang:hover {
-    animation: ex-sway 1.4s ease-in-out;
-    transform-origin: 50% 0;
-  }
+/* --- The pause control and the states that stop or hold motion -------- */
+.ex-pause {
+  position: absolute;
+  z-index: 22;
+  top: 66px;
+  right: 22px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(232, 214, 176, 0.42);
+  border-radius: 999px;
+  background: radial-gradient(circle at 36% 30%, rgba(255, 238, 200, 0.16), rgba(14, 11, 8, 0.78) 72%);
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 244, 214, 0.18);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Phones: the top right corner, just under the ribbon's end. */
+.ex-hero-scene--mobile ~ .ex-pause {
+  top: var(--ex-pause-top, 4px);
+  right: 6px;
+  width: 34px;
+  height: 34px;
+}
+
+.ex-pause:hover {
+  border-color: rgba(244, 226, 186, 0.85);
+}
+
+.ex-pause:active {
+  transform: scale(0.94);
+}
+
+.ex-pause:focus-visible {
+  outline: 2px solid #f4e3b8;
+  outline-offset: 3px;
+}
+
+html:not([data-ex-season-motion='on']) .ex-pause {
+  display: none;
+}
+
+.ex-pause__star {
+  width: 16px;
+  aspect-ratio: 1;
+  background: no-repeat center / contain;
+  transition: opacity 0.2s ease;
+}
+
+html[data-ex-season='christmas'] .ex-pause__star {
+  background-image: url('/seasonal/christmas-2026/star.svg');
+}
+
+/* A tiny pause mark (or play mark once paused) tucked at the lower right. */
+.ex-pause__state {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  width: 6px;
+  height: 7px;
+  background: linear-gradient(90deg, #f4e3b8 0 33%, transparent 33% 67%, #f4e3b8 67%);
+  opacity: 0.9;
+}
+
+.ex-pause[aria-pressed='true'] .ex-pause__state {
+  width: 6px;
+  background: #f4e3b8;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.ex-pause[aria-pressed='true'] .ex-pause__star {
+  opacity: 0.5;
+}
+
+/* Paused by the visitor, or resting off screen / in a hidden tab: every
+   loop stops where it is (one-off reveals still finish). */
+html[data-ex-paused] .ex-amb *,
+html[data-ex-paused] .ex-swag__sheen *,
+.ex-hero-scene[data-idle] .ex-amb *,
+.ex-hero-scene[data-idle] .ex-swag__sheen * {
+  animation-play-state: paused;
+}
+
+html[data-ex-paused][data-ex-daypart='night'] .ex-hero-scene .ex-spark,
+html[data-ex-paused][data-ex-phase='newyear'] .ex-hero-scene .ex-spark,
+html[data-ex-daypart='night'] .ex-hero-scene[data-idle] .ex-spark,
+html[data-ex-phase='newyear'] .ex-hero-scene[data-idle] .ex-spark {
+  animation-play-state: running, paused;
+}
+
+html[data-ex-paused] .ex-swag__sheen {
+  visibility: hidden;
+}
+
+/* The analytics banner is up on a first visit: hold the reveal at its first
+   frame until the visitor has answered (8s at most; see useConsentHold). */
+html[data-ex-hold] .ex-hero-scene *,
+html[data-ex-hold] .ex-greeting__star,
+html[data-ex-hold] .ex-greeting__sheen,
+html[data-ex-hold] .ex-greeting__script::after {
+  animation-play-state: paused !important;
+}
+
+/* --- Header micro-lights by the hour --------------------------------------- */
+html[data-ex-season='christmas'] .ex-lights {
+  opacity: 0.85;
+}
+
+html[data-ex-season='christmas'][data-ex-daypart='dusk'] .ex-lights,
+html[data-ex-season='christmas'][data-ex-daypart='night'] .ex-lights {
+  opacity: 1;
+  background: url('/seasonal/christmas-2026/lights-glow.svg') repeat-x 0 0 / 168px 16px;
 }
 
 /* Belt and braces: if the preference changes after load, stop everything. */
@@ -624,8 +1145,14 @@ html[data-ex-season-motion='on'] .ex-404__pendulum {
 
   .ex-greeting__sheen,
   .ex-glint,
-  .ex-dust {
+  .ex-amb,
+  .ex-swag__sheen,
+  .ex-pause {
     display: none !important;
+  }
+
+  .ex-hit {
+    pointer-events: none !important;
   }
 
   .ex-hang__drop,

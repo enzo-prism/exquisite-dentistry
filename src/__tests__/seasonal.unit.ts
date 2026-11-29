@@ -3,15 +3,20 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {
   SEASON_ATTRIBUTE,
+  SEASON_CLOCK_INTERVAL_MS,
+  SEASON_DAYPART_ATTRIBUTE,
   SEASON_MOTION_ATTRIBUTE,
+  SEASON_PHASE_ATTRIBUTE,
   SEASON_OPT_OUT_KEY,
   SEASON_PREVIEW_KEY,
   activeSeason,
   buildSeasonScript,
   christmas2026,
-  goldDustStorageKey,
+  eveMomentStorageKey,
   isSeasonInRange,
+  seasonDaypart,
   seasonLocalDate,
+  seasonPhase,
 } from '../lib/seasonal';
 
 /*
@@ -74,13 +79,14 @@ function visit({
     });
   }
 
-  const fixed = new Date(now).getTime();
+  const clock = { now: new Date(now).getTime() };
   class FixedDate extends Date {
     constructor(...args: unknown[]) {
-      if (args.length === 0) super(fixed);
+      if (args.length === 0) super(clock.now);
       else super(...(args as [string]));
     }
   }
+  const timers: Array<{ run: () => void; every: number }> = [];
 
   const context = {
     window,
@@ -108,6 +114,7 @@ function visit({
     MutationObserver: class {
       observe() {}
     },
+    setInterval: (run: () => void, every: number) => timers.push({ run, every }),
   };
 
   assert.ok(activeSeason, 'a season is configured for this build');
@@ -116,10 +123,19 @@ function visit({
   return {
     season: html.get(SEASON_ATTRIBUTE) ?? null,
     motion: html.get(SEASON_MOTION_ATTRIBUTE) ?? null,
+    phase: html.get(SEASON_PHASE_ATTRIBUTE) ?? null,
+    daypart: html.get(SEASON_DAYPART_ATTRIBUTE) ?? null,
     favicon: links[0].attrs,
     touchIcon: links[1].attrs,
     local,
     session,
+    timers,
+    /** Moves the page clock and fires the open tab's re-check. */
+    later(iso: string) {
+      clock.now = new Date(iso).getTime();
+      for (const timer of timers) timer.run();
+      return { phase: html.get(SEASON_PHASE_ATTRIBUTE) ?? null, daypart: html.get(SEASON_DAYPART_ATTRIBUTE) ?? null };
+    },
   };
 }
 
@@ -234,5 +250,87 @@ test('head script is safe to inline and keys stay stable', () => {
   assert.equal(script.includes('<!--'), false);
   const escaped = buildSeasonScript({ ...christmas2026, icon: '/</script><b>.svg' });
   assert.equal(/<\/script/i.test(escaped), false, 'config values are escaped for inline HTML');
-  assert.equal(goldDustStorageKey(christmas2026), 'ex-season-dust:christmas-2026');
+  assert.equal(eveMomentStorageKey(christmas2026), 'ex-season-eve:christmas-2026');
+});
+
+// Local midnight on 24 Dec, 26 Dec (PST, UTC−8).
+const EVE_BEGINS = '2026-12-24T08:00:00.000Z';
+const NEW_YEAR_BEGINS = '2026-12-26T08:00:00.000Z';
+
+test('phase: advent until Christmas Eve, eve on the 24th and 25th, newyear from the 26th (local midnight)', () => {
+  const phase = (iso: string) => seasonPhase(christmas2026, new Date(iso));
+  assert.equal(phase(SEASON_OPENS), 'advent');
+  assert.equal(phase(justBefore(EVE_BEGINS)), 'advent');
+  assert.equal(phase(EVE_BEGINS), 'eve');
+  assert.equal(phase('2026-12-25T20:00:00.000Z'), 'eve');
+  assert.equal(phase(justBefore(NEW_YEAR_BEGINS)), 'eve');
+  assert.equal(phase(NEW_YEAR_BEGINS), 'newyear');
+  assert.equal(phase(justBefore(SEASON_CLOSES)), 'newyear');
+  // Already the 24th in UTC, still the evening of the 23rd in Los Angeles.
+  assert.equal(phase('2026-12-24T03:00:00.000Z'), 'advent');
+});
+
+test('head script: sets the phase at each local midnight, and nothing from 1 Jan', () => {
+  assert.equal(visit({ now: SEASON_OPENS }).phase, 'advent');
+  assert.equal(visit({ now: justBefore(EVE_BEGINS) }).phase, 'advent');
+  assert.equal(visit({ now: EVE_BEGINS }).phase, 'eve');
+  assert.equal(visit({ now: justBefore(NEW_YEAR_BEGINS) }).phase, 'eve');
+  assert.equal(visit({ now: NEW_YEAR_BEGINS }).phase, 'newyear');
+  assert.equal(visit({ now: justBefore(SEASON_CLOSES) }).phase, 'newyear');
+  const january = visit({ now: SEASON_CLOSES });
+  assert.deepEqual({ season: january.season, phase: january.phase, daypart: january.daypart }, { season: null, phase: null, daypart: null });
+});
+
+// 15 Dec: Los Angeles sunset is 16:45, so dusk runs 16:15 to 17:15 (PST = UTC−8).
+const PST = (local: string) => new Date(`${local}-08:00`).toISOString();
+
+test('daypart: dusk from 30 minutes before local sunset to 30 minutes after, night until sunrise', () => {
+  const daypart = (iso: string) => seasonDaypart(christmas2026, new Date(iso));
+  assert.equal(daypart(PST('2026-12-15T12:00:00')), 'day');
+  assert.equal(daypart(justBefore(PST('2026-12-15T16:15:00'))), 'day');
+  assert.equal(daypart(PST('2026-12-15T16:15:00')), 'dusk');
+  assert.equal(daypart(PST('2026-12-15T17:14:59')), 'dusk');
+  assert.equal(daypart(PST('2026-12-15T17:15:00')), 'night');
+  assert.equal(daypart(PST('2026-12-15T23:59:00')), 'night');
+  assert.equal(daypart(PST('2026-12-16T00:00:00')), 'night');
+  assert.equal(daypart(PST('2026-12-16T06:49:00')), 'night');
+  assert.equal(daypart(PST('2026-12-16T06:50:00')), 'day');
+  // Sunset drifts later through December: 16:52 from the 29th.
+  assert.equal(daypart(PST('2026-12-30T16:21:00')), 'day');
+  assert.equal(daypart(PST('2026-12-30T16:22:00')), 'dusk');
+  assert.equal(daypart(PST('2026-12-30T17:21:00')), 'dusk');
+  assert.equal(daypart(PST('2026-12-30T17:22:00')), 'night');
+});
+
+test('head script: sets the daypart and re-checks it every 10 minutes', () => {
+  const page = visit({ now: PST('2026-12-15T16:05:00') });
+  assert.equal(page.daypart, 'day');
+  assert.equal(page.timers.length, 1);
+  assert.equal(page.timers[0].every, SEASON_CLOCK_INTERVAL_MS);
+  assert.equal(SEASON_CLOCK_INTERVAL_MS, 10 * 60 * 1000);
+  assert.deepEqual(page.later(PST('2026-12-15T16:15:00')), { phase: 'advent', daypart: 'dusk' });
+  assert.deepEqual(page.later(PST('2026-12-15T17:15:00')), { phase: 'advent', daypart: 'night' });
+  // A tab left open over midnight picks up the new phase too.
+  assert.deepEqual(page.later(EVE_BEGINS), { phase: 'eve', daypart: 'night' });
+  assert.equal(visit({ now: PST('2026-12-15T16:15:00') }).daypart, 'dusk');
+  assert.equal(visit({ now: PST('2026-12-15T17:14:59') }).daypart, 'dusk');
+  assert.equal(visit({ now: PST('2026-12-15T17:15:00') }).daypart, 'night');
+});
+
+test('head script: ?phase= and ?daypart= preview in season and are ignored off season', () => {
+  const eve = visit({ now: PST('2026-12-15T12:00:00'), search: '?phase=eve&daypart=night' });
+  assert.deepEqual({ phase: eve.phase, daypart: eve.daypart }, { phase: 'eve', daypart: 'night' });
+  // The preview holds across the re-check.
+  assert.deepEqual(eve.later(PST('2026-12-15T13:00:00')), { phase: 'eve', daypart: 'night' });
+
+  const preview = visit({ now: '2026-07-04T18:00:00Z', search: '?season=christmas&phase=newyear&daypart=dusk' });
+  assert.deepEqual({ season: preview.season, phase: preview.phase, daypart: preview.daypart }, { season: 'christmas', phase: 'newyear', daypart: 'dusk' });
+
+  const off = visit({ now: '2027-02-10T20:00:00Z', search: '?phase=eve&daypart=night' });
+  assert.deepEqual({ season: off.season, phase: off.phase, daypart: off.daypart }, { season: null, phase: null, daypart: null });
+  const optedOut = visit({ now: PST('2026-12-15T12:00:00'), search: '?season=off&phase=eve' });
+  assert.equal(optedOut.phase, null);
+
+  const unknown = visit({ now: PST('2026-12-15T12:00:00'), search: '?phase=halloween&daypart=noon' });
+  assert.deepEqual({ phase: unknown.phase, daypart: unknown.daypart }, { phase: 'advent', daypart: 'day' });
 });
