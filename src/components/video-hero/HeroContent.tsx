@@ -7,11 +7,12 @@ import PhoneLink from '@/components/PhoneLink';
 import OfficeStatus from '@/components/OfficeStatus';
 import { PHONE_NUMBER_DISPLAY } from '@/constants/contact';
 import HeroCtaButtons from './HeroCtaButtons';
+import { HeroHolidayGreeting } from '@/components/seasonal/HolidaySeason';
 import type { VideoHeroProps } from './video-hero-types';
 
 type HeroContentProps = Pick<
   VideoHeroProps,
-  'title' | 'subtitle' | 'primaryCta' | 'secondaryCta' | 'proofLinks' | 'eyebrow' | 'phoneCta'
+  'title' | 'subtitle' | 'primaryCta' | 'secondaryCta' | 'proofLinks' | 'eyebrow' | 'phoneCta' | 'seasonal'
 > & { isMobile: boolean };
 
 const DEFAULT_PROOF_LINKS = [{ text: 'Read patient experiences', href: '/testimonials/' }];
@@ -26,12 +27,14 @@ const HeroContent: React.FC<HeroContentProps> = ({
   eyebrow,
   phoneCta,
   isMobile,
+  seasonal = false,
 }) => {
   const links = proofLinks ?? DEFAULT_PROOF_LINKS;
   const [leadProof, ...restProof] = links;
 
   return (
-    <div className={cn('text-white', isMobile ? 'w-full' : 'max-w-[44rem]')}>
+    <div className={cn('relative text-white', isMobile ? 'w-full' : 'max-w-[44rem]')}>
+      {seasonal && <HeroHolidayGreeting />}
       {eyebrow && (
         <p className="hero-rise eyebrow eyebrow--light mb-5 md:mb-7" style={{ '--d': '60ms' } as React.CSSProperties}>
           {eyebrow}

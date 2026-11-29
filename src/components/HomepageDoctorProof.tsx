@@ -5,6 +5,7 @@ import { OptimizedImage } from '@/components/seo';
 import Reveal from '@/components/motion/Reveal';
 import CountUp from '@/components/motion/CountUp';
 import { featuredReviews } from '@/data/featuredReviews';
+import { OrnamentDrop } from '@/components/seasonal/HolidaySeason';
 
 const planningReview = featuredReviews.find((review) => review.name === 'Nik Nak');
 
@@ -18,6 +19,8 @@ const CREDENTIALS = [
 /** The dentist and a real patient voice, right after the first action. */
 const HomepageDoctorProof = () => (
   <section className="relative overflow-hidden bg-ivory py-16 md:py-24" aria-label="Meet your dentist">
+    <OrnamentDrop art="noir-bauble" width={44} thread={26} className="right-[5%] top-0 hidden md:block" />
+    <OrnamentDrop art="gold-drop" width={17} thread={34} className="right-[8.5%] top-0 hidden md:block" />
     <div className="section-container grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-20">
       <div className="relative order-2 lg:order-1">
         <Reveal variant="wipe" className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-black/5 shadow-[0_40px_80px_-48px_rgba(23,18,10,0.55)] sm:aspect-[5/4] lg:aspect-[4/5]">

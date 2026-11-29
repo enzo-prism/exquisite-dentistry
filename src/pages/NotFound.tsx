@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import PageSEO from "@/components/seo/PageSEO";
+import { NotFoundOrnament } from "@/components/seasonal/HolidaySeason";
 
 const NotFound: React.FC = () => {
   return (
@@ -12,6 +13,7 @@ const NotFound: React.FC = () => {
         noindex={true}
       />
       <main className="max-w-2xl text-center space-y-6">
+        <NotFoundOrnament />
         <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground">
           Page Not Found
         </h1>

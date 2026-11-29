@@ -11,6 +11,7 @@ import DesktopNav from '@/components/nav/DesktopNav';
 import MenuGlyph from '@/components/nav/MenuGlyph';
 import MobileMenu from '@/components/nav/MobileMenu';
 import UtilityStrip from '@/components/nav/UtilityStrip';
+import { HeaderLights } from '@/components/seasonal/HolidaySeason';
 
 const LazySiteSearch = lazy(() => import('@/components/search/SiteSearch'));
 
@@ -149,6 +150,8 @@ const Navbar = () => {
               : 'border-white/[0.06] bg-black',
           )}
         />
+
+        <HeaderLights />
 
         <UtilityStrip hidden={scrolled} />
 

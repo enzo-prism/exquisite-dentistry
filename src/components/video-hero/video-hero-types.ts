@@ -43,4 +43,7 @@ export interface VideoHeroProps {
   useGradient?: boolean;
   disableVideo?: boolean;
   preferStaticOnMobile?: boolean;
+  /** Homepage only: shows the seasonal hero scene and greeting while a
+   *  season is on (see src/lib/seasonal.ts). Renders nothing off season. */
+  seasonal?: boolean;
 }

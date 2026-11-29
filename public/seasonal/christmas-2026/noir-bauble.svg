@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 82">
+  <!-- Exquisite Dentistry · Christmas 2026: black lacquer bauble with a gold Deco band. -->
+  <defs>
+    <radialGradient id="b" cx="0.34" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#5b5752"/>
+      <stop offset="0.22" stop-color="#26231f"/>
+      <stop offset="0.6" stop-color="#0f0e0c"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6f5021"/>
+      <stop offset="0.35" stop-color="#e9cf8f"/>
+      <stop offset="0.55" stop-color="#fff3cf"/>
+      <stop offset="0.8" stop-color="#b38b45"/>
+      <stop offset="1" stop-color="#5a3f17"/>
+    </linearGradient>
+    <linearGradient id="gb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7d5a26"/>
+      <stop offset="0.3" stop-color="#e3c47f"/>
+      <stop offset="0.5" stop-color="#fff0c8"/>
+      <stop offset="0.72" stop-color="#c49a50"/>
+      <stop offset="1" stop-color="#6f5021"/>
+    </linearGradient>
+    <radialGradient id="s" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="k"><circle cx="32" cy="50" r="27"/></clipPath>
+  </defs>
+  <circle cx="32" cy="4.6" r="3" fill="none" stroke="#c9a45e" stroke-width="1.4"/>
+  <rect x="25.5" y="9" width="13" height="9" rx="1.6" fill="url(#c)"/>
+  <path d="M27.6 9.6v7.8M30 9.6v7.8M32.4 9.6v7.8M34.8 9.6v7.8M37.2 9.6v7.8" stroke="#5a3f17" stroke-opacity="0.35" stroke-width="0.6"/>
+  <circle cx="32" cy="50" r="27" fill="url(#b)"/>
+  <g clip-path="url(#k)" fill="none">
+    <g stroke="url(#gb)" stroke-opacity="0.55" stroke-width="0.6">
+      <ellipse cx="32" cy="50" rx="10" ry="27"/>
+      <ellipse cx="32" cy="50" rx="20" ry="27"/>
+    </g>
+    <rect x="3" y="44.5" width="58" height="11" fill="#0b0a08"/>
+    <path d="M3 44.5h58M3 55.5h58" stroke="url(#gb)" stroke-width="1.2"/>
+    <path d="M4 53l4.5-6 4.5 6 4.5-6 4.5 6 4.5-6 4.5 6 4.5-6 4.5 6 4.5-6 4.5 6 4.5-6 4.5 6" stroke="url(#gb)" stroke-width="1" stroke-linejoin="round"/>
+    <g fill="#e9cf8f"><circle cx="8.5" cy="52" r="0.9"/><circle cx="17.5" cy="52" r="0.9"/><circle cx="26.5" cy="52" r="0.9"/><circle cx="35.5" cy="52" r="0.9"/><circle cx="44.5" cy="52" r="0.9"/><circle cx="53.5" cy="52" r="0.9"/></g>
+  </g>
+  <circle cx="32" cy="50" r="26.5" fill="none" stroke="#c9a45e" stroke-opacity="0.35" stroke-width="0.8"/>
+  <ellipse cx="22" cy="36.5" rx="5" ry="9" transform="rotate(34 22 36.5)" fill="url(#s)"/>
+  <path d="M44 63c3-2.4 5-5.7 5.6-9.4" fill="none" stroke="#e9cf8f" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

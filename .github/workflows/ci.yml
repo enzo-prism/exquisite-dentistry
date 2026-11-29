@@ -52,6 +52,9 @@ jobs:
       - name: Campaign attribution
         run: npm run test:attribution
 
+      - name: Seasonal date gate (head script boundaries, opt-out, preview)
+        run: npm run test:seasonal
+
       - name: Submission consent evidence
         run: node --import tsx --test src/__tests__/leadMeasurement.unit.ts src/__tests__/legacyVeneers.unit.ts
 

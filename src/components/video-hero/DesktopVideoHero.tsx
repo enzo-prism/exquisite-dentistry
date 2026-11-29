@@ -4,6 +4,7 @@ import type { VideoHeroProps } from './video-hero-types';
 import { getHeroHeightClasses } from '@/utils/heroHeights';
 import HeroBackdrop from './HeroBackdrop';
 import HeroContent from './HeroContent';
+import { HeroHolidayScene } from '@/components/seasonal/HolidaySeason';
 
 const DesktopVideoHero: React.FC<VideoHeroProps> = ({
   vimeoId,
@@ -17,7 +18,8 @@ const DesktopVideoHero: React.FC<VideoHeroProps> = ({
   phoneCta,
   height = 'medium',
   useGradient = false,
-  disableVideo = false
+  disableVideo = false,
+  seasonal = false
 }) => {
   const heightClasses = getHeroHeightClasses(height);
   const shouldRenderVideo = !disableVideo && !useGradient;
@@ -33,6 +35,8 @@ const DesktopVideoHero: React.FC<VideoHeroProps> = ({
         scrim="desktop"
       />
 
+      {seasonal && <HeroHolidayScene variant="desktop" />}
+
       <div className="section-container relative z-20 w-full py-24 lg:py-28">
         <HeroContent
           title={title}
@@ -42,6 +46,7 @@ const DesktopVideoHero: React.FC<VideoHeroProps> = ({
           proofLinks={proofLinks}
           eyebrow={eyebrow}
           phoneCta={phoneCta}
+          seasonal={seasonal}
           isMobile={false}
         />
       </div>

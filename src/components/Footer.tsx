@@ -36,6 +36,7 @@ import { GOOGLE_MAPS_SHORT_URL } from '@/constants/urls';
 import { INSURANCE_FOOTER_SUMMARY } from '@/data/insurance';
 import { generateUTMUrl, UTM_PARAMETERS } from '@/utils/utmTracking';
 import { openAnalyticsPreferences } from '@/utils/googleAnalytics';
+import { FooterHolidayGreeting } from '@/components/seasonal/HolidaySeason';
 
 type FooterLink = {
   label: string;
@@ -163,6 +164,8 @@ const Footer = () => {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(40rem_24rem_at_100%_0%,rgba(185,162,124,0.12),transparent_70%),radial-gradient(36rem_28rem_at_0%_100%,rgba(255,255,255,0.03),transparent_70%)]"
         aria-hidden="true"
       />
+
+      <FooterHolidayGreeting />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-10">
         {/* CTA Panel */}

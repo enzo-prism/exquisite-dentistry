@@ -86,6 +86,7 @@ const IndexPage: React.FC = () => {
         }}
         eyebrow="Near Beverly Hills · Since 2006"
         phoneCta
+        seasonal
         height="large"
         proofLinks={[...HOMEPAGE_HERO_PROOF_LINKS]}
         useGradient={false}

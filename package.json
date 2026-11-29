@@ -37,6 +37,7 @@
     "generate:blog-index": "node --import tsx scripts/generate-blog-index.ts",
     "test:attribution": "node --import tsx --test src/__tests__/utmTracking.unit.ts src/__tests__/openaiClickReference.unit.ts src/__tests__/confirmedSubmission.unit.ts",
     "test:redirect-config": "node scripts/test-redirect-config.mjs",
+    "test:seasonal": "node --import tsx --test src/__tests__/seasonal.unit.ts",
     "test:patient-confidence": "node --import tsx --test src/__tests__/appointmentOutcomes.unit.ts src/__tests__/pricingTrust.unit.ts src/__tests__/sharedTreatment.unit.tsx",
     "report:appointment-outcomes": "node --import tsx scripts/report-appointment-outcomes.ts"
   },

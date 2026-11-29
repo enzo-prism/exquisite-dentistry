@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Exquisite Dentistry · Christmas 2026: a four-point gold glint. -->
+  <defs>
+    <radialGradient id="g" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="0.35" stop-color="#f6e2ad"/>
+      <stop offset="1" stop-color="#c9a45e"/>
+    </radialGradient>
+  </defs>
+  <path d="M12 0c.7 6.9 4.1 10.6 12 12-7.9 1.4-11.3 5.1-12 12-.7-6.9-4.1-10.6-12-12 7.9-1.4 11.3-5.1 12-12z" fill="url(#g)"/>
+</svg>

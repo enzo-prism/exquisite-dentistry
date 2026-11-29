@@ -8,10 +8,20 @@ import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/motion/Reveal';
 import { useInView } from '@/hooks/use-in-view';
 import { cn } from '@/lib/utils';
+import { SeasonSparkles } from '@/components/seasonal/HolidaySeason';
 import { PHONE_NUMBER_DISPLAY } from '@/constants/contact';
 import { SCHEDULE_CONSULTATION_PATH } from '@/constants/urls';
 import { CONSULTATION_DETAILS } from '@/data/consultation';
 import { trackConsultationIntent } from '@/utils/vercelAnalytics';
+
+// Gold stars that twinkle once in the empty upper corners (seasonal only).
+const FIRST_VISIT_SPARKS = [
+  { top: '7%', right: '8%', size: 13, delay: 0 },
+  { top: '12%', right: '13.5%', size: 7, delay: 420 },
+  { top: '4.5%', right: '17%', size: 6, delay: 800 },
+  { top: '9%', left: '7%', size: 9, delay: 260 },
+  { top: '5%', left: '11%', size: 6, delay: 640 },
+] as const;
 
 /**
  * What happens after you reach out — three steps on a gold line that draws
@@ -26,6 +36,7 @@ const FirstVisitSteps: React.FC = () => {
         className="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(185,162,124,0.18),transparent_65%)]"
         aria-hidden="true"
       />
+      <SeasonSparkles sparks={FIRST_VISIT_SPARKS} className="hidden lg:block" />
       <div className="section-container relative">
         <SectionHeading
           id="first-visit-steps-heading"

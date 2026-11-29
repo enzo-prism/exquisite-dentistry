@@ -5,6 +5,7 @@ import { readFile, stat } from "node:fs/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { componentTagger } from "lovable-tagger";
 import { getLegacyVeneersPath } from "./src/constants/legacyVeneers";
+import { activeSeason, buildSeasonScript } from "./src/lib/seasonal";
 
 const legacyVeneersDocumentsPlugin = (): Plugin => {
   let publicDirectory: string;
@@ -125,6 +126,17 @@ const googleSiteVerificationPlugin = (rawToken?: string): Plugin => {
   };
 };
 
+// Seasonal layer: a tiny inline <head> script decides the season before first
+// paint (see src/lib/seasonal.ts). It lands at the end of <head>, after the
+// favicon links it swaps, so prerender-static.ts copies it into every route.
+const seasonalHeadScriptPlugin = (): Plugin => ({
+  name: "seasonal-head-script",
+  transformIndexHtml: () =>
+    activeSeason
+      ? [{ tag: "script", attrs: { id: "season-script" }, children: buildSeasonScript(activeSeason), injectTo: "head" as const }]
+      : [],
+});
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
@@ -139,6 +151,7 @@ export default defineConfig(({ mode }) => {
       port: 8080,
     },
     plugins: [
+      seasonalHeadScriptPlugin(),
       {
         name: 'veneer-headline-test',
         async transformIndexHtml() {

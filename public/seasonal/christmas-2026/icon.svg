@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Exquisite Dentistry · Christmas 2026 favicon: a gold bauble on black. -->
+  <defs>
+    <radialGradient id="b" cx="0.36" cy="0.3" r="0.82">
+      <stop offset="0" stop-color="#fff6d8"/>
+      <stop offset="0.2" stop-color="#f1d593"/>
+      <stop offset="0.5" stop-color="#c99f52"/>
+      <stop offset="0.85" stop-color="#7f5b26"/>
+      <stop offset="1" stop-color="#4a3313"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0b0a08"/>
+  <rect x="27" y="9" width="10" height="7" rx="1.4" fill="#d8b979"/>
+  <circle cx="32" cy="37" r="21" fill="url(#b)"/>
+  <path d="M11.5 37h41" stroke="#fff3cf" stroke-opacity="0.6" stroke-width="2.4"/>
+  <ellipse cx="24.5" cy="28" rx="4" ry="6.6" transform="rotate(32 24.5 28)" fill="#fff" fill-opacity="0.5"/>
+</svg>
