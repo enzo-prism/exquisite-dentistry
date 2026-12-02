@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Phone, Search } from 'lucide-react';
 import ImageComponent from '@/components/Image';
@@ -40,6 +40,16 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDesktopPanelOpen, setIsDesktopPanelOpen] = useState(false);
 
+  const menuTrigger = useRef<HTMLButtonElement>(null);
+  const desktopSearchTrigger = useRef<HTMLButtonElement>(null);
+  const searchOpener = useRef<HTMLElement | null>(null);
+
+  const restoreSearchFocus = useCallback(() => {
+    const previous = searchOpener.current;
+    const fallback = desktopSearchTrigger.current?.offsetWidth ? desktopSearchTrigger.current : menuTrigger.current;
+    (previous?.isConnected && previous.offsetWidth ? previous : fallback)?.focus({ preventScroll: true });
+  }, []);
+
   const prefetchSearch = useCallback(() => {
     import('@/components/search/SiteSearch').catch(() => undefined);
   }, []);
@@ -49,6 +59,8 @@ const Navbar = () => {
   }, []);
 
   const openSearch = useCallback(() => {
+    searchOpener.current = document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+      ? document.activeElement : null;
     setShouldMountSearch(true);
     setIsSearchOpen(true);
     trackSiteSearchOpened({ source: 'navbar' });
@@ -190,6 +202,7 @@ const Navbar = () => {
               onMouseEnter={prefetchSearch}
               onFocus={prefetchSearch}
               className={DESKTOP_ICON_BUTTON_CLASS}
+              ref={desktopSearchTrigger}
               aria-label="Search site"
               aria-keyshortcuts="Meta+K Control+K"
               title="Search (⌘K)"
@@ -256,6 +269,7 @@ const Navbar = () => {
                 <button
                   type="button"
                   className={MOBILE_ICON_BUTTON_CLASS}
+                  ref={menuTrigger}
                   aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                   aria-expanded={isMobileMenuOpen}
                 >
@@ -276,7 +290,7 @@ const Navbar = () => {
 
       {shouldMountSearch ? (
         <Suspense fallback={null}>
-          <LazySiteSearch open={isSearchOpen} onOpenChange={setIsSearchOpen} />
+          <LazySiteSearch open={isSearchOpen} onOpenChange={setIsSearchOpen} restoreFocus={restoreSearchFocus} />
         </Suspense>
       ) : null}
     </>

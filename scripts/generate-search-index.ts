@@ -211,7 +211,7 @@ const buildSearchIndex = (): SearchIndexFile => {
       if (page.indexable === false) continue;
       const href = normalizeHref(page.path);
       byHref.set(href.toLowerCase(), {
-        type: page.kind === 'post' ? 'blog' : 'page',
+        type: href === '/veneers/' ? 'service' : page.kind === 'post' ? 'blog' : 'page',
         title: page.title,
         description: page.description,
         href,

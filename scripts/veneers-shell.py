@@ -73,7 +73,14 @@ def text_of(source, node):
 def remove_legacy_shell(source):
     tree = Boundaries(source)
     removed = set()
+    ranges = []
     for node in tree.elements:
+        # The static archive has no reply forms. Drop counters that link to them.
+        if node.tag == 'a' and 'comments-link' in node.classes and node.attrs.get('href', '').endswith('#respond'):
+            counter = node.closest(lambda item: 'meta-comments' in item.classes) or node
+            line_start = source.rfind('\n', 0, counter.start) + 1
+            start = counter.start if source[line_start:counter.start].strip() else line_start
+            ranges.append((start, counter.end))
         if 'nav-links-con' in node.classes:
             parent = node.closest(lambda item: 'e-parent' in item.classes)
             # A hero may contain a phone row, but its photograph and brand art stay.
@@ -93,7 +100,8 @@ def remove_legacy_shell(source):
             removed.add(node)
         if node.attrs.get('data-elementor-type') == 'footer' and node.attrs.get('data-elementor-id') == '322':
             removed.add(node)
-    ranges = sorted((node.start, node.end) for node in removed)
+    ranges.extend((node.start, node.end) for node in removed)
+    ranges.sort()
     merged = []
     for start, end in ranges:
         if end <= start:

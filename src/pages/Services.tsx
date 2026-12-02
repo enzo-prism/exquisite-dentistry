@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import React from 'react';
+import { useSectionFragment } from '@/hooks/useSectionFragment';
 import PageSEO from '@/components/seo/PageSEO';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -53,9 +54,7 @@ const getIcon = (iconName: string) => {
 };
 
 const Services = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  useSectionFragment();
 
   const meta = ROUTE_METADATA['/services'];
 

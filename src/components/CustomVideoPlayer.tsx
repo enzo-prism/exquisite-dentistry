@@ -169,26 +169,16 @@ const CustomVideoPlayer: React.FC<CustomVideoPlayerProps> = ({
     resetControlsTimeout();
   }, [resetControlsTimeout]);
 
-  // Keyboard controls (removed mute functionality)
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!containerRef.current?.contains(document.activeElement)) return;
-      
-      switch (e.code) {
-        case 'Space':
-          e.preventDefault();
-          handleContainerClick();
-          break;
-        case 'KeyF':
-          e.preventDefault();
-          handleFullscreen();
-          break;
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [handleContainerClick, handleFullscreen]);
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault();
+      handleContainerClick();
+    } else if (event.code === 'KeyF') {
+      event.preventDefault();
+      handleFullscreen();
+    }
+  };
 
   return (
     <AspectRatio 
@@ -199,10 +189,11 @@ const CustomVideoPlayer: React.FC<CustomVideoPlayerProps> = ({
         ref={containerRef}
         className="relative w-full h-full bg-black rounded-lg overflow-hidden"
         onClick={handleContainerClick}
+        onKeyDown={handleKeyDown}
         onMouseMove={handleMouseMove}
         tabIndex={0}
         role="button"
-        aria-label={isPlaying ? 'Pause video' : 'Play video'}
+        aria-label={isPlaying ? `Pause ${title}` : `Play ${title}`}
         style={{
           position: 'relative'
         }}

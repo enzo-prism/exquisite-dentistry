@@ -87,6 +87,18 @@
     },
     {
       "type": "service",
+      "title": "Porcelain Veneers in Los Angeles | Exquisite Dentistry",
+      "description": "Explore porcelain veneers in Los Angeles with Dr. Alexie Aguil. See the process, real smile results, and how to request a consultation at Exquisite Dentistry.",
+      "href": "/veneers/",
+      "h1": "Porcelain veneers in Los Angeles",
+      "keywords": [
+        "veneers",
+        "Exquisite Veneers LA"
+      ],
+      "id": "service:/veneers/"
+    },
+    {
+      "type": "service",
       "title": "Root Canal Therapy in Los Angeles",
       "description": "Root canal evaluations, digital imaging, and comfort planning with Dr. Aguil on Wilshire Blvd in Los Angeles.",
       "href": "/root-canal/",
@@ -743,18 +755,6 @@
       "href": "/transformation-stories/",
       "h1": "Client Transformation Stories",
       "id": "page:/transformation-stories/"
-    },
-    {
-      "type": "page",
-      "title": "Porcelain Veneers in Los Angeles | Exquisite Dentistry",
-      "description": "Explore porcelain veneers in Los Angeles with Dr. Alexie Aguil. See the process, real smile results, and how to request a consultation at Exquisite Dentistry.",
-      "href": "/veneers/",
-      "h1": "Porcelain veneers in Los Angeles",
-      "keywords": [
-        "veneers",
-        "Exquisite Veneers LA"
-      ],
-      "id": "page:/veneers/"
     },
     {
       "type": "page",

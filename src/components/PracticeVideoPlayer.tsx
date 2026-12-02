@@ -179,7 +179,8 @@ const PracticeVideoPlayer: React.FC<PracticeVideoPlayerProps> = ({
 
   const handleKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
-      if (event.code === 'Space' || event.code === 'Enter') {
+      if (event.target !== event.currentTarget) return;
+      if (event.key === ' ' || event.key === 'Enter') {
         event.preventDefault();
         handleTogglePlay();
       } else if (event.code === 'KeyF') {
@@ -235,7 +236,7 @@ const PracticeVideoPlayer: React.FC<PracticeVideoPlayerProps> = ({
         onKeyDown={isInteractive ? handleKeyDown : undefined}
         tabIndex={isInteractive ? 0 : -1}
         role={isInteractive ? 'button' : undefined}
-        aria-label={isInteractive ? (isPlaying ? 'Pause video' : 'Play video') : undefined}
+        aria-label={isInteractive ? (isPlaying ? `Pause ${title}` : `Play ${title}`) : undefined}
         style={{ borderRadius: 'inherit' }}
       >
         {!isReady && (
@@ -315,7 +316,7 @@ const PracticeVideoPlayer: React.FC<PracticeVideoPlayerProps> = ({
                   handleTogglePlay();
                 }}
                 className="bg-white/15 hover:bg-white/25 text-white rounded-full p-2 transition-all duration-200 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-gold/50"
-                aria-label={isPlaying ? 'Pause video' : 'Play video'}
+                aria-label={isPlaying ? `Pause ${title}` : `Play ${title}`}
               >
                 {isPlaying ? (
                   <Pause className="h-5 w-5" fill="currentColor" />

@@ -625,6 +625,9 @@ def main():
   s=re.sub(r'<div class="elementor-field" id="form-field-field_6a65e3f">.*?</div></div>','',s,flags=re.S)
   s=re.sub(r'<script\b[^>]*src=["\'][^"\']*(?:recaptcha|google\.com/recaptcha)[^"\']*["\'][^>]*>.*?</script>','',s,flags=re.I|re.S)
   s=re.sub(r'(src=["\'])https://www\.google\.com/maps/embed/v1/place\?[^"\']+',lambda m:m.group(1)+'https://maps.google.com/maps?q=6227%20Wilshire%20Boulevard%2C%20Los%20Angeles%2C%20CA%2090048&amp;z=12&amp;output=embed',s)
+  # The original telephone pattern fails to compile under HTML's Unicode sets rules.
+  if entry['path'] == '/veneers/contact/':
+   s=s.replace('pattern="[0-9()#&amp;+*-=.]+"',r'pattern="(?=.*[0-9])[0-9\s\(\)#&amp;+*=.\-]+"')
   # Retired CallRail numbers must not receive consultation calls.
   s=replace_retired_phones(s)
   s=repair_metadata(s)

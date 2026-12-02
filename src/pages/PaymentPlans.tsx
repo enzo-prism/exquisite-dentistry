@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSectionFragment } from '@/hooks/useSectionFragment';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarClock, CreditCard, ShieldCheck, Sparkles } from 'lucide-react';
 
@@ -53,6 +54,7 @@ const creditScoreFaq = {
 };
 
 const PaymentPlans = () => {
+  useSectionFragment();
   const meta = ROUTE_METADATA['/payment-plans'];
 
   useCherryWidgetRegistration({ enabled: true });
@@ -297,7 +299,7 @@ const PaymentPlans = () => {
 
         <section
           id="payment-plan-options"
-          className="border-y border-border/70 bg-stone-50 py-16 md:py-20"
+          className="scroll-mt-24 border-y border-border/70 bg-stone-50 py-16 md:py-20"
         >
           <div className="container mx-auto px-4">
             <div className="mx-auto max-w-6xl">
