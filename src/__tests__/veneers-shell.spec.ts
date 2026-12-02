@@ -69,7 +69,7 @@ test('one integrated desktop shell preserves the original pages, archive, and ar
   test.setTimeout(90_000);
   await page.setViewportSize({ width: 1440, height: 900 });
   const pages = [
-    ['/veneers/', 'Home', 'The Naturally Radiant Smile You’ve Always Dreamed Of'],
+    ['/veneers/', 'Home', 'Porcelain veneers in Los Angeles'],
     ['/veneers/process/', 'Process', 'Our Process: Experience the Power of Precision'],
     ['/veneers/results/', 'Results', 'Results Beyond Expectations'],
     ['/veneers/about/', 'About', 'About Dr. Alexie Aguil'],
@@ -223,7 +223,7 @@ test('320px shell stays within the viewport with closed and expanded navigation'
   await expectNoHorizontalOverflow(page);
   await page.locator(TOGGLE).click();
   await expectClosedMenuLinksCannotReceiveFocus(page);
-  await expect(page.getByRole('heading', { name: 'The Naturally Radiant Smile You’ve Always Dreamed Of', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Porcelain veneers in Los Angeles', exact: true })).toBeVisible();
   await expect(page.locator(FOOTER)).toBeVisible();
 });
 

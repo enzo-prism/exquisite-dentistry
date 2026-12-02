@@ -217,3 +217,54 @@ export const ABOUT_PHILOSOPHY = [
     body: 'We keep the setting calm and take the time to explain your options, so each visit feels unhurried and you know what to expect.',
   },
 ] as const;
+
+export const FRONT_TEETH_COMPARISON =
+  'Two veneers focus on the middle pair. Four include the tooth on either side. At a consultation, Dr. Aguil can show you how each option would sit beside the teeth you want to keep as they are.';
+
+export const FRONT_TEETH_FAQS = [
+  {
+    question: 'Is it better to veneer 2 or 4 front teeth?',
+    answer: 'That depends on which teeth you want to change. Ask Dr. Aguil to compare a plan for the central pair with one that includes the neighboring teeth.'
+  },
+  {
+    question: 'How long do they last?',
+    answer: 'With good daily hygiene and regular checkups, porcelain veneers are a long-lasting option, especially with nightguard use for clenching and mindful habits.'
+  },
+  {
+    question: 'Will they look natural?',
+    answer: 'We customize translucency, texture, and edge design to your facial features. The goal is believable teeth, not identical “blocks.”'
+  }
+];
+
+export const SAME_DAY_FAQS = [
+  {
+    question: 'Can I get a same-day dental appointment in Los Angeles?',
+    answer:
+      'Often, yes. We hold room in the schedule for urgent needs when we can, especially earlier in the day. The office is open Monday through Thursday, so the best first step is to call as early as you can and describe what is going on. If we cannot see you the same day, we will tell you honestly and help you plan the soonest sensible visit.',
+  },
+  {
+    question: 'What can actually be done in a single visit?',
+    answer:
+      'An exam with X-rays and a diagnosis, relief for most pain, in-office whitening, smoothing a small chip, composite bonding in select cases, recementing a crown when the tooth underneath is sound, and placing a temporary restoration to protect a tooth. What your visit includes depends on what the exam shows.',
+  },
+  {
+    question: 'Can veneers or crowns be finished the same day?',
+    answer:
+      'Not at our office. Our porcelain veneers and crowns are crafted by a dental lab, which takes more than one visit but is part of how we control the fit and the final result. What we often can do the same day is protect the tooth, place a well-made temporary, and start the plan.',
+  },
+  {
+    question: 'What should I do if I have a dental emergency after hours?',
+    answer:
+      'Call us and follow the guidance on our emergency dentist page, which covers common situations like a knocked-out tooth, a broken tooth, or swelling. If you have signs of a serious infection, such as facial swelling with fever or difficulty swallowing or breathing, go to an emergency room first.',
+  },
+  {
+    question: 'Will I know the cost before treatment starts?',
+    answer:
+      'Yes. After the exam we explain what we found, what we recommend, and what it costs, before anything begins. If treatment can wait, we will say so. If you want to spread the cost over time, you can review Cherry financing options on our payment plans page.',
+  },
+  {
+    question: 'Do I need to be an existing patient to be seen promptly?',
+    answer:
+      'No. New patients with urgent needs are welcome. When you call, tell us what happened, where the tooth is, and how long it has been bothering you, and bring a list of any medications. That helps us reserve the right amount of time and see you sooner.',
+  },
+];

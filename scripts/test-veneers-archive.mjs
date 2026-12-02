@@ -40,6 +40,9 @@ assert.ok(fs.existsSync(path.join(directory, 'assets/exquisiteveneersla.com/wp-c
 const searchIndex = fs.readFileSync(path.join(root, 'public', manifest.searchIndex.path));
 assert.equal(digest(searchIndex), manifest.searchIndex.sha256, 'Search index hash matches');
 assert.equal(JSON.parse(searchIndex).pages.filter(page => page.kind === 'post').length, 16, 'Search covers every original article');
+// The archive also links to standalone treatment pages served by React.
+const appRoutes = new Set([...fs.readFileSync(path.join(root, 'src/App.tsx'), 'utf8')
+  .matchAll(/<Route path="([^"]+)"/g)].map(([, route]) => route.replace(/\/$/, '') + '/'));
 const visitedScripts = new Set();
 let references = 0;
 
@@ -136,6 +139,13 @@ for (const page of manifest.pages) {
     }
     const schemas = [...markup.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>(.*?)<\/script>/gs)].map(match => JSON.parse(match[1]));
     assert.ok(schemas.some(schema => schemaHasType(schema, 'BreadcrumbList')), `Breadcrumb schema exists: ${page.path}`);
+    if (['/veneers/', '/veneers/contact/'].includes(page.path)) {
+      for (const key of ['article:modified_time', 'og:updated_time']) {
+        assert.equal(metadata.get(key), page.lastModified, `Current modification date on ${page.path}: ${key}`);
+      }
+      const webPage = schemas.flatMap(schema => schema['@graph'] ?? [schema]).find(node => node['@type'] === 'WebPage');
+      assert.equal(webPage.dateModified, page.lastModified);
+    }
     if (page.path === '/veneers/') {
       assert.equal(page.title, 'Porcelain Veneers in Los Angeles | Exquisite Dentistry');
       assert.equal(metadata.get('og:title'), page.title);
@@ -165,7 +175,7 @@ for (const page of manifest.pages) {
     if (href.startsWith('/veneers/assets/') || href.endsWith('/shell.css') || href.endsWith('/shell.js')) { verifyLocalReference(href, page.path); continue; }
     const pathname = href.split(/[?#]/)[0];
     const route = pathname.endsWith('/') ? pathname : `${pathname}/`;
-    assert.ok(paths.has(route), `Archived navigation resolves: ${href} in ${page.path}`);
+    assert.ok(paths.has(route) || appRoutes.has(route), `Veneer navigation resolves: ${href} in ${page.path}`);
   }
   if (!page.indexable) assert.ok(/noindex/.test(markup), `Noindex on noncanonical/test archive ${page.path}`);
 }

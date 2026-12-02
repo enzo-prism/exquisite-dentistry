@@ -21,6 +21,22 @@ test('complete treatment content and navigation work without JavaScript', async 
   await context.close();
 });
 
+test('front-teeth and same-day answers and next steps work without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(`${preview}/veneers/front-teeth-veneers-los-angeles/`);
+  await expect(page.getByText('Two veneers focus on the middle pair.', { exact: false })).toBeVisible();
+  await page.getByRole('link', { name: 'Cost of two front teeth veneers', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(TWO_FRONT_VENEERS.h1);
+
+  await page.goto(`${preview}/same-day-dentist/`);
+  await expect(page.getByText(/Our office is open Monday-Thursday/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Check PPO benefits', exact: true })).toHaveAttribute('href', '/insurance/');
+  await page.getByText('Do I need to be an existing patient to be seen promptly?', { exact: true }).click();
+  await expect(page.getByText(/New patients with urgent needs are welcome/)).toBeVisible();
+  await context.close();
+});
+
 test('hydration preserves the original content DOM and metadata without warnings', async ({ page }) => {
   const errors: string[] = [];
   page.on('console', message => { if (/hydrat|did not match|server HTML|Minified React error/i.test(message.text())) errors.push(message.text()); });

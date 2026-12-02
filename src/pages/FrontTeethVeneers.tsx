@@ -15,6 +15,7 @@ import InternalLinkingWidget from '@/components/InternalLinkingWidget';
 import RelatedArticles from '@/components/RelatedArticles';
 import { SCHEDULE_CONSULTATION_PATH } from '@/constants/urls';
 import { PHONE_NUMBER_DISPLAY } from '@/constants/contact';
+import { FRONT_TEETH_COMPARISON, FRONT_TEETH_FAQS } from '@/data/treatmentPageContent';
 import { trackCTAClick } from '@/utils/googleAdsTracking';
 
 const FrontTeethVeneers = () => {
@@ -61,21 +62,6 @@ const FrontTeethVeneers = () => {
       step: '04',
       title: 'Delivery & Protection',
       detail: 'Hand-layered porcelain is bonded, bite is calibrated, and protective guidance is provided.'
-    }
-  ];
-
-  const faqs = [
-    {
-      question: 'Is it better to veneer 2 or 4 front teeth?',
-      answer: 'That depends on which teeth you want to change. Ask Dr. Aguil to compare a plan for the central pair with one that includes the neighboring teeth.'
-    },
-    {
-      question: 'How long do they last?',
-      answer: 'With good daily hygiene and regular checkups, porcelain veneers are a long-lasting option, especially with nightguard use for clenching and mindful habits.'
-    },
-    {
-      question: 'Will they look natural?',
-      answer: 'We customize translucency, texture, and edge design to your facial features. The goal is believable teeth, not identical “blocks.”'
     }
   ];
 
@@ -155,7 +141,7 @@ const FrontTeethVeneers = () => {
               Two vs. four front teeth veneers: what changes?
             </h1>
             <p className="mt-6 text-lg text-muted-foreground max-w-3xl">
-              Two veneers focus on the middle pair. Four include the tooth on either side. At a consultation, Dr. Aguil can show you how each option would sit beside the teeth you want to keep as they are.
+              {FRONT_TEETH_COMPARISON}
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
               <Button size="lg" asChild>
@@ -365,7 +351,7 @@ const FrontTeethVeneers = () => {
               <p className="text-muted-foreground">Straight answers before you invest.</p>
             </div>
             <div className="space-y-6">
-              {faqs.map((faq) => (
+              {FRONT_TEETH_FAQS.map((faq) => (
                 <div key={faq.question} className="bg-white border border-border rounded-lg p-5 shadow-sm">
                   <h3 className="text-lg font-semibold text-foreground mb-2">{faq.question}</h3>
                   <p className="text-muted-foreground">{faq.answer}</p>

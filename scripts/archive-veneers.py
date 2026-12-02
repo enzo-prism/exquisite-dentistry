@@ -397,6 +397,12 @@ def scan_and_commit(labeled_texts, outputs, write_log=None):
  commit_generated_outputs(outputs, leftovers, write_log=write_log)
  return leftovers
 
+# Significant edits to the published documents after the WordPress capture.
+PATIENT_COPY_REVISED = {
+ '/veneers/': '2026-12-01T21:11:27-08:00',
+ '/veneers/contact/': '2026-12-01T21:11:27-08:00',
+}
+
 PAGE_SEO = {
  '/veneers/': ('Porcelain Veneers in Los Angeles | Exquisite Dentistry', 'Explore porcelain veneers in Los Angeles with Dr. Alexie Aguil. See the process, real smile results, and how to request a consultation at Exquisite Dentistry.'),
  '/veneers/about/': ('About Dr. Alexie Aguil | Veneers in Los Angeles', 'Meet Dr. Alexie Aguil at Exquisite Dentistry in Los Angeles. Explore his approach to porcelain veneers, smile design, and personalized consultation planning.'),
@@ -414,7 +420,11 @@ def update_page_seo(s,entry):
  title,description=seo
  entry['title']=title;entry['description']=description
  s=re.sub(r'<title>.*?</title>','<title>'+html.escape(title)+'</title>',s,count=1,flags=re.I|re.S)
- for attribute,key,value in [('name','description',description),('property','og:title',title),('name','twitter:title',title),('property','og:description',description),('name','twitter:description',description)]:
+ meta=[('name','description',description),('property','og:title',title),('name','twitter:title',title),('property','og:description',description),('name','twitter:description',description)]
+ if entry['path'] in PATIENT_COPY_REVISED:
+  for key in ('article:modified_time','og:updated_time'):
+   meta.append(('property',key,entry['lastModified']))
+ for attribute,key,value in meta:
   pattern=r'<meta\b[^>]*(?:name|property)=["\']'+re.escape(key)+r'["\'][^>]*>'
   tag='<meta '+attribute+'="'+key+'" content="'+html.escape(value,quote=True)+'" />'
   if re.search(pattern,s,re.I):s=re.sub(pattern,lambda _:tag,s,flags=re.I)
@@ -427,7 +437,9 @@ def update_page_seo(s,entry):
    # clinical review credit; the original authors remain on actual posts.
    graph[:]=[node for node in graph if node.get('@type')!='Article' and not (node.get('@type')=='Person' and '/author/' in node.get('@id',''))]
    for node in graph:
-    if node.get('@type')=='WebPage':node.update(name=title,description=description)
+    if node.get('@type')=='WebPage':
+     node.update(name=title,description=description)
+     if entry['path'] in PATIENT_COPY_REVISED:node['dateModified']=entry['lastModified']
   return match.group(1)+json.dumps(data,ensure_ascii=False,separators=(',',':'))+match.group(3)
  return re.sub(r'(<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>)(.*?)(</script\s*>)',patch_schema,s,flags=re.I|re.S)
 
@@ -538,7 +550,9 @@ def main():
  for p in pages:
   entry={'path':route_path(p['path']),'sourcePath':p['path'],'title':p['title'],'indexable':p['kind']!='archive' and p['path']!='/nav-test-page-2/','sourceSha256':hashlib.sha256(p['raw'].encode()).hexdigest(),'kind':p['kind']}
   if p.get('api_id') in api:
-   entry['lastModified']=api[p['api_id']]['modified_gmt']+'Z';entry['lastmod']=entry['lastModified']
+   updated=api[p['api_id']]['modified_gmt']+'Z'
+   updated=max(updated,PATIENT_COPY_REVISED.get(entry['path'],updated))
+   entry['lastModified']=updated;entry['lastmod']=updated
   h1=re.search(r'<h1\b[^>]*>(.*?)</h1>',p['raw'],re.S|re.I)
   if h1:entry['h1']=replace_retired_phones(html.unescape(re.sub('<[^>]+>','',h1.group(1))).strip())
   scanned=Scan();scanned.feed(p['raw']);desc=scanned.metadata.get('description')
@@ -630,7 +644,11 @@ def main():
  for p,entry in zip(pages,routes):
   if not entry['indexable'] or p.get('api_id') not in api:continue
   data=api[p['api_id']]
-  content=re.sub(r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>',' ',data['content']['rendered'],flags=re.I|re.S)
+  content=data['content']['rendered']
+  if entry['path'] in PATIENT_COPY_REVISED:
+   # Index maintained patient copy from the page we publish.
+   content=re.search(r'<main\b[^>]*>(.*?)</main>',html_by_path[entry['path']],re.S).group(1)
+  content=re.sub(r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>',' ',content,flags=re.I|re.S)
   text=replace_retired_phones(html.unescape(re.sub('<[^>]+>',' ',content)))
   item={'path':entry['path'],'title':entry['title'] if entry['path'] in PAGE_SEO else html.unescape(data['title']['rendered']),'text':' '.join(text.split()),'kind':entry['kind']}
   if p['api_id'] in cards:item['cardHtml']=replace_retired_phones(cards[p['api_id']])

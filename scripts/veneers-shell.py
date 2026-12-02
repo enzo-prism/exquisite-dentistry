@@ -129,8 +129,50 @@ def current_section(path, kind):
     return path
 
 
+# The immutable Elementor capture supplies the layout. These widget IDs identify
+# the editable heading or paragraph without touching its typography or images.
+VENEER_HOME_COPY = {
+    '1cc370d': 'Porcelain veneers in Los Angeles',
+    'b73ed14': 'At our Wilshire Boulevard office, Dr. Alexie Aguil helps you decide which teeth you want to change. Your consultation covers your goals, tooth and gum health, and the options for your smile.',
+    'e80d06c': 'Are porcelain veneers right for me?',
+    'e60f146': 'If you want to change a chipped edge, a small gap, or the shade of a front tooth, Dr. Aguil will check your enamel, gums and bite. Ask whether bonding, whitening or veneers would suit the change you have in mind.',
+    'f2d81be': 'What affects the cost of veneers?',
+    'f47a28c': 'Your estimate depends on the number of teeth, the material and any preparation they need. Ask for a written estimate covering planning, temporary veneers, final veneers and follow-up. Read our <a href="/veneers/cost-los-angeles/">Los Angeles veneer cost guide</a>.',
+    'b02d95c': 'What happens at the consultation?',
+    'e7dbde5': 'Tell Dr. Aguil what you like about your smile and what you want to change. He examines your teeth and bite, discusses shade and shape with you, and explains the treatment options and next steps.',
+    'f6b14cb': 'How many front teeth would I treat?',
+    '294769a': 'Two veneers cover the middle pair of front teeth. Four include the neighboring tooth on each side. The right count depends on which teeth you want to change and how they will look beside your natural teeth.',
+    '1b522ea': 'You can <a href="/veneers/front-teeth-veneers-los-angeles/">compare two and four front teeth veneers</a> or <a href="/veneers/results/">browse before-and-after photos</a> before your visit.',
+}
+
+
+def update_home_copy(source):
+    edits = []
+    found = set()
+    for node in Boundaries(source).elements:
+        if node.tag not in {'h1', 'h2', 'p'}:
+            continue
+        widget = node.closest(lambda item: item.attrs.get('data-id') in VENEER_HOME_COPY)
+        if widget:
+            key = widget.attrs['data-id']
+            if key in found:
+                raise ValueError(f'Multiple text elements in veneer home widget {key}')
+            found.add(key)
+            edits.append((node.start_end, source.rindex('</', node.start_end, node.end), VENEER_HOME_COPY[key]))
+    if found != VENEER_HOME_COPY.keys():
+        raise ValueError(f'Missing veneer home widgets: {VENEER_HOME_COPY.keys() - found}')
+    for start, end, replacement in reversed(edits):
+        source = source[:start] + replacement + source[end:]
+    return source
+
+
 def render_shell(source, route):
     source = remove_legacy_shell(source)
+    if route['path'] == '/veneers/':
+        source = update_home_copy(source)
+        route['h1'] = VENEER_HOME_COPY['1cc370d']
+    elif route['path'] == '/veneers/contact/':
+        source = source.replace('West Hollywood, CA 90048', 'Los Angeles, CA 90048')
     # Native fragment navigation clears the sticky header on every document.
     edits = []
     for node in Boundaries(source).elements:

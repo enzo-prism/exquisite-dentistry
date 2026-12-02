@@ -11,6 +11,9 @@ import path from "node:path";
 import { servicePageConfigs, type ServicePageConfig } from "../src/data/servicePages";
 import { locationPageConfigs, type LocationPageConfig } from "../src/data/locationPages";
 import {
+  FRONT_TEETH_COMPARISON,
+  FRONT_TEETH_FAQS,
+  SAME_DAY_FAQS,
   ABOUT_CREDENTIALS,
   ABOUT_PHILOSOPHY,
   COSMETIC_FAQS,
@@ -77,7 +80,7 @@ import {
   PHONE_NUMBER_E164
 } from "../src/constants/contact";
 import { CHERRY_CREDIT_REPORTING_DISCLOSURE } from "../src/constants/cherry";
-import { GOOGLE_MAPS_SHORT_URL, SCHEDULING_URL } from "../src/constants/urls";
+import { GOOGLE_MAPS_SHORT_URL, INSURANCE_PATH, SCHEDULING_URL } from "../src/constants/urls";
 import { faqs } from "../src/data/faqs";
 import { reviewArchive } from "../src/data/reviewArchive";
 import { VIDEO_TESTIMONIALS } from "../src/components/video-hero/video-constants";
@@ -855,9 +858,13 @@ export const manualPages: StaticRoute[] = [
     description:
       "Compare two and four front teeth veneers with Dr. Aguil in Los Angeles. See how the teeth beside them affect shape and shade, and what to ask about costs.",
     h1: "Two vs. four front teeth veneers: what changes?",
-    paragraphs: [
-      "This page covers veneers for the front two to four teeth: how the count is chosen, candidacy, timelines, and what to expect. For a wider plan, start with dental veneers in Los Angeles.",
-    ],
+    paragraphs: [FRONT_TEETH_COMPARISON],
+    sections: [{
+      heading: "What affects the cost of two or four veneers?",
+      paragraphs: [getTreatmentCostAnswer('porcelainVeneer')],
+      links: [{ label: "Cost of two front teeth veneers", href: TWO_FRONT_VENEERS.path }],
+    }],
+    faqItems: FRONT_TEETH_FAQS,
     links: [...VENEER_CLUSTER_LINKS, ...VENEER_BLOG_LINKS, ...EVENT_LINKS, ...CORE_SERVICES_LINKS, ...defaultNavLinks],
   },
   {
@@ -962,6 +969,15 @@ export const manualPages: StaticRoute[] = [
     paragraphs: [
       PRACTICE_FACTS.emergencyAvailability,
     ],
+    sections: [{
+      heading: "How do I request a same-day appointment?",
+      paragraphs: [`Our office is open ${BUSINESS_HOURS[0].label}, ${BUSINESS_HOURS[0].value}. When you call, tell us what happened and how long it has been bothering you. We can check the next available visit and verify your PPO benefits before treatment.`],
+      links: [
+        { label: `Call ${PHONE_NUMBER_DISPLAY}`, href: `tel:${PHONE_NUMBER_E164}` },
+        { label: "Check PPO benefits", href: INSURANCE_PATH },
+      ],
+    }],
+    faqItems: SAME_DAY_FAQS,
     links: [
       { label: "Emergency Dentist", href: "/emergency-dentist" },
       { label: "Root Canal", href: "/root-canal" },
