@@ -69,7 +69,7 @@ async function fillContact(page: Page, email = privateFixtures[1]) {
   return form;
 }
 
-test('new visitor gets default-denied consent, one safe pageview, and isolated banner styles', async ({ page, baseURL }) => {
+test('new visitor gets region-aware consent, one safe pageview, and isolated banner styles', async ({ page, baseURL }) => {
   await installMockProviders(page, baseURL!);
   const moduleResponse = await page.request.get(`${baseURL}/veneers/measurement-entry.js`);
   expect(moduleResponse.status()).toBe(200);
@@ -80,8 +80,13 @@ test('new visitor gets default-denied consent, one safe pageview, and isolated b
   await expect(page.locator('#veneers-measurement')).toHaveCount(1);
   await expect.poll(async () => (await readCommands(page)).filter(c => c[0] === 'event' && c[1] === 'page_view').length).toBe(1);
   const commands = await readCommands(page);
-  expect(commands.find(c => c[0] === 'consent' && c[1] === 'default')?.[2]).toMatchObject({
+  const defaults = commands.filter(c => c[0] === 'consent' && c[1] === 'default');
+  expect(defaults).toHaveLength(2);
+  expect(defaults[0][2]).toMatchObject({
     analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+  });
+  expect(defaults[1][2]).toMatchObject({
+    analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
   });
   const configs = commands.filter(c => c[0] === 'config');
   expect(configs.map(c => c[1])).toEqual(['G-1MZGF2XNB5', 'AW-11373090310']);
@@ -137,8 +142,14 @@ test('confirmed real response records one lead with consented attribution and no
   await expect.poll(() => page.evaluate(() => (window as TestWindow).__mockLeads!.length)).toBe(1);
   const events = (await readCommands(page)).filter(c => c[0] === 'event');
   const accepted = events.filter(c => c[1] === 'form_submission_accepted');
+  const leads = events.filter(c => c[1] === 'generate_lead');
   expect(accepted).toHaveLength(1);
-  expect(accepted[0][2]).toMatchObject({ form_type: 'website_contact', interaction_method: 'form', cta_location: 'veneers_contact' });
+  expect(leads[0][2]).toMatchObject({
+    form_key: 'veneers_contact', form_type: 'website_contact', interaction_method: 'form',
+  });
+  expect(accepted[0][2]).toMatchObject({
+    form_key: 'veneers_contact', form_type: 'website_contact', interaction_method: 'form', cta_location: 'veneers_contact',
+  });
   for (const fixture of privateFixtures) expect(JSON.stringify(events)).not.toContain(fixture);
   expect(JSON.stringify(events.filter(c => c[1] !== 'page_view'))).not.toContain('openai-reference');
   expect(JSON.stringify(events.filter(c => c[1] !== 'page_view'))).not.toContain('exact-click-reference');

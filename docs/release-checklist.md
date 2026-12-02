@@ -50,7 +50,7 @@ Analytics check:
 - Confirm the landing page and each completed React route change emit exactly one query-free `page_view`.
 - Confirm invalid, failed, and honeypot submissions emit no `generate_lead`; only a confirmed Formspree success emits one.
 - Confirm email-like and phone-like query/path data is redacted before any GA or Vercel payload is created.
-- Confirm default/declined consent leaves advertising consent denied and accepting grants only `analytics_storage`.
+- Confirm default/declined consent leaves advertising consent denied and accepting grants only `analytics_storage`. First visits with no stored choice default `analytics_storage` to granted except in EEA/UK/CH.
 - Complete the Analytics and Ads Admin actions in `docs/ga4-audit-2026-08-23.md` before treating conversion reporting as trustworthy.
 - Visit a few production routes after deploy and confirm the Vercel Analytics dashboard starts recording pageviews for production traffic.
 - Trigger at least two high-signal custom events from `docs/vercel-analytics-events.md` such as a schedule CTA, site search result, phone click, or financing CTA, then confirm they appear in Vercel Analytics.

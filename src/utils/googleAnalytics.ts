@@ -1,5 +1,6 @@
 import { isSiteAnalyticsAllowed } from '@/utils/analyticsHost';
-import type { AnalyticsFormType } from '@/constants/measurement';
+import type { AnalyticsFormKey, AnalyticsFormType } from '@/constants/measurement';
+import { DENIED_AD_CONSENT } from '@/utils/googleConsentDefaults';
 
 export const ANALYTICS_CONSENT_STORAGE_KEY = 'exquisite_analytics_consent_v2';
 export const ANALYTICS_PREFERENCES_EVENT = 'exquisite:open-analytics-preferences';
@@ -74,22 +75,28 @@ const getCampaignPageLocation = (base: string) => {
   return url.toString();
 };
 
-export const syncAnalyticsConsentFromStorage = () => {
-  memoryConsent = null;
-  useMemoryConsent = false;
-  const consent = getAnalyticsConsent() ?? 'denied';
-  if (canUseGoogleTag()) window.gtag?.('consent', 'update', {
-    analytics_storage: consent,
-    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-  });
-  window.dispatchEvent(new CustomEvent(ANALYTICS_CONSENT_CHANGED_EVENT, { detail: consent }));
-};
-
 const canUseGoogleTag = () => (
   typeof window !== 'undefined'
   && typeof window.gtag === 'function'
   && isSiteAnalyticsAllowed()
 );
+
+const applyAnalyticsStorageUpdate = (consent: Exclude<AnalyticsConsent, null>) => {
+  if (!canUseGoogleTag()) return;
+  window.gtag?.('consent', 'update', {
+    analytics_storage: consent,
+    ...DENIED_AD_CONSENT,
+  });
+};
+
+export const syncAnalyticsConsentFromStorage = () => {
+  memoryConsent = null;
+  useMemoryConsent = false;
+  const consent = getAnalyticsConsent();
+  // A missing stored choice must not overwrite region-aware Consent Mode defaults.
+  if (consent) applyAnalyticsStorageUpdate(consent);
+  window.dispatchEvent(new CustomEvent(ANALYTICS_CONSENT_CHANGED_EVENT, { detail: consent }));
+};
 
 const sendEvent = (eventName: string, parameters: SafeEventParameters) => {
   if (!canUseGoogleTag() || typeof window.gtag !== 'function') return false;
@@ -155,14 +162,7 @@ export const updateAnalyticsConsent = (consent: Exclude<AnalyticsConsent, null>)
     useMemoryConsent = true;
   }
 
-  if (canUseGoogleTag()) {
-    window.gtag?.('consent', 'update', {
-      analytics_storage: consent,
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-    });
-  }
+  applyAnalyticsStorageUpdate(consent);
 
   window.dispatchEvent(new CustomEvent(ANALYTICS_CONSENT_CHANGED_EVENT, { detail: consent }));
   return !useMemoryConsent;
@@ -204,25 +204,30 @@ export const trackPageView = ({
 
 export const trackGenerateLead = ({
   formType,
+  formKey,
   ctaLocation,
 }: {
   formType: AnalyticsFormType;
+  formKey?: AnalyticsFormKey;
   ctaLocation?: string;
 }) => sendEvent(
   'generate_lead',
   {
     form_type: formType,
+    form_key: formKey,
     interaction_method: 'form',
     cta_location: normalizeDimension(ctaLocation ?? window.location.pathname, 'unknown'),
   },
 );
 
 /** Provider-accepted intake, including non-acquisition requests. Never a booking. */
-export const trackGoogleFormAccepted = ({ formType, ctaLocation }: {
+export const trackGoogleFormAccepted = ({ formType, formKey, ctaLocation }: {
   formType: AnalyticsFormType;
+  formKey?: AnalyticsFormKey;
   ctaLocation: string;
 }) => sendEvent('form_submission_accepted', {
   form_type: formType,
+  form_key: formKey,
   interaction_method: 'form',
   cta_location: normalizeDimension(ctaLocation, 'unknown'),
 });

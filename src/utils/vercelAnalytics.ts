@@ -1,7 +1,7 @@
 import { track } from '@vercel/analytics';
 import { isSiteAnalyticsAllowed } from '@/utils/analyticsHost';
 import { getUTMAttribution } from '@/utils/utmTracking';
-import { getAnalyticsFormType } from '@/constants/measurement';
+import { getAnalyticsFormKey, getAnalyticsFormType } from '@/constants/measurement';
 import {
   trackGenerateLead,
   trackGoogleFormAccepted,
@@ -346,14 +346,16 @@ export const trackContactFormSubmitted = ({
 }) => {
   // The caller reserves each accepted provider receipt once, before reporting.
   // A time-based GA dedupe would lose two distinct receipts accepted close together.
+  const formType = getSafeFormLabel(form);
+  const formKey = getAnalyticsFormKey(form);
   const reports = [
-    () => trackVercelEvent('Contact Form Submitted', { form: getSafeFormLabel(form) }),
-    () => trackGoogleFormAccepted({ formType: getSafeFormLabel(form), ctaLocation: getCurrentRoute() }),
+    () => trackVercelEvent('Contact Form Submitted', { form: formType }),
+    () => trackGoogleFormAccepted({ formType, formKey, ctaLocation: getCurrentRoute() }),
+    () => trackGenerateLead({ formType, formKey, ctaLocation: getCurrentRoute() }),
   ];
   if (acquisitionLead) {
     reports.push(
-      () => trackVercelEvent('Acquisition Lead', { form: getSafeFormLabel(form) }),
-      () => trackGenerateLead({ formType: getSafeFormLabel(form), ctaLocation: getCurrentRoute() }),
+      () => trackVercelEvent('Acquisition Lead', { form: formType }),
     );
   }
   for (const report of reports) {

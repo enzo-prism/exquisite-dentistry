@@ -188,7 +188,7 @@ for (const width of [375, 390, 430]) {
   });
 }
 
-test('a genuine accepted callback counts as an inquiry without an automatic acquisition conversion', async ({ page }) => {
+test('a genuine accepted callback records generate_lead without an OpenAI acquisition conversion', async ({ page }) => {
   await installCanonicalAnalyticsHost(page);
   const form = await prepare(page, '?service=invisalign', 'Allow measurement');
   await fill(page);
@@ -213,9 +213,8 @@ test('a genuine accepted callback counts as an inquiry without an automatic acqu
   expect(state.leads).toBe(0);
   expect(state.analytics.filter(name => name === 'Contact Form Submitted')).toHaveLength(1);
   expect(state.analytics).not.toContain('Acquisition Lead');
-  expect(await page.evaluate(() => (window.dataLayer ?? []).some(entry => {
-    const command = Array.from(entry as ArrayLike<unknown>);
-    return command[0] === 'event' && command[1] === 'generate_lead';
-  }))).toBe(false);
+  const lead = await page.evaluate(() => (window.dataLayer ?? []).map(entry => Array.from(entry as ArrayLike<unknown>))
+    .find(command => command[0] === 'event' && command[1] === 'generate_lead'));
+  expect(lead?.[2]).toMatchObject({ form_key: 'consultation_callback' });
   expect(state.payload).toMatchObject({ _codex_test: 'false', measurement_acquisition_lead: 'false', form_key: 'consultation_callback', service_interest: 'invisalign' });
 });
