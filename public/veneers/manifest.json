@@ -81,8 +81,8 @@
       "lastmod": "2023-09-25T17:19:38Z",
       "h1": "Blog",
       "description": "Read porcelain veneer articles and care guides from Exquisite Dentistry in Los Angeles. Explore treatment questions and learn what to discuss at your consultation.",
-      "sha256": "dc94604e900af96163097d36b9c3bf29d047f4662f51cceefebf386763c7424a",
-      "bytes": 89687
+      "sha256": "71a16ab158fc3842c225c8e53e580763d7feac9cb07d1d6e89eee96c24309e1d",
+      "bytes": 88895
     },
     {
       "path": "/veneers/contact/",
@@ -344,8 +344,8 @@
       "sourceSha256": "f380994b7bbdbc33890aa9a0604e42ba199127973368166a39ea331fc807f6bf",
       "kind": "archive",
       "h1": "Author: Nick Kraus",
-      "sha256": "82bea568d2d0aba11e4ac8e22ad69f3ba746e04eba153ee1359fc9a4ad6ef8ff",
-      "bytes": 90088
+      "sha256": "54864036772e02de3fcff1e4638429d513163df19189a2f81ad4d23c929dd94d",
+      "bytes": 89296
     },
     {
       "path": "/veneers/category/choosing-veneers/",
@@ -355,8 +355,8 @@
       "sourceSha256": "f8e98eaf500b257c5696b88bf79cd40c6e1551f17f89d87314ed84bd31d93e36",
       "kind": "archive",
       "h1": "Choosing Veneers",
-      "sha256": "dc2c0e8465466e3b5aa7818ca0b0b78b3bdbc6cd809c87dfe97b0a21893db612",
-      "bytes": 67513
+      "sha256": "b6316a647e661877aa6fb162d81987eca82eb4f433e66d23dbb1707b176b232c",
+      "bytes": 66712
     },
     {
       "path": "/veneers/category/porcelain-veneers/",
@@ -366,8 +366,8 @@
       "sourceSha256": "98c66ad0a46cb0ba36c3e1aa924448c5193ebf6d1558cffacaf892e756c74740",
       "kind": "archive",
       "h1": "Porcelain Veneers",
-      "sha256": "0956eda50292f967549762c3f7f041af376f7115b7fa9eb800ba6ce136f890d5",
-      "bytes": 89417
+      "sha256": "afa8200ce328aba060dd97fbb9cda8f2d2d911e8c53113e246f0a9ccf8fddef4",
+      "bytes": 88888
     },
     {
       "path": "/veneers/category/cosmetic-dentistry/",
@@ -377,8 +377,8 @@
       "sourceSha256": "2266f3e1084bde625a63dcc9705ba04851404b80a5b8f75a9839bb31f7fcfeff",
       "kind": "archive",
       "h1": "Cosmetic Dentistry",
-      "sha256": "59126632f8501ab851b8943669d1be99072140050c9529346d3d1d2712039c3e",
-      "bytes": 66868
+      "sha256": "2adbf9c2b06eca9270e09d51832734df3d67b11633509be0f230bda6316324b4",
+      "bytes": 66583
     },
     {
       "path": "/veneers/blog/page/2/",
@@ -388,8 +388,8 @@
       "sourceSha256": "5c732c3fb87ed51974f952deeb9d618d3b98e7fbc87ad400f3966c7a63507152",
       "kind": "archive",
       "h1": "Blog",
-      "sha256": "411eca45daa68ea801e44db9860dfb09fbaddea7f3a69584a968a507635ffce1",
-      "bytes": 76717
+      "sha256": "52bb54315683935a1c7dbe3378ab358b4f98263476f16ed04ab371e9cb7b1e5b",
+      "bytes": 76169
     },
     {
       "path": "/veneers/author/nkraus/page/2/",
@@ -410,8 +410,8 @@
       "sourceSha256": "fa8a9ff615674e849694768a64d5033d2eba809934b7a7423c140421f8faa480",
       "kind": "archive",
       "h1": "Author: rvcreativela",
-      "sha256": "175eff29ecbd4efe99d6d72b1e838ea1fb4d2480731816f3097816fad4580b78",
-      "bytes": 67379
+      "sha256": "be6103ea2cff7fc002a1356aef1d2c17f0b15f14010710ddcfcf8372252f4f66",
+      "bytes": 66831
     },
     {
       "path": "/veneers/category/porcelain-veneers/page/2/",
@@ -421,8 +421,8 @@
       "sourceSha256": "4bab8a1309635217c867851a0a9e7857328f9cd611c16129943dd9f72ff39fd2",
       "kind": "archive",
       "h1": "Porcelain Veneers",
-      "sha256": "74eb0eabeef67eba1cfb0a6643d18e1ae6a79427036cd1153755c8dff3a774e7",
-      "bytes": 70832
+      "sha256": "a1cad5725bd0ec2d40af19adb6bc44e0d3329c274ee865d8ea1f3d48e9ffed2d",
+      "bytes": 70547
     },
     {
       "path": "/veneers/blog/page/1/",
@@ -432,8 +432,8 @@
       "sourceSha256": "0a7cf44ac722e8770ac71dcc576b2b60518c1efc16995f03e81d35445affec1c",
       "kind": "archive",
       "h1": "Blog",
-      "sha256": "72d149e8c2e98fb1cbbc0274636e8386f3663196d4bbb23069da71004a96de17",
-      "bytes": 89667
+      "sha256": "f4e33c4fec4bc52afe036faf2529b51e09778ffeec6e3e5c86d7af91a39b2dca",
+      "bytes": 88875
     },
     {
       "path": "/veneers/author/nkraus/page/1/",
@@ -443,8 +443,8 @@
       "sourceSha256": "f380994b7bbdbc33890aa9a0604e42ba199127973368166a39ea331fc807f6bf",
       "kind": "archive",
       "h1": "Author: Nick Kraus",
-      "sha256": "2f02d0f3867c1e83c84d93c9ecc754bfcd8681a18168af51810775ce30e193b0",
-      "bytes": 90102
+      "sha256": "e869b60979f9c47a2df2eabb4a0df7290fee39de691d10789c824737f0724ba8",
+      "bytes": 89310
     },
     {
       "path": "/veneers/category/porcelain-veneers/page/1/",
@@ -454,8 +454,8 @@
       "sourceSha256": "98c66ad0a46cb0ba36c3e1aa924448c5193ebf6d1558cffacaf892e756c74740",
       "kind": "archive",
       "h1": "Porcelain Veneers",
-      "sha256": "90ecf04f96692a7bcc53c185ee41b13e6612a7fa610050696d900bd46c572c2f",
-      "bytes": 89431
+      "sha256": "59ae0f659fb81e44f9a82660bba6067d07901c8067562a832c3ee423409f2863",
+      "bytes": 88902
     }
   ],
   "assets": [
@@ -3884,8 +3884,8 @@
     },
     {
       "path": "/veneers/search-index.json",
-      "sha256": "eb6d237a725daccfaa2ae238196f44259f70c8851f25bca9baccc0c0752faef7",
-      "bytes": 128204
+      "sha256": "44fb8b84facddc536fc0531c8fe18787d449f84ffdd747e1057ac5da0f2cbfce",
+      "bytes": 126769
     }
   ],
   "contentAudit": [
@@ -4441,6 +4441,6 @@
   ],
   "searchIndex": {
     "path": "/veneers/search-index.json",
-    "sha256": "eb6d237a725daccfaa2ae238196f44259f70c8851f25bca9baccc0c0752faef7"
+    "sha256": "44fb8b84facddc536fc0531c8fe18787d449f84ffdd747e1057ac5da0f2cbfce"
   }
 }

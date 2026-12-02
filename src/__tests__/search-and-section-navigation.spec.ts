@@ -77,3 +77,11 @@ test('veneer contact accepts formatted telephone numbers and catches typing erro
   await phone.fill('wrongnumber');
   expect(await phone.evaluate(input => (input as HTMLInputElement).validity.patternMismatch)).toBe(true);
 });
+
+test('archived veneer blog cards open articles without offering unavailable replies', async ({ page }) => {
+  await page.goto('/veneers/blog/');
+  const cards = page.locator('article');
+  await expect(cards.first()).toBeVisible();
+  await expect(cards.first().getByRole('link').first()).toHaveAttribute('href', /\/veneers\//);
+  await expect(cards.locator('a[href$="#respond"]')).toHaveCount(0);
+});
