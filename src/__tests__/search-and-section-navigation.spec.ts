@@ -25,14 +25,28 @@ for (const width of [320, 1440]) {
     await search.getByRole('button', { name: 'Retry search' }).click();
     const first = search.getByRole('option').first();
     await expect(first).toContainText(/porcelain veneers/i);
+    await expect(first).toHaveAttribute('aria-selected', 'true');
     await expect.poll(() => first.evaluate(row => {
       const bounds = row.getBoundingClientRect();
       const list = row.closest('[role="listbox"]')!.getBoundingClientRect();
       return bounds.top >= list.top && bounds.bottom <= list.bottom;
     })).toBe(true);
-    await search.getByRole('button', { name: 'Close search' }).click();
+    await search.getByRole('combobox').press('Escape');
+    await expect(search).toBeHidden();
     await expect(consent).toBeVisible();
     await expect(page.getByRole('button', { name: width === 320 ? 'Open navigation menu' : 'Search site', exact: true })).toBeFocused();
+
+    if (width === 320) await page.getByRole('button', { name: 'Open navigation menu' }).click();
+    await page.getByRole('button', { name: 'Search site', exact: true }).click();
+    const input = search.getByRole('combobox');
+    await input.fill('veneers');
+    await expect(first).toContainText(/porcelain veneers/i);
+    await expect(first).toHaveAttribute('aria-selected', 'true');
+    await input.press('ArrowDown');
+    await expect(first).toHaveAttribute('aria-selected', 'false');
+    await input.press('ArrowUp');
+    await input.press('Enter');
+    await expect(page).toHaveURL(/\/veneers\/$/);
   });
 }
 

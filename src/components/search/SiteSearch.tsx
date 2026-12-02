@@ -209,6 +209,7 @@ const resolveHref = (href: string): { href: string; isExternal: boolean } => {
 const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange, restoreFocus }) => {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
+  const [selectedOption, setSelectedOption] = useState("");
   const [searchIndex, setSearchIndex] = useState<SearchIndexFile | null>(null);
   const [isLoadingIndex, setIsLoadingIndex] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -370,7 +371,12 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange, restoreFocu
   // its selection so the first match is visible after typing or a retry.
   useEffect(() => {
     if (!open) return;
-    const frame = requestAnimationFrame(() => listRef.current?.scrollTo({ top: 0, behavior: "instant" }));
+    const frame = requestAnimationFrame(() => {
+      const list = listRef.current;
+      const first = list?.querySelector<HTMLElement>('[role="option"]');
+      if (first?.dataset.value) setSelectedOption(first.dataset.value);
+      list?.scrollTo({ top: 0, behavior: "instant" });
+    });
     return () => cancelAnimationFrame(frame);
   }, [open, query, searchIndex]);
 
@@ -438,6 +444,8 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange, restoreFocu
 
   const commandContent = (
     <Command
+      value={selectedOption}
+      onValueChange={setSelectedOption}
       label="Search the site"
       shouldFilter={false}
       className={cn(
@@ -537,7 +545,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange, restoreFocu
           {actions.map((action) => (
             <CommandItem
               key={action.id}
-              value={action.title}
+              value={action.id}
               onSelect={() => openSearchAction(action)}
               className="flex items-center gap-3 rounded-md px-3 py-3 text-white data-[selected=true]:bg-gold/15"
             >
@@ -593,7 +601,7 @@ const SearchResultRow: React.FC<{ item: SearchIndexItem; onSelect: (item: Search
 
   return (
     <CommandItem
-      value={[item.title, item.h1, item.description, ...(item.keywords ?? []), item.href].filter(Boolean).join(" ")}
+      value={item.id}
       onSelect={() => onSelect(item)}
       className="flex items-start gap-3 rounded-md px-3 py-3 text-white data-[selected=true]:bg-gold/15"
     >
