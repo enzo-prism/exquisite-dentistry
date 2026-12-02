@@ -422,7 +422,8 @@ def update_page_seo(s,entry):
  s=re.sub(r'<title>.*?</title>','<title>'+html.escape(title)+'</title>',s,count=1,flags=re.I|re.S)
  meta=[('name','description',description),('property','og:title',title),('name','twitter:title',title),('property','og:description',description),('name','twitter:description',description)]
  if entry['path'] in PATIENT_COPY_REVISED:
-  meta.append(('property','article:modified_time',entry['lastModified']))
+  for key in ('article:modified_time','og:updated_time'):
+   meta.append(('property',key,entry['lastModified']))
  for attribute,key,value in meta:
   pattern=r'<meta\b[^>]*(?:name|property)=["\']'+re.escape(key)+r'["\'][^>]*>'
   tag='<meta '+attribute+'="'+key+'" content="'+html.escape(value,quote=True)+'" />'
