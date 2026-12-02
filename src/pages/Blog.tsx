@@ -1,5 +1,5 @@
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { getBlogIndex, getBlogIndexCategories } from '@/data/blogIndex';
 import BlogCard from '@/components/blog/BlogCard';
 import BlogListingStructuredData from '@/components/BlogListingStructuredData';
@@ -15,6 +15,7 @@ const BLOG_PAGE_SIZE = 12;
 
 const Blog = () => {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [visibleCount, setVisibleCount] = useState(BLOG_PAGE_SIZE);
@@ -104,6 +105,8 @@ const Blog = () => {
             <div className="relative max-w-lg mx-auto mb-8">
               <input
                 type="text"
+                aria-label="Search articles"
+                ref={searchInput}
                 placeholder="Search articles..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -112,8 +115,13 @@ const Blog = () => {
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               {searchTerm && (
                 <button
-                  onClick={() => setSearchTerm('')}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground hover:text-foreground"
+                  type="button"
+                  aria-label="Clear article search"
+                  onClick={() => {
+                    setSearchTerm('');
+                    searchInput.current?.focus();
+                  }}
+                  className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-muted-foreground hover:text-foreground"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -123,6 +131,7 @@ const Blog = () => {
             {/* Enhanced Category Filter Pills */}
             <div className="flex flex-wrap justify-center gap-2.5">
               <button
+                aria-pressed={selectedCategory === null}
                 onClick={() => setSelectedCategory(null)}
                 className={cn(
                   "group relative px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ease-out",
@@ -146,6 +155,7 @@ const Blog = () => {
               {categories.map((category) => (
                 <button
                   key={category}
+                  aria-pressed={selectedCategory === category}
                   onClick={() => setSelectedCategory(category)}
                   className={cn(
                     "group relative px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ease-out",

@@ -4,8 +4,8 @@ import { CalendarDays, FileText, MapPin, Search, Sparkles, Phone, X } from "luci
 import { Command as CommandPrimitive } from "cmdk";
 
 import { Command, CommandGroup, CommandItem, CommandList, CommandSeparator } from "@/components/ui/command";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { Drawer, DrawerContent } from "@/components/ui/drawer";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
 import { cn } from "@/lib/utils";
 import { normalizeInternalHref } from "@/utils/normalizeInternalHref";
 import { PHONE_NUMBER_DISPLAY, PHONE_NUMBER_E164 } from "@/constants/contact";
@@ -38,6 +38,7 @@ interface SearchIndexFile {
 interface SiteSearchProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  restoreFocus: () => void;
 }
 
 const SEARCH_INDEX_URL = "/search-index.json";
@@ -149,7 +150,7 @@ const scoreItem = (item: SearchIndexItem, tokens: string[], queryPhrase: string)
   const keywords = normalizeForSearch((item.keywords ?? []).join(" "));
   const href = normalizeForSearch(item.href);
 
-  let score = 0;
+  let score = href === queryPhrase ? 30 : 0;
   let matchedTokens = 0;
   const requiredMatches = getRequiredMatches(tokens.length);
 
@@ -205,16 +206,19 @@ const resolveHref = (href: string): { href: string; isExternal: boolean } => {
   return { href: normalizeInternalHref(href), isExternal: false };
 };
 
-const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange }) => {
+const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange, restoreFocus }) => {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [searchIndex, setSearchIndex] = useState<SearchIndexFile | null>(null);
   const [isLoadingIndex, setIsLoadingIndex] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [isDesktop, setIsDesktop] = useState(() => {
     if (typeof window === "undefined") return true;
     return window.matchMedia(DESKTOP_MEDIA_QUERY).matches;
   });
-  const lastActiveRef = useRef<HTMLElement | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const navigating = useRef(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const lastNoResultsQueryRef = useRef("");
 
@@ -256,7 +260,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange }) => {
 
   useEffect(() => {
     if (!open) return;
-    lastActiveRef.current = document.activeElement as HTMLElement | null;
+    navigating.current = false;
     setQuery("");
   }, [open]);
 
@@ -266,6 +270,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange }) => {
 
     const controller = new AbortController();
     setIsLoadingIndex(true);
+    setLoadFailed(false);
 
     fetch(SEARCH_INDEX_URL, { signal: controller.signal, cache: import.meta.env.DEV ? "no-store" : "no-cache" })
       .then((response) => {
@@ -273,15 +278,17 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange }) => {
         return response.json() as Promise<SearchIndexFile>;
       })
       .then((data) => {
-        setSearchIndex(data);
+        if (!controller.signal.aborted) setSearchIndex(data);
       })
-      .catch(() => undefined)
+      .catch(() => {
+        if (!controller.signal.aborted) setLoadFailed(true);
+      })
       .finally(() => {
-        setIsLoadingIndex(false);
+        if (!controller.signal.aborted) setIsLoadingIndex(false);
       });
 
     return () => controller.abort();
-  }, [open, searchIndex]);
+  }, [open, searchIndex, attempt]);
 
   const actions = useMemo(() => {
     return [
@@ -345,7 +352,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange }) => {
   useEffect(() => {
     const normalizedQuery = normalizeForSearch(query);
 
-    if (!open || isLoadingIndex || !normalizedQuery || groupedResults.totalMatches !== 0) return;
+    if (!open || !searchIndex || !normalizedQuery || groupedResults.totalMatches !== 0) return;
     if (lastNoResultsQueryRef.current === normalizedQuery) return;
 
     const timeoutId = window.setTimeout(() => {
@@ -357,21 +364,25 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange }) => {
     }, 700);
 
     return () => window.clearTimeout(timeoutId);
-  }, [groupedResults.totalMatches, isLoadingIndex, open, query]);
+  }, [groupedResults.totalMatches, searchIndex, open, query]);
 
-  const handleOpenChange = (nextOpen: boolean) => {
-    onOpenChange(nextOpen);
+  // Actions can mount before the index. Reset the list after cmdk reconciles
+  // its selection so the first match is visible after typing or a retry.
+  useEffect(() => {
+    if (!open) return;
+    const frame = requestAnimationFrame(() => listRef.current?.scrollTo({ top: 0, behavior: "instant" }));
+    return () => cancelAnimationFrame(frame);
+  }, [open, query, searchIndex]);
 
-    if (!nextOpen) {
-      window.setTimeout(() => {
-        lastActiveRef.current?.focus?.();
-      }, 0);
-    }
+  const returnFocus = (event: Event) => {
+    event.preventDefault();
+    if (!navigating.current) restoreFocus();
   };
 
   const openResult = (href: string) => {
     const resolved = resolveHref(href);
-    handleOpenChange(false);
+    navigating.current = true;
+    onOpenChange(false);
 
     if (resolved.isExternal) {
       window.location.href = resolved.href;
@@ -427,6 +438,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange }) => {
 
   const commandContent = (
     <Command
+      label="Search the site"
       shouldFilter={false}
       className={cn(
         "bg-black text-white",
@@ -452,7 +464,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange }) => {
           />
           <button
             type="button"
-            onClick={() => handleOpenChange(false)}
+            onClick={() => onOpenChange(false)}
             className={cn(
               "inline-flex h-9 w-9 items-center justify-center rounded-full text-white/70 transition-colors",
               "hover:bg-white/10 hover:text-white",
@@ -466,6 +478,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange }) => {
       </div>
 
       <CommandList
+        ref={listRef}
         className={cn(
           isDesktop ? "max-h-[min(420px,60dvh)]" : "flex-1 min-h-0 max-h-none"
         )}
@@ -474,7 +487,16 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange }) => {
           <div className="px-4 py-8 text-center text-sm text-white/70">Loading search…</div>
         ) : null}
 
-        {!isLoadingIndex && groupedResults.totalMatches === 0 && query.trim() ? (
+        {loadFailed && (
+          <div className="px-4 py-4 text-center text-sm">
+            <p role="status">Search results couldn’t load.</p>
+            <button type="button" className="min-h-11 px-4 text-gold underline" onClick={() => setAttempt((value) => value + 1)}>
+              Retry search
+            </button>
+          </div>
+        )}
+
+        {searchIndex && groupedResults.totalMatches === 0 && query.trim() ? (
           <div className="px-4 py-8 text-center text-sm text-white/70">No results found.</div>
         ) : null}
 
@@ -538,8 +560,9 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange }) => {
 
   if (isDesktop) {
     return (
-      <Dialog open={open} onOpenChange={handleOpenChange}>
-        <DialogContent className="w-[calc(100vw-1.5rem)] max-w-xl overflow-hidden border-gold/30 bg-black p-0 text-white shadow-2xl [&>button]:hidden">
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent onCloseAutoFocus={returnFocus} aria-describedby={undefined} className="w-[calc(100vw-1.5rem)] max-w-xl overflow-hidden border-gold/30 bg-black p-0 text-white shadow-2xl [&>button]:hidden">
+          <DialogTitle className="sr-only">Search the site</DialogTitle>
           {commandContent}
         </DialogContent>
       </Dialog>
@@ -549,14 +572,15 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange }) => {
   return (
     <Drawer
       open={open}
-      onOpenChange={handleOpenChange}
+      onOpenChange={onOpenChange}
       shouldScaleBackground={false}
       onAnimationEnd={(isNowOpen) => {
         if (!isNowOpen) return;
         focusSearchInput();
       }}
     >
-      <DrawerContent className="mt-0 h-[85dvh] overflow-hidden border-gold/30 bg-black p-0 text-white">
+      <DrawerContent onCloseAutoFocus={returnFocus} aria-describedby={undefined} className="mt-0 h-[85dvh] overflow-hidden border-gold/30 bg-black p-0 text-white">
+        <DrawerTitle className="sr-only">Search the site</DrawerTitle>
         {commandContent}
       </DrawerContent>
     </Drawer>

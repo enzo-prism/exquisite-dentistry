@@ -312,7 +312,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 								<div class="elementor-field-type-tel elementor-field-group elementor-column elementor-field-group-telephone elementor-col-50">
 												<label for="form-field-telephone" class="elementor-field-label">
 								Telephone/Mobile							</label>
-								<input size="1" type="tel" name="form_fields[telephone]" id="form-field-telephone" class="elementor-field elementor-size-sm  elementor-field-textual" pattern="[0-9()#&amp;+*-=.]+" title="Only numbers and phone characters (#, -, *, etc) are accepted.">
+								<input size="1" type="tel" name="form_fields[telephone]" id="form-field-telephone" class="elementor-field elementor-size-sm  elementor-field-textual" pattern="(?=.*[0-9])[0-9\s\(\)#&amp;+*=.\-]+" title="Only numbers and phone characters (#, -, *, etc) are accepted.">
 
 						</div>
 								<div class="elementor-field-type-recaptcha_v3 elementor-field-group elementor-column elementor-field-group-field_6a65e3f elementor-col-100 recaptcha_v3-bottomright">

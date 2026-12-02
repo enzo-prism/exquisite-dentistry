@@ -51,7 +51,7 @@ const AnalyticsConsentBanner = () => {
   return (
     <section
       aria-label="Analytics preferences"
-      className="fixed bottom-3 left-1/2 z-[100] max-h-[calc(100svh-2rem)] w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2 overflow-y-auto rounded-xl border border-white/20 bg-black/95 p-3 text-white shadow-2xl backdrop-blur md:bottom-6 md:p-4"
+      className="aria-hidden:invisible [[aria-hidden=true]_&]:invisible fixed bottom-3 left-1/2 z-[100] max-h-[calc(100svh-2rem)] w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2 overflow-y-auto rounded-xl border border-white/20 bg-black/95 p-3 text-white shadow-2xl backdrop-blur md:bottom-6 md:p-4"
     >
       <h2 className="sr-only">Your analytics choice</h2>
       <p className="text-xs leading-5 text-white/90">
