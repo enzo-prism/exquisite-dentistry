@@ -68,6 +68,7 @@ const reportConfirmedSubmission = createConfirmedSubmissionReporter();
 export function trackFormSubmission(formType: string, additionalData?: Record<string, unknown>): void {
   if (additionalData?.isTest === true || isVercelTestTraffic()) return;
   const acquisitionLead = formType === 'chatgpt_ads_consultation'
+    || formType === 'veneers_contact'
     || (formType === 'contact_form'
       && additionalData?.whichBestDescribesYou === 'Thinking about becoming a new patient');
   const destinations = [() => trackContactFormSubmitted({

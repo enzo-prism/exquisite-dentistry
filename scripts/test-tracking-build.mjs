@@ -7,9 +7,18 @@ const read = (path) => readFileSync(path, 'utf8');
 const guard = (html) => html.match(/<!-- Cross the campaign layout boundary[\s\S]*?<script>([\s\S]*?)<\/script>/)?.[1]?.trim();
 const sourceGuard = guard(read('index.html'));
 assert.ok(sourceGuard, 'Source layout boundary bootstrap is missing');
+const tagSnippet = (html) => html.match(/<!-- Consent-aware Google tag[\s\S]*?<script>([\s\S]*?)<\/script>/)?.[1];
+const sourceTag = tagSnippet(read('index.html'));
+assert.ok(sourceTag, 'Source Google tag snippet is missing');
+assert.match(sourceTag, /restrictedAnalyticsRegions/);
+assert.match(sourceTag, /analytics_storage: 'granted'/);
+assert.match(sourceTag, /region: restrictedAnalyticsRegions/);
+assert.match(sourceTag, /campaignAnalyticsExcluded/);
+assert.match(sourceTag, /=== '\/lp\/chatgpt'/);
 for (const path of ['dist/index.html', 'dist/lp/chatgpt/index.html', 'dist/privacy-policy/index.html']) {
   const html = read(path);
   assert.equal(guard(html), sourceGuard, `${path} must retain the layout boundary bootstrap`);
+  assert.equal(tagSnippet(html), sourceTag, `${path} must retain the region-aware Google tag snippet`);
 }
 for (const route of ['koreatown-dentist', 'blog/the-shapes-and-styles-of-dental-veneers', 'veneers/front-teeth-veneers-los-angeles']) {
   const html = read(`dist/${route}/index.html`);

@@ -10,6 +10,7 @@ import {
   isChatGptAdsLandingPath,
   isCanonicalAnalyticsHost,
 } from '../utils/analyticsHost';
+import { GDPR_ANALYTICS_CONSENT_REGIONS } from '../utils/googleConsentDefaults';
 
 type GtagCommand = [string, string | Date | Record<string, unknown>, Record<string, unknown>?];
 
@@ -178,19 +179,27 @@ test.beforeEach(async ({ page }) => {
   await installCanonicalAnalyticsHost(page);
 });
 
-test('queues denied consent by default and honors explicit accept or reject', async ({ page }) => {
+test('queues region-aware analytics consent and honors explicit accept or reject', async ({ page }) => {
   const vendorRequests = collectProductionGoogleRequests(page);
   await page.goto('/');
 
   const initialCommands = await readDataLayer(page);
   const defaults = consentCommands(initialCommands, 'default');
-  expect(defaults).toHaveLength(1);
+  expect(defaults).toHaveLength(2);
   expect(defaults[0]?.[2]).toMatchObject({
     analytics_storage: 'denied',
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied',
   });
+  expect(defaults[0]?.[2]?.region).toEqual([...GDPR_ANALYTICS_CONSENT_REGIONS]);
+  expect(defaults[1]?.[2]).toMatchObject({
+    analytics_storage: 'granted',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+  expect(defaults[1]?.[2]).not.toHaveProperty('region');
   const configs = initialCommands.filter((command) => command[0] === 'config');
   expect(configs.map((config) => config[1])).toEqual([
     'G-1MZGF2XNB5',
@@ -307,8 +316,12 @@ test('queues a sanitized organic landing view even when the app bundle never run
   });
   expect(views[0][2]?.page_location).toBe(new URL('/koreatown-dentist', page.url()).href);
   const defaults = consentCommands(commands, 'default');
+  expect(defaults).toHaveLength(2);
   expect(defaults[0][2]?.analytics_storage).toBe('denied');
+  expect(defaults[0][2]?.region).toEqual([...GDPR_ANALYTICS_CONSENT_REGIONS]);
+  expect(defaults[1][2]?.analytics_storage).toBe('granted');
   expect(commands.indexOf(defaults[0])).toBeLessThan(commands.indexOf(views[0]));
+  expect(commands.indexOf(defaults[1])).toBeLessThan(commands.indexOf(views[0]));
 });
 
 test('emits one sanitized manual page_view per initial and SPA route', async ({ page }) => {
@@ -517,10 +530,55 @@ test('successful Formspree response emits exactly one privacy-safe generate_lead
   expect(formspreeRequests).toBe(1);
   expect(eventCommands(commands, 'generate_lead')).toHaveLength(1);
   expect(eventCommands(commands, 'form_submission_accepted')).toHaveLength(1);
+  expect(eventCommands(commands, 'generate_lead')[0][2]).toMatchObject({
+    form_key: 'contact', form_type: 'website_contact', interaction_method: 'form', cta_location: 'contact',
+  });
   expect(eventCommands(commands, 'form_submission_accepted')[0][2]).toMatchObject({
-    form_type: 'website_contact', interaction_method: 'form', cta_location: 'contact',
+    form_key: 'contact', form_type: 'website_contact', interaction_method: 'form', cta_location: 'contact',
   });
   assertPrivacySafeGaEvents(commands);
+});
+
+test('a first visit with no stored consent still records generate_lead once', async ({ page }) => {
+  await page.route(FORM_ENDPOINT, async (route) => {
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+  });
+  await page.goto('/contact/');
+  await fillValidContactForm(page);
+  await page.getByRole('button', { name: 'Send Message' }).click();
+  await expect(page.getByText('Thanks for reaching out!')).toBeVisible();
+
+  const leads = eventCommands(await readDataLayer(page), 'generate_lead');
+  expect(leads).toHaveLength(1);
+  expect(leads[0][2]).toMatchObject({ form_key: 'contact' });
+  assertPrivacySafeGaEvents(await readDataLayer(page));
+});
+
+test('trailing-slash aliases share one page_path and page_location', async ({ page }) => {
+  await page.goto('/about/');
+  await expect.poll(async () => eventCommands(await readDataLayer(page), 'page_view').length).toBe(1);
+  const landing = eventCommands(await readDataLayer(page), 'page_view')[0][2];
+  expect(landing).toMatchObject({ page_path: '/about' });
+  expect(String(landing?.page_location)).toBe(new URL('/about', page.url()).href);
+  expect(String(landing?.page_location)).not.toMatch(/\/about\/$/);
+
+  await page.evaluate(() => {
+    history.pushState({}, '', '/about');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
+  await expect.poll(async () => eventCommands(await readDataLayer(page), 'page_view').length).toBe(1);
+
+  await page.evaluate(() => {
+    history.pushState({}, '', '/contact/');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
+  await expect.poll(async () => eventCommands(await readDataLayer(page), 'page_view').length).toBe(2);
+  const views = eventCommands(await readDataLayer(page), 'page_view');
+  expect(views.map((view) => view[2]?.page_path)).toEqual(['/about', '/contact']);
+  expect(views.map((view) => String(view[2]?.page_location))).toEqual([
+    new URL('/about', page.url()).href,
+    new URL('/contact', page.url()).href,
+  ]);
 });
 
 test('credits a confirmed lead to the contact route after client-side navigation', async ({ page }) => {
@@ -541,13 +599,14 @@ test('credits a confirmed lead to the contact route after client-side navigation
     const receipts = eventCommands(commands, event);
     expect(receipts).toHaveLength(1);
     expect(receipts[0][2]).toMatchObject({
+      form_key: 'contact',
       page_location: new URL('/contact', page.url()).href,
       page_referrer: new URL('/koreatown-dentist', page.url()).href,
     });
   }
 });
 
-test('successful benefits request does not count as a new-patient lead', async ({ page }) => {
+test('successful benefits request records generate_lead with form_key and is not an OpenAI acquisition', async ({ page }) => {
   await page.route(FORM_ENDPOINT, async (route) => {
     await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
   });
@@ -565,9 +624,14 @@ test('successful benefits request does not count as a new-patient lead', async (
 
   const commands = await readDataLayer(page);
   const leads = eventCommands(commands, 'generate_lead');
-  expect(leads).toHaveLength(0);
+  expect(leads).toHaveLength(1);
+  expect(leads[0][2]).toMatchObject({
+    form_key: 'insurance_benefits', form_type: 'website_other',
+  });
   expect(eventCommands(commands, 'form_submission_accepted')).toHaveLength(1);
-  expect(eventCommands(commands, 'form_submission_accepted')[0][2]?.form_type).toBe('website_other');
+  expect(eventCommands(commands, 'form_submission_accepted')[0][2]).toMatchObject({
+    form_key: 'insurance_benefits', form_type: 'website_other',
+  });
   const serialized = JSON.stringify(leads).toLowerCase();
   expect(serialized).not.toContain('private carrier fixture');
   expect(serialized).not.toContain('private plan fixture');
@@ -631,8 +695,11 @@ test('accepted receipts dedupe individually without dropping distinct rapid inqu
     trackFormSubmission('contact_form', { ...receipt, eventId: crypto.randomUUID(), isTest: true });
   });
   const commands = await readDataLayer(page);
-  expect(eventCommands(commands, 'generate_lead')).toHaveLength(2);
+  expect(eventCommands(commands, 'generate_lead')).toHaveLength(3);
   expect(eventCommands(commands, 'form_submission_accepted')).toHaveLength(3);
+  expect(eventCommands(commands, 'generate_lead').map(event => event[2]?.form_key)).toEqual([
+    'contact', 'contact', 'consultation_callback',
+  ]);
   expect(eventCommands(commands, 'form_submission_accepted').map(event => event[2]?.form_type)).toEqual([
     'website_contact', 'website_contact', 'callback_request',
   ]);
@@ -692,8 +759,12 @@ test.describe('GA4 host gate', () => {
 
     expect(hostCheckIndex).toBeGreaterThanOrEqual(0);
     expect(firstGtagCall).toBeGreaterThan(hostCheckIndex);
-    expect(snippet.indexOf('if (canonicalAnalyticsHost && !analyticsSuppressedPath)')).toBeLessThan(firstGtagCall);
-    expect(snippet.indexOf("analyticsPath === '/lp/chatgpt'")).toBeLessThan(firstGtagCall);
+    expect(snippet).toContain('if (canonicalAnalyticsHost && !campaignAnalyticsExcluded)');
+    expect(snippet).toContain("=== '/lp/chatgpt'");
+    expect(snippet.indexOf('if (canonicalAnalyticsHost && !campaignAnalyticsExcluded)')).toBeLessThan(firstGtagCall);
+    expect(snippet.indexOf("=== '/lp/chatgpt'")).toBeLessThan(firstGtagCall);
+    expect(snippet).toContain('restrictedAnalyticsRegions');
+    expect(snippet).toContain("analytics_storage: 'granted'");
     expect(configIds).toEqual(['G-1MZGF2XNB5', 'AW-11373090310']);
     expect(snippet).toContain('googletagmanager.com/gtag/js?id=G-1MZGF2XNB5');
     expect(snippet).toContain("analyticsHostname === 'exquisitedentistryla.com'");

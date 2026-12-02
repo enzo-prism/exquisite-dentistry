@@ -89,9 +89,10 @@
       })();
     </script>
 
-    <!-- Consent-aware Google tag. Keep this allowlist in sync with
-         src/utils/analyticsHost.ts. Script load, consent, config, and later
-         events all stay off localhost and preview hosts. -->
+    <!-- Consent-aware Google tag. Keep the host allowlist in sync with
+         src/utils/analyticsHost.ts and the GDPR region list in
+         src/utils/googleConsentDefaults.ts. Script load, consent, config, and
+         later events all stay off localhost and preview hosts. -->
     <script>
       var actualAnalyticsHostname = String(window.location.hostname || '').toLowerCase().replace(/\.$/, '');
       var analyticsTestHost = window.__EXQUISITE_ANALYTICS_TEST_HOST__;
@@ -124,13 +125,40 @@
           analyticsConsent = null;
         }
 
-        gtag('consent', 'default', {
-          analytics_storage: analyticsConsent === 'granted' ? 'granted' : 'denied',
-          ad_storage: 'denied',
-          ad_user_data: 'denied',
-          ad_personalization: 'denied',
-          wait_for_update: 500
-        });
+        // CCPA (US/CA) is opt-out. Default analytics_storage to granted except
+        // in GDPR-style regions. A stored banner choice always wins.
+        // Keep this region list in sync with src/utils/googleConsentDefaults.ts.
+        var restrictedAnalyticsRegions = [
+          'AT', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES',
+          'FI', 'FR', 'GB', 'GR', 'HR', 'HU', 'IE', 'IS', 'IT', 'LI',
+          'LT', 'LU', 'LV', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SE',
+          'SI', 'SK'
+        ];
+        if (analyticsConsent === 'granted' || analyticsConsent === 'denied') {
+          gtag('consent', 'default', {
+            analytics_storage: analyticsConsent,
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+          });
+        } else {
+          gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            region: restrictedAnalyticsRegions,
+            wait_for_update: 500
+          });
+          gtag('consent', 'default', {
+            analytics_storage: 'granted',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+          });
+        }
         gtag('set', 'ads_data_redaction', true);
         gtag('set', 'url_passthrough', true);
         gtag('js', new Date());

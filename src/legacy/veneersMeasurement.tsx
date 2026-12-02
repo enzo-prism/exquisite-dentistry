@@ -4,6 +4,7 @@ import AnalyticsConsentBanner from '@/components/AnalyticsConsentBanner';
 import OpenAIAdsMeasurement from '@/components/OpenAIAdsMeasurement';
 import RouteAwareObservability from '@/components/RouteAwareObservability';
 import { isCanonicalAnalyticsHost } from '@/utils/analyticsHost';
+import { buildGoogleConsentDefaults } from '@/utils/googleConsentDefaults';
 import { getAnalyticsConsent, openAnalyticsPreferences } from '@/utils/googleAnalytics';
 import { initializeGoogleAdsTracking, trackFormSubmission } from '@/utils/googleAdsTracking';
 import { annotateLeadSubmission } from '@/utils/leadMeasurement';
@@ -11,7 +12,10 @@ import { ATTRIBUTION_FIELDS, getCurrentUTMParameters, getUTMAttribution, initial
 import { isVercelTestTraffic, sanitizeTrackedPath } from '@/utils/vercelAnalytics';
 import styles from '@/index.css?inline';
 
-type LeadSnapshot = ReturnType<typeof annotateLeadSubmission> & { acquisitionLead: boolean };
+type LeadSnapshot = ReturnType<typeof annotateLeadSubmission> & {
+  acquisitionLead: boolean;
+  formKey: 'veneers_contact' | 'veneers_subscription';
+};
 type MeasurementBridge = {
   annotate: (payload: FormData, acquisitionLead: boolean) => LeadSnapshot;
   confirmed: (snapshot: LeadSnapshot) => void;
@@ -29,10 +33,9 @@ const initializeGoogleTag = () => {
   if (!isCanonicalAnalyticsHost() || document.querySelector('script[data-name="google-tag"]')) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function (...args) { window.dataLayer!.push(args); };
-  window.gtag('consent', 'default', {
-    analytics_storage: getAnalyticsConsent() === 'granted' ? 'granted' : 'denied',
-    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500,
-  });
+  for (const defaults of buildGoogleConsentDefaults(getAnalyticsConsent())) {
+    window.gtag('consent', 'default', defaults);
+  }
   window.gtag('set', 'ads_data_redaction', true);
   window.gtag('set', 'url_passthrough', true);
   window.gtag('js', new Date());
@@ -69,12 +72,16 @@ window.exquisiteVeneersMeasurement = {
     for (const field of ATTRIBUTION_FIELDS) payload.set(field, attribution[field] ?? '');
     // A tab marked as QA remains excluded after subsequent document navigation.
     if (!isCanonicalAnalyticsHost() || isVercelTestTraffic()) payload.set('_codex_test', 'true');
-    return { ...annotateLeadSubmission(payload, acquisitionLead), acquisitionLead };
+    return {
+      ...annotateLeadSubmission(payload, acquisitionLead),
+      acquisitionLead,
+      formKey: payload.get('form_key') === 'veneers_subscription' ? 'veneers_subscription' : 'veneers_contact',
+    };
   },
   confirmed(snapshot) {
     if (snapshot.isTest || isVercelTestTraffic() || confirmed.has(snapshot.eventId)) return;
     confirmed.add(snapshot.eventId);
-    trackFormSubmission('contact_form', {
+    trackFormSubmission(snapshot.formKey, {
       ...snapshot,
       whichBestDescribesYou: snapshot.acquisitionLead ? 'Thinking about becoming a new patient' : undefined,
     });

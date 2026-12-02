@@ -9,7 +9,7 @@
 
 ## Website and landing-page coverage
 
-As of September 15, 2026, the canonical website and `/lp/chatgpt/` both use GA4, consent-gated Vercel Analytics / Speed Insights, and an isolated consent-gated OpenAI conversion tag. This replaces the former campaign route exclusion at the owner's request. The focused landing layout and noindex behavior remain intact.
+The canonical website uses GA4, consent-gated Vercel Analytics / Speed Insights, and an isolated consent-gated OpenAI conversion tag. `/lp/chatgpt/` remains excluded from Google and Vercel measurement; its separately consented OpenAI success event is the only campaign conversion on that route. The focused landing layout and noindex behavior remain intact.
 
 Consent keys are versioned to v2 because the measurement scope changed. An old v1 grant is not reused. The banner explicitly names all three tools. Google advanced Consent Mode remains in use: denied visitors may send limited cookieless Google signals; Vercel and OpenAI do not load until granted. These engineering controls are not a claim of HIPAA compliance.
 
@@ -22,7 +22,8 @@ The archived consultation form is an acquisition inquiry. Only an accepted Forms
 ## Privacy and consent rules
 
 - Google Consent Mode defaults are queued before config commands on eligible routes.
-- `analytics_storage` starts denied. `ad_storage`, `ad_user_data`, and `ad_personalization` remain denied.
+- `analytics_storage` defaults to granted outside EEA/UK/CH (CCPA opt-out). Those GDPR-style regions default to denied. A stored banner choice always overrides the regional default.
+- `ad_storage`, `ad_user_data`, and `ad_personalization` remain denied.
 - Vercel Web Analytics and Speed Insights load only after analytics consent.
 - Google Signals, ad-personalization signals, and Hotjar remain disabled.
 - Vendor scripts never load on localhost or preview hosts.
@@ -34,8 +35,8 @@ The archived consultation form is an acquisition inquiry. Only an accepted Forms
 | Event | Trigger | Safe parameters | Key event? |
 | --- | --- | --- | --- |
 | `page_view` | Initial document render and each completed eligible React route change | sanitized location, path, title, and referrer | No |
-| `generate_lead` | Confirmed non-test landing consultation, archived veneers inquiry, or new-patient contact request | allowlisted generic form type, interaction method, CTA location | Yes |
-| `form_submission_accepted` | Confirmed non-test form intake, including callback and administrative requests | fixed generic form type, interaction method, CTA location | No |
+| `generate_lead` | Confirmed Formspree success on an allowlisted website form | allowlisted `form_key`, generic form type, interaction method, CTA location | Yes |
+| `form_submission_accepted` | Confirmed non-test form intake, including callback and administrative requests | allowlisted `form_key`, generic form type, interaction method, CTA location | No |
 | `schedule_click` | Visitor opens a scheduling path | interaction method, CTA location | No |
 | `contact_click` | Phone, SMS, email, directions, or social action | interaction method, CTA location | No |
 | `cta_click` | General marketing CTA | CTA type, CTA location | No |
@@ -58,7 +59,11 @@ Analytics Admin and independently read back through the GA4 reporting metadata A
 
 `form_type` is restricted in source to `website_contact`, `consultation_request`,
 `callback_request`, and `website_other`. It describes the form layout, not treatment
-interest, clinical information, patient identity, or qualification.
+interest, clinical information, patient identity, or qualification. Confirmed
+intake also sends allowlisted `form_key` (`contact`, `insurance_benefits`,
+`consultation_callback`, `chatgpt_ads_consultation`, `veneers_contact`,
+`veneers_subscription`). Register `form_key` as an event-scoped custom dimension
+in Analytics Admin so reports can segment it.
 
 Each accepted provider receipt reports once per document. A repeat callback for
 the same receipt is ignored, while distinct receipts accepted within five seconds
@@ -66,15 +71,18 @@ remain distinct. Optional analytics provider failures are isolated. Explicit QA
 sessions remain excluded after navigating away from their original test URL.
 
 Use `form_submission_accepted` to diagnose intake coverage. Keep `generate_lead`
-as the acquisition key event. A callback, existing-patient request, benefits request,
-or vendor message must not become a new-patient lead merely because intake succeeded.
+as the website inquiry key event, with allowlisted `form_key` so form families
+can be segmented in GA4. OpenAI and Vercel `Acquisition Lead` events remain
+new-patient / campaign acquisition only: a callback, existing-patient request,
+benefits request, or vendor message must not become those conversions merely
+because intake succeeded.
 Neither event proves email notification delivery, qualification, booking, or attendance.
 Appointment outcomes still require the private, evidence-backed workflow in
 `docs/appointment-outcomes.md`; no scheduler or practice-management API is invented.
 
 ## Analytics Admin checklist
 
-1. Keep website interaction and diagnostic events non-key. The client-emitted `generate_lead` counts confirmed acquisition inquiries, never `/contact` page views. Existing `qualify_lead` and `close_convert_lead` key events are reserved for verified downstream outcomes; this release does not emit them or invent those outcomes.
+1. Keep website interaction and diagnostic events non-key. The client-emitted `generate_lead` counts confirmed Formspree inquiries, never `/contact` page views. Segment by `form_key`. Existing `qualify_lead` and `close_convert_lead` key events are reserved for verified downstream outcomes; this release does not emit them or invent those outcomes. Register `form_key` as an event-scoped custom dimension.
 2. Disable Enhanced Measurement browser-history page changes so manual SPA page views are not duplicated.
 3. Confirm `G-RECCC1K9GK` remains disabled and remove unexplained routing to property `478101252` unless ownership and purpose are approved.
 4. Link only the canonical property to the correct Google Ads account, enable auto-tagging, and import `generate_lead` once if Google Ads uses GA lead reporting.
@@ -83,10 +91,10 @@ Appointment outcomes still require the private, evidence-backed workflow in
 
 ## Acceptance checks
 
-- Eligible canonical routes queue one sanitized `page_view` per completed route.
+- Eligible canonical routes queue one sanitized `page_view` per completed route, including first visits with no stored consent. Trailing-slash aliases share one `page_path`.
 - Invalid, honeypot, failed, and timed-out eligible forms create zero `generate_lead` events.
 - Localhost and preview hosts create no Google or Vercel analytics traffic.
-- `/lp/chatgpt/` initializes GA4 with denied storage by default and Vercel only after consent.
+- `/lp/chatgpt/` excludes GA4 and Vercel; OpenAI measurement stays separately consented.
 - The landing and new-patient contact form create a consented, PII-free OpenAI conversion after confirmed Formspree success. Existing-patient, vendor, benefits-only, known test, and explicitly flagged test submissions do not create acquisition conversions.
 - GA event payloads contain no form values, click IDs as custom parameters, full query strings, hashes, or nested parameter objects.
 
