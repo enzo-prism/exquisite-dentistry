@@ -40,6 +40,9 @@ assert.ok(fs.existsSync(path.join(directory, 'assets/exquisiteveneersla.com/wp-c
 const searchIndex = fs.readFileSync(path.join(root, 'public', manifest.searchIndex.path));
 assert.equal(digest(searchIndex), manifest.searchIndex.sha256, 'Search index hash matches');
 assert.equal(JSON.parse(searchIndex).pages.filter(page => page.kind === 'post').length, 16, 'Search covers every original article');
+// The archive also links to standalone treatment pages served by React.
+const appRoutes = new Set([...fs.readFileSync(path.join(root, 'src/App.tsx'), 'utf8')
+  .matchAll(/<Route path="([^"]+)"/g)].map(([, route]) => route.replace(/\/$/, '') + '/'));
 const visitedScripts = new Set();
 let references = 0;
 
@@ -165,7 +168,7 @@ for (const page of manifest.pages) {
     if (href.startsWith('/veneers/assets/') || href.endsWith('/shell.css') || href.endsWith('/shell.js')) { verifyLocalReference(href, page.path); continue; }
     const pathname = href.split(/[?#]/)[0];
     const route = pathname.endsWith('/') ? pathname : `${pathname}/`;
-    assert.ok(paths.has(route), `Archived navigation resolves: ${href} in ${page.path}`);
+    assert.ok(paths.has(route) || appRoutes.has(route), `Veneer navigation resolves: ${href} in ${page.path}`);
   }
   if (!page.indexable) assert.ok(/noindex/.test(markup), `Noindex on noncanonical/test archive ${page.path}`);
 }

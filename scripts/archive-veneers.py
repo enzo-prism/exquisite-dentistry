@@ -538,7 +538,11 @@ def main():
  for p in pages:
   entry={'path':route_path(p['path']),'sourcePath':p['path'],'title':p['title'],'indexable':p['kind']!='archive' and p['path']!='/nav-test-page-2/','sourceSha256':hashlib.sha256(p['raw'].encode()).hexdigest(),'kind':p['kind']}
   if p.get('api_id') in api:
-   entry['lastModified']=api[p['api_id']]['modified_gmt']+'Z';entry['lastmod']=entry['lastModified']
+   updated=api[p['api_id']]['modified_gmt']+'Z'
+   if entry['path'] in ('/veneers/', '/veneers/contact/'):
+    # Substantive local revisions after the final WordPress capture.
+    updated=max(updated,'2026-12-01')
+   entry['lastModified']=updated;entry['lastmod']=updated
   h1=re.search(r'<h1\b[^>]*>(.*?)</h1>',p['raw'],re.S|re.I)
   if h1:entry['h1']=replace_retired_phones(html.unescape(re.sub('<[^>]+>','',h1.group(1))).strip())
   scanned=Scan();scanned.feed(p['raw']);desc=scanned.metadata.get('description')
@@ -630,7 +634,11 @@ def main():
  for p,entry in zip(pages,routes):
   if not entry['indexable'] or p.get('api_id') not in api:continue
   data=api[p['api_id']]
-  content=re.sub(r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>',' ',data['content']['rendered'],flags=re.I|re.S)
+  content=data['content']['rendered']
+  if entry['path'] in ('/veneers/', '/veneers/contact/'):
+   # Index maintained patient copy from the page we publish.
+   content=re.search(r'<main\b[^>]*>(.*?)</main>',html_by_path[entry['path']],re.S).group(1)
+  content=re.sub(r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>',' ',content,flags=re.I|re.S)
   text=replace_retired_phones(html.unescape(re.sub('<[^>]+>',' ',content)))
   item={'path':entry['path'],'title':entry['title'] if entry['path'] in PAGE_SEO else html.unescape(data['title']['rendered']),'text':' '.join(text.split()),'kind':entry['kind']}
   if p['api_id'] in cards:item['cardHtml']=replace_retired_phones(cards[p['api_id']])

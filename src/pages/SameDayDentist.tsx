@@ -14,6 +14,8 @@ import PhoneLink from '@/components/PhoneLink';
 import OpenInMapsButton from '@/components/OpenInMapsButton';
 import { INSURANCE_PATH, SCHEDULE_CONSULTATION_PATH, PAYMENT_PLANS_PATH } from '@/constants/urls';
 import { BUSINESS_HOURS, PHONE_NUMBER_DISPLAY, PHONE_NUMBER_E164, STREET_ADDRESS } from '@/constants/contact';
+import { SAME_DAY_FAQS } from '@/data/treatmentPageContent';
+import { PRACTICE_FACTS } from '@/data/practiceFacts';
 import { trackCTAClick } from '@/utils/googleAdsTracking';
 
 // NOTE: This page makes no promises about specific same-day outcomes. Whether a
@@ -21,39 +23,6 @@ import { trackCTAClick } from '@/utils/googleAdsTracking';
 // distinguishes what is often possible promptly from what takes more than one
 // visit, and directs urgent cases to call first. No dollar figures appear here
 // (see the repo's VERIFY-BEFORE-PUBLIC pricing convention).
-
-const faqs = [
-  {
-    question: 'Can I get a same-day dental appointment in Los Angeles?',
-    answer:
-      'Often, yes. We hold room in the schedule for urgent needs when we can, especially earlier in the day. The office is open Monday through Thursday, so the best first step is to call as early as you can and describe what is going on. If we cannot see you the same day, we will tell you honestly and help you plan the soonest sensible visit.',
-  },
-  {
-    question: 'What can actually be done in a single visit?',
-    answer:
-      'An exam with X-rays and a diagnosis, relief for most pain, in-office whitening, smoothing a small chip, composite bonding in select cases, recementing a crown when the tooth underneath is sound, and placing a temporary restoration to protect a tooth. What your visit includes depends on what the exam shows.',
-  },
-  {
-    question: 'Can veneers or crowns be finished the same day?',
-    answer:
-      'Not at our office. Our porcelain veneers and crowns are crafted by a dental lab, which takes more than one visit but is part of how we control the fit and the final result. What we often can do the same day is protect the tooth, place a well-made temporary, and start the plan.',
-  },
-  {
-    question: 'What should I do if I have a dental emergency after hours?',
-    answer:
-      'Call us and follow the guidance on our emergency dentist page, which covers common situations like a knocked-out tooth, a broken tooth, or swelling. If you have signs of a serious infection, such as facial swelling with fever or difficulty swallowing or breathing, go to an emergency room first.',
-  },
-  {
-    question: 'Will I know the cost before treatment starts?',
-    answer:
-      'Yes. After the exam we explain what we found, what we recommend, and what it costs, before anything begins. If treatment can wait, we will say so. If you want to spread the cost over time, you can review Cherry financing options on our payment plans page.',
-  },
-  {
-    question: 'Do I need to be an existing patient to be seen promptly?',
-    answer:
-      'No. New patients with urgent needs are welcome. When you call, tell us what happened, where the tooth is, and how long it has been bothering you, and bring a list of any medications. That helps us reserve the right amount of time and see you sooner.',
-  },
-];
 
 const SameDayDentist = () => {
   return (
@@ -83,7 +52,7 @@ const SameDayDentist = () => {
         url="/same-day-dentist"
       />
 
-      <FAQStructuredData faqs={faqs} about="Same-Day Dental Care in Los Angeles" />
+      <FAQStructuredData faqs={SAME_DAY_FAQS} about="Same-Day Dental Care in Los Angeles" />
 
       <div className="min-h-screen bg-background">
         {/* Hero */}
@@ -92,10 +61,7 @@ const SameDayDentist = () => {
             <p className="uppercase tracking-[0.2em] text-secondary font-semibold text-sm">Prompt Care</p>
             <h1 className="mt-4 text-4xl md:text-5xl font-bold text-foreground">Same-Day Dentist in Los Angeles</h1>
             <p className="mt-6 text-lg text-muted-foreground max-w-3xl">
-              Some dental needs should not wait for next week. We hold room in the schedule for urgent visits when we
-              can, and several treatments genuinely fit in a single appointment. Just as important, some do not &mdash;
-              and we would rather tell you that plainly than promise a one-visit fix that depends on what the exam
-              shows. Here is an honest picture of what same-day care at our Wilshire Blvd office looks like.
+              {PRACTICE_FACTS.emergencyAvailability}
             </p>
             <p className="mt-4 text-base text-muted-foreground max-w-3xl">
               In pain right now? Start with our{' '}
@@ -277,7 +243,7 @@ const SameDayDentist = () => {
           <div className="max-w-5xl mx-auto px-4">
             <h2 className="text-3xl font-semibold text-foreground mb-6">Frequently asked questions</h2>
             <div className="grid gap-6">
-              {faqs.map((faq) => (
+              {SAME_DAY_FAQS.map((faq) => (
                 <div key={faq.question}>
                   <h3 className="text-lg font-semibold text-foreground mb-2">{faq.question}</h3>
                   <p className="text-muted-foreground max-w-3xl">{faq.answer}</p>
