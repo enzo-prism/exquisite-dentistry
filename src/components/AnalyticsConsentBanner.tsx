@@ -56,7 +56,7 @@ const AnalyticsConsentBanner = () => {
     >
       <h2 className="sr-only">Your analytics choice</h2>
       <p className="text-xs leading-5 text-white/90">
-        Basic analytics can run on U.S. home and About visits. Allow optional analytics and OpenAI Ads measurement, or decline both.
+        Basic analytics can run on U.S. home and About visits. Allow optional analytics and the OpenAI Ads conversion tag, or decline both.
       </p>
       <details className="mt-2 text-xs leading-5 text-white/75">
         <summary className="min-h-6 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light">Details and privacy</summary>
