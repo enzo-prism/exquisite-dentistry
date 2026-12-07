@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import {
   ANALYTICS_PREFERENCES_EVENT,
   getAnalyticsConsent,
+  effectiveAnalyticsConsent,
   updateAnalyticsConsent,
 } from '@/utils/googleAnalytics';
 import {
@@ -31,7 +32,7 @@ const AnalyticsConsentBanner = () => {
   }, [getCurrentConsent]);
 
   const choose = (consent: 'granted' | 'denied') => {
-    const previouslyGranted = getAnalyticsConsent() === 'granted'
+    const previouslyGranted = effectiveAnalyticsConsent() === 'granted'
       || getChatGptAdsMeasurementConsent() === 'granted';
     const analyticsPersisted = updateAnalyticsConsent(consent);
     const adsPersisted = updateChatGptAdsMeasurementConsent(consent);
@@ -55,12 +56,12 @@ const AnalyticsConsentBanner = () => {
     >
       <h2 className="sr-only">Your analytics choice</h2>
       <p className="text-xs leading-5 text-white/90">
-        Allow Google Analytics, Vercel Analytics, and the OpenAI Ads conversion tag to measure visits and requests? No form answers are sent.
+        Basic analytics can run on U.S. home and About visits. Allow optional analytics and the OpenAI Ads conversion tag, or decline both.
       </p>
       <details className="mt-2 text-xs leading-5 text-white/75">
         <summary className="min-h-6 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light">Details and privacy</summary>
         <p className="mt-2">
-          If you decline, Google may still receive limited cookieless signals; optional analytics storage, Vercel Analytics, and OpenAI measurement stay off. You can change your choice later.
+          Google and Vercel measure general website use. Form answers stay out of analytics. Declining turns off optional storage, Vercel analytics and OpenAI Ads measurement. Google may still receive limited cookieless signals. You can change your choice later.
         </p>
         <Link className="inline-flex min-h-11 items-center text-white underline underline-offset-4" to="/privacy-policy/">Privacy Policy</Link>
       </details>

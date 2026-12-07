@@ -1093,6 +1093,15 @@
   ],
   "headers": [
     {
+      "source": "/analytics-default.json",
+      "headers": [{ "key": "Cache-Control", "value": "private, no-store" }]
+    },
+    {
+      "source": "/analytics-default.json",
+      "has": [{ "type": "header", "key": "x-vercel-ip-country", "value": "US" }],
+      "headers": [{ "key": "X-Exquisite-Basic-Analytics", "value": "on" }]
+    },
+    {
       "source": "/((?!.*\\.(?:js|mjs|css|webp|avif|png|jpe?g|gif|svg|woff2?|ico|xml|txt|json|mp4|webm)$).*)",
       "headers": [
         {
