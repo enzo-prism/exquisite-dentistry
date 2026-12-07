@@ -50,7 +50,8 @@
         var documentIsCampaign = isCampaignPath(window.location.pathname);
         function crossesBoundary(url) {
           return url.origin === window.location.origin &&
-            isCampaignPath(url.pathname) !== documentIsCampaign;
+            (isCampaignPath(url.pathname) !== documentIsCampaign ||
+              (window.__exquisiteBasicAnalytics && (url.pathname !== location.pathname || url.search !== location.search || url.hash !== location.hash)));
         }
 
         document.addEventListener('click', function (event) {
@@ -82,7 +83,7 @@
         });
 
         window.addEventListener('popstate', function (event) {
-          if (documentIsCampaign === isCampaignPath(window.location.pathname)) return;
+          if (!window.__exquisiteBasicAnalytics && documentIsCampaign === isCampaignPath(window.location.pathname)) return;
           event.stopImmediatePropagation();
           window.location.reload();
         }, true);
@@ -125,7 +126,7 @@
         }
 
         gtag('consent', 'default', {
-          analytics_storage: analyticsConsent === 'granted' ? 'granted' : 'denied',
+          analytics_storage: analyticsConsent === 'granted' && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1' ? 'granted' : 'denied',
           ad_storage: 'denied',
           ad_user_data: 'denied',
           ad_personalization: 'denied',

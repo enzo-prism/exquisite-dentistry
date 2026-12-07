@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import {
   ANALYTICS_PREFERENCES_EVENT,
   getAnalyticsConsent,
+  effectiveAnalyticsConsent,
   updateAnalyticsConsent,
 } from '@/utils/googleAnalytics';
 import {
@@ -31,7 +32,7 @@ const AnalyticsConsentBanner = () => {
   }, [getCurrentConsent]);
 
   const choose = (consent: 'granted' | 'denied') => {
-    const previouslyGranted = getAnalyticsConsent() === 'granted'
+    const previouslyGranted = effectiveAnalyticsConsent() === 'granted'
       || getChatGptAdsMeasurementConsent() === 'granted';
     const analyticsPersisted = updateAnalyticsConsent(consent);
     const adsPersisted = updateChatGptAdsMeasurementConsent(consent);
@@ -55,7 +56,7 @@ const AnalyticsConsentBanner = () => {
     >
       <h2 className="sr-only">Your analytics choice</h2>
       <p className="text-xs leading-5 text-white/90">
-        Allow Google Analytics, Vercel Analytics, and the OpenAI Ads conversion tag to measure visits and requests? No form answers are sent.
+        Basic Google and Vercel analytics can run by default on general U.S. home and about visits. Decline to turn off optional measurement, or allow measurement across the site, including the OpenAI Ads conversion tag. We do not send form answers to analytics providers.
       </p>
       <details className="mt-2 text-xs leading-5 text-white/75">
         <summary className="min-h-6 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light">Details and privacy</summary>

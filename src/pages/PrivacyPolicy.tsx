@@ -80,8 +80,8 @@ const PrivacyPolicy: React.FC = () => {
           <section className="mb-8">
             <h2 className="text-2xl font-semibold mb-4 text-black">4. Website Analytics and Your Choice</h2>
             <p className="text-gray-600 mb-4">
-              We use Google Analytics and consent-gated Vercel Web Analytics and Speed Insights to understand general website use and improve our
-              marketing and visitor experience. Analytics storage is off unless you choose
+              We use Google Analytics, Vercel Web Analytics and Speed Insights to understand general website use and improve our
+              marketing and visitor experience. Basic analytics can be on by default for U.S. visits to the general homepage and About page. We honor saved opt-outs, Global Privacy Control and Do Not Track. Other pages require you to choose
               &ldquo;Allow measurement.&rdquo; Advertising personalization remains off. We do not send your
               name, email address, phone number, insurance details, message, or other contact-form
               answers to Google Analytics.
@@ -99,8 +99,7 @@ const PrivacyPolicy: React.FC = () => {
               can review or change your choice at any time using &ldquo;Privacy choices&rdquo; in the footer.
             </p>
             <p className="text-gray-600 mb-4">
-              Google Analytics, Vercel Web Analytics, and Speed Insights also cover our ChatGPT
-              advertising landing page. If you allow measurement, an isolated OpenAI Ads
+              Our ChatGPT advertising landing page excludes Google Analytics, Vercel Web Analytics and Speed Insights. If you allow measurement, an isolated OpenAI Ads
               conversion tag on this website may record that our form provider accepted a new-patient
               consultation request. Test submissions and existing-patient or vendor messages are excluded. It may
               receive an ad click reference, a random event identifier, and basic browser and network

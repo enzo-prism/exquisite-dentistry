@@ -242,8 +242,11 @@ test('cross-tab consent revocation updates Google storage and blocks Vercel even
   const other = await context.newPage();
   await blockAnalyticsVendors(other);
   await other.goto('/privacy-policy/');
-  await other.evaluate(() => localStorage.setItem('exquisite_analytics_consent_v2', 'denied'));
-  await expect.poll(async () => consentCommands(await readDataLayer(page), 'update').at(-1)?.[2]?.analytics_storage).toBe('denied');
+  await Promise.all([
+    page.waitForEvent('load'),
+    other.evaluate(() => localStorage.setItem('exquisite_analytics_consent_v2', 'denied')),
+  ]);
+  await expect.poll(async () => consentCommands(await readDataLayer(page), 'default').at(-1)?.[2]?.analytics_storage).toBe('denied');
   await page.evaluate(() => {
     (window as typeof window & { recordedVa?: unknown[] }).recordedVa = [];
     window.va = (...args: unknown[]) => { (window as typeof window & { recordedVa?: unknown[] }).recordedVa?.push(args); };
@@ -765,4 +768,38 @@ test.describe('GA4 host gate', () => {
       expect(vendorRequests).toEqual([]);
     });
   }
+});
+
+test('US general-page default enables basic analytics without creating an advertising or visitor grant', async ({ page }) => {
+  await installCanonicalAnalyticsHost(page);
+  await blockAnalyticsVendors(page);
+  await page.route('**/analytics-default.json', route => route.fulfill({ json: {}, headers: { 'X-Exquisite-Basic-Analytics': 'on' } }));
+  await page.goto('/about/');
+  await expect.poll(() => page.evaluate(() => Boolean(window.__exquisiteBasicAnalytics))).toBe(true);
+  const commands = await readDataLayer(page);
+  expect(commands.some(c => c[0] === 'consent' && c[1] === 'update' && c[2]?.analytics_storage === 'granted' && c[2]?.ad_storage === 'denied')).toBe(true);
+  expect(await page.evaluate(() => localStorage.getItem('exquisite_analytics_consent_v2'))).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem('exquisite_chatgpt_ads_measurement_consent_v2'))).toBeNull();
+  await page.evaluate(() => history.pushState({}, '', '/contact/'));
+  await expect(page).toHaveURL(/\/contact\/$/);
+  await expect.poll(() => page.evaluate(() => Boolean(window.__exquisiteBasicAnalytics))).toBe(false);
+});
+
+test('regional defaults respect an existing decline, privacy signals and absent region', async ({ page }) => {
+  await installCanonicalAnalyticsHost(page);
+  await blockAnalyticsVendors(page);
+  await page.route('**/analytics-default.json', route => route.fulfill({ json: {} }));
+  await page.goto('/about/');
+  await expect(page.getByRole('button', { name: 'Allow measurement' })).toBeVisible();
+  expect(await page.evaluate(() => Boolean(window.__exquisiteBasicAnalytics))).toBe(false);
+  await page.getByRole('button', { name: 'Decline', exact: true }).click();
+  await page.route('**/analytics-default.json', route => route.fulfill({ json: {}, headers: { 'X-Exquisite-Basic-Analytics': 'on' } }));
+  await page.reload();
+  expect((await readDataLayer(page)).some(c => c[2]?.analytics_storage === 'granted')).toBe(false);
+  await page.addInitScript(() => {
+    localStorage.setItem('exquisite_analytics_consent_v2', 'granted');
+    Object.defineProperty(navigator, 'globalPrivacyControl', { value: true });
+  });
+  await page.reload();
+  expect((await readDataLayer(page)).some(c => c[2]?.analytics_storage === 'granted')).toBe(false);
 });

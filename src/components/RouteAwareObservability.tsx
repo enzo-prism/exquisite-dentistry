@@ -10,7 +10,8 @@ import {
   ANALYTICS_CONSENT_CHANGED_EVENT,
   ANALYTICS_CONSENT_STORAGE_KEY,
   syncAnalyticsConsentFromStorage,
-  getAnalyticsConsent,
+  effectiveAnalyticsConsent,
+  applyRegionalAnalyticsDefault,
   trackPageView,
 } from "@/utils/googleAnalytics";
 
@@ -24,7 +25,7 @@ const RouteAwareObservability = () => {
   // text. Restore safe campaign queries on the full URL in beforeSend instead.
   const trackedPath = trackedUrl.pathname;
   const [optionalAnalyticsAllowed, setOptionalAnalyticsAllowed] = useState(
-    () => getAnalyticsConsent() === 'granted' && isSiteAnalyticsAllowed(),
+    () => effectiveAnalyticsConsent() === 'granted' && isSiteAnalyticsAllowed(),
   );
 
   useEffect(() => {
@@ -33,14 +34,21 @@ const RouteAwareObservability = () => {
 
   useEffect(() => {
     const handleConsentChange = () => {
-      setOptionalAnalyticsAllowed(getAnalyticsConsent() === 'granted' && isSiteAnalyticsAllowed());
+      setOptionalAnalyticsAllowed(effectiveAnalyticsConsent() === 'granted' && isSiteAnalyticsAllowed());
     };
     const handleStorage = (event: StorageEvent) => {
-      if (event.key === null || event.key === ANALYTICS_CONSENT_STORAGE_KEY) syncAnalyticsConsentFromStorage();
+      if (event.key === null || event.key === ANALYTICS_CONSENT_STORAGE_KEY) {
+        syncAnalyticsConsentFromStorage();
+        if (effectiveAnalyticsConsent() === 'denied') window.location.reload();
+      }
     };
     window.addEventListener('storage', handleStorage);
     window.addEventListener(ANALYTICS_CONSENT_CHANGED_EVENT, handleConsentChange);
+    void applyRegionalAnalyticsDefault();
+    const restore = (event: PageTransitionEvent) => { if (event.persisted) window.location.reload(); };
+    window.addEventListener('pageshow', restore);
     return () => {
+      window.removeEventListener('pageshow', restore);
       window.removeEventListener('storage', handleStorage);
       window.removeEventListener(ANALYTICS_CONSENT_CHANGED_EVENT, handleConsentChange);
     };
@@ -82,7 +90,7 @@ const RouteAwareObservability = () => {
             route={trackedRoute}
             path={trackedPath}
             beforeSend={(event) => (
-              getAnalyticsConsent() !== 'granted' || isVercelTestTraffic()
+              effectiveAnalyticsConsent() !== 'granted' || isVercelTestTraffic()
                 ? null
                 : { ...event, url: getVercelAnalyticsUrl(event.url) }
             )}
@@ -91,7 +99,7 @@ const RouteAwareObservability = () => {
             route={trackedRoute}
             sampleRate={1}
             beforeSend={(event) => (
-              getAnalyticsConsent() !== 'granted' || isVercelTestTraffic()
+              effectiveAnalyticsConsent() !== 'granted' || isVercelTestTraffic()
                 ? null
                 : { ...event, url: sanitizeTrackedUrl(event.url) }
             )}

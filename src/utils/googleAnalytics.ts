@@ -77,7 +77,7 @@ const getCampaignPageLocation = (base: string) => {
 export const syncAnalyticsConsentFromStorage = () => {
   memoryConsent = null;
   useMemoryConsent = false;
-  const consent = getAnalyticsConsent() ?? 'denied';
+  const consent = effectiveAnalyticsConsent();
   if (canUseGoogleTag()) window.gtag?.('consent', 'update', {
     analytics_storage: consent,
     ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
@@ -93,6 +93,7 @@ const canUseGoogleTag = () => (
 
 const sendEvent = (eventName: string, parameters: SafeEventParameters) => {
   if (!canUseGoogleTag() || typeof window.gtag !== 'function') return false;
+  if (window.__exquisiteBasicAnalytics && getAnalyticsConsent() === null && eventName !== 'page_view') return false;
 
   // The tag config pins page_location to the document landing URL.
   // Supply the actual route on SPA interactions and accepted form receipts.
@@ -135,6 +136,7 @@ const sendDedupedEvent = (
 export const getAnalyticsConsent = (): AnalyticsConsent => {
   if (typeof window === 'undefined') return null;
 
+  if (privacySignal()) return 'denied';
   if (useMemoryConsent) return memoryConsent;
   try {
     const stored = window.localStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY);
@@ -143,6 +145,38 @@ export const getAnalyticsConsent = (): AnalyticsConsent => {
     return memoryConsent;
   }
 };
+
+const privacySignal = () => (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true
+  || navigator.doNotTrack === '1';
+
+declare global {
+  interface Window { __exquisiteBasicAnalytics?: boolean }
+}
+
+export const effectiveAnalyticsConsent = (): 'granted' | 'denied' => getAnalyticsConsent()
+  ?? (window.__exquisiteBasicAnalytics ? 'granted' : 'denied');
+
+const generalPage = (url: URL) => ['/', '/about', '/about/'].includes(url.pathname) && !url.search && !url.hash;
+
+export async function applyRegionalAnalyticsDefault() {
+  const landing = location.href;
+  if (!isSiteAnalyticsAllowed() || getAnalyticsConsent() !== null || !generalPage(new URL(landing))) return;
+  try {
+    // A blocked preference store could hide an existing opt-out.
+    localStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY);
+    if (document.referrer) {
+      const previous = new URL(document.referrer);
+      if (previous.origin === location.origin ? !generalPage(previous) : previous.href !== previous.origin + '/') return;
+    }
+    const response = await fetch('/analytics-default.json', {
+      cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(3000),
+    });
+    if (!response.ok || response.headers.get('X-Exquisite-Basic-Analytics') !== 'on'
+      || getAnalyticsConsent() !== null || location.href !== landing) return;
+    window.__exquisiteBasicAnalytics = true;
+    syncAnalyticsConsentFromStorage();
+  } catch { /* Unknown region or unavailable preferences retain the explicit-choice flow. */ }
+}
 
 export const updateAnalyticsConsent = (consent: Exclude<AnalyticsConsent, null>) => {
   if (typeof window === 'undefined') return;
@@ -157,7 +191,7 @@ export const updateAnalyticsConsent = (consent: Exclude<AnalyticsConsent, null>)
 
   if (canUseGoogleTag()) {
     window.gtag?.('consent', 'update', {
-      analytics_storage: consent,
+      analytics_storage: effectiveAnalyticsConsent(),
       ad_storage: 'denied',
       ad_user_data: 'denied',
       ad_personalization: 'denied',
