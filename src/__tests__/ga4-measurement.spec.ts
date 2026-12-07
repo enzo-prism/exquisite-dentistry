@@ -192,10 +192,7 @@ test('queues denied consent by default and honors explicit accept or reject', as
     ad_personalization: 'denied',
   });
   const configs = initialCommands.filter((command) => command[0] === 'config');
-  expect(configs.map((config) => config[1])).toEqual([
-    'G-1MZGF2XNB5',
-    'AW-11373090310',
-  ]);
+  expect(configs.map((config) => config[1])).toEqual(['G-1MZGF2XNB5']);
   expect(new Set(configs.map((config) => config[1])).size).toBe(configs.length);
   expect(configs.filter((config) => String(config[1]).startsWith('G-')).length).toBeGreaterThan(0);
   for (const config of configs) {
@@ -205,7 +202,9 @@ test('queues denied consent by default and honors explicit accept or reject', as
   }
 
   await acceptAnalytics(page);
-  const accepted = consentCommands(await readDataLayer(page), 'update');
+  const afterChoice = await readDataLayer(page);
+  expect(afterChoice.filter(command => command[0] === 'config' && command[1] === 'AW-11373090310')).toHaveLength(1);
+  const accepted = consentCommands(afterChoice, 'update');
   expect(accepted).toHaveLength(1);
   expect(accepted[0]?.[2]).toMatchObject({
     analytics_storage: 'granted',
@@ -790,6 +789,7 @@ test('US general-page default enables basic analytics without creating an advert
   releaseRegion();
   await expect.poll(() => page.evaluate(() => Boolean(window.__exquisiteBasicAnalytics))).toBe(true);
   const commands = await readDataLayer(page);
+  expect(commands.filter(c => c[0] === 'config').map(c => c[1])).toEqual(['G-1MZGF2XNB5']);
   expect(eventCommands(commands).map(c => c[1])).toEqual(['page_view']);
   expect(eventCommands(commands)[0][2]?.send_to).toBe('G-1MZGF2XNB5');
   expect(commands.some(c => c[0] === 'consent' && c[1] === 'update' && c[2]?.analytics_storage === 'granted' && c[2]?.ad_storage === 'denied')).toBe(true);
