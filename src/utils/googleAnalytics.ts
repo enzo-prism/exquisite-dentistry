@@ -16,6 +16,7 @@ const PHONE_LIKE = /(?:\+?\d[\s().-]*){7,}/;
 const recentEvents = new Map<string, number>();
 let memoryConsent: AnalyticsConsent = null;
 let useMemoryConsent = false;
+let regionalCheckFinished = false;
 // The main document owns its first view. Legacy documents start in React.
 let lastPageViewLocation = typeof window !== 'undefined' ? window.__exquisiteLandingViewLocation : undefined;
 let currentPageReferrer: string | undefined;
@@ -93,7 +94,12 @@ const canUseGoogleTag = () => (
 
 const sendEvent = (eventName: string, parameters: SafeEventParameters) => {
   if (!canUseGoogleTag() || typeof window.gtag !== 'function') return false;
-  if (window.__exquisiteBasicAnalytics && getAnalyticsConsent() === null && eventName !== 'page_view') return false;
+  // Google can dispatch queued events with an updated consent state. Keep
+  // widget startup events out of the queue while a basic visit is resolving.
+  if (eventName !== 'page_view' && getAnalyticsConsent() === null) {
+    const awaitingRegion = !regionalCheckFinished && generalPage(new URL(window.location.href));
+    if (awaitingRegion || window.__exquisiteBasicAnalytics) return false;
+  }
 
   // The tag config pins page_location to the document landing URL.
   // Supply the actual route on SPA interactions and accepted form receipts.
@@ -103,6 +109,7 @@ const sendEvent = (eventName: string, parameters: SafeEventParameters) => {
     page_location: location,
     page_referrer: referrer ?? sanitizeLocation(document.referrer),
     ...parameters,
+    send_to: 'G-1MZGF2XNB5',
   };
   const cleanParameters = Object.fromEntries(
     Object.entries(contextualParameters).filter(([, value]) => value !== undefined),
@@ -160,8 +167,8 @@ const generalPage = (url: URL) => ['/', '/about', '/about/'].includes(url.pathna
 
 export async function applyRegionalAnalyticsDefault() {
   const landing = location.href;
-  if (!isSiteAnalyticsAllowed() || getAnalyticsConsent() !== null || !generalPage(new URL(landing))) return;
   try {
+    if (!isSiteAnalyticsAllowed() || getAnalyticsConsent() !== null || !generalPage(new URL(landing))) return;
     // A blocked preference store could hide an existing opt-out.
     localStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY);
     if (document.referrer) {
@@ -176,6 +183,7 @@ export async function applyRegionalAnalyticsDefault() {
     window.__exquisiteBasicAnalytics = true;
     syncAnalyticsConsentFromStorage();
   } catch { /* Unknown region or unavailable preferences retain the explicit-choice flow. */ }
+  finally { regionalCheckFinished = true; }
 }
 
 export const updateAnalyticsConsent = (consent: Exclude<AnalyticsConsent, null>) => {

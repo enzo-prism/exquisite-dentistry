@@ -773,10 +773,25 @@ test.describe('GA4 host gate', () => {
 test('US general-page default enables basic analytics without creating an advertising or visitor grant', async ({ page }) => {
   await installCanonicalAnalyticsHost(page);
   await blockAnalyticsVendors(page);
-  await page.route('**/analytics-default.json', route => route.fulfill({ json: {}, headers: { 'X-Exquisite-Basic-Analytics': 'on' } }));
-  await page.goto('/about/');
+  let releaseRegion!: () => void;
+  const regionPending = new Promise<void>(resolve => { releaseRegion = resolve; });
+  await page.route('**/analytics-default.json', async route => {
+    await regionPending;
+    await route.fulfill({ json: {}, headers: { 'X-Exquisite-Basic-Analytics': 'on' } });
+  });
+  const regionRequested = page.waitForRequest('**/analytics-default.json');
+  await page.goto('/about/', { waitUntil: 'domcontentloaded' });
+  await regionRequested;
+  await page.evaluate(async () => {
+    const modulePath = '/src/utils/googleAnalytics.ts';
+    const { trackGoogleFinancingEngagement } = await import(modulePath);
+    trackGoogleFinancingEngagement({ action: 'widget_ready', ctaLocation: 'regional_check' });
+  });
+  releaseRegion();
   await expect.poll(() => page.evaluate(() => Boolean(window.__exquisiteBasicAnalytics))).toBe(true);
   const commands = await readDataLayer(page);
+  expect(eventCommands(commands).map(c => c[1])).toEqual(['page_view']);
+  expect(eventCommands(commands)[0][2]?.send_to).toBe('G-1MZGF2XNB5');
   expect(commands.some(c => c[0] === 'consent' && c[1] === 'update' && c[2]?.analytics_storage === 'granted' && c[2]?.ad_storage === 'denied')).toBe(true);
   expect(await page.evaluate(() => localStorage.getItem('exquisite_analytics_consent_v2'))).toBeNull();
   expect(await page.evaluate(() => localStorage.getItem('exquisite_chatgpt_ads_measurement_consent_v2'))).toBeNull();
