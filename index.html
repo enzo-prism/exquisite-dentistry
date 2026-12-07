@@ -180,12 +180,30 @@
         };
 
         gtag('config', 'G-1MZGF2XNB5', privacySafeConfig);
-        // Configure Ads at landing time so campaign click context is not deferred.
-        // No direct Ads conversion is emitted; the real GA lead is imported once.
-        gtag('config', 'AW-11373090310', privacySafeConfig);
+        function configureGoogleAds() {
+          gtag('config', 'AW-11373090310', privacySafeConfig);
+        }
+        // The Ads config can emit its own page signal. An untagged general
+        // visit needs only GA4 until the visitor saves an explicit choice.
+        var basicEntry = (initialPath === '/' || initialPath === '/about') &&
+          !location.search && !location.hash;
+        if (!basicEntry) {
+          configureGoogleAds();
+        } else {
+          var configureAdsAfterChoice = function () {
+            if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+            try {
+              if (localStorage.getItem('exquisite_analytics_consent_v2') !== 'granted') return;
+            } catch (error) { return; }
+            window.removeEventListener('exquisite:analytics-consent-changed', configureAdsAfterChoice);
+            configureGoogleAds();
+          };
+          window.addEventListener('exquisite:analytics-consent-changed', configureAdsAfterChoice);
+          configureAdsAfterChoice();
+        }
 
         // The prerendered landing page is readable before the app loads.
-        // Queue its view now, after the consent default and both configs.
+        // Queue its view after the consent default and landing configuration.
         var landingView = {
           send_to: 'G-1MZGF2XNB5',
           page_path: initialPath,
