@@ -56,12 +56,12 @@ const AnalyticsConsentBanner = () => {
     >
       <h2 className="sr-only">Your analytics choice</h2>
       <p className="text-xs leading-5 text-white/90">
-        Basic Google and Vercel analytics can run by default on general U.S. home and about visits. Decline to turn off optional measurement, or allow measurement across the site, including the OpenAI Ads conversion tag. We do not send form answers to analytics providers.
+        Basic analytics can run on U.S. home and About visits. Allow optional analytics and OpenAI Ads measurement, or decline both.
       </p>
       <details className="mt-2 text-xs leading-5 text-white/75">
         <summary className="min-h-6 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light">Details and privacy</summary>
         <p className="mt-2">
-          If you decline, Google may still receive limited cookieless signals; optional analytics storage, Vercel Analytics, and OpenAI measurement stay off. You can change your choice later.
+          Google and Vercel measure general website use. Form answers stay out of analytics. Declining turns off optional storage, Vercel analytics and OpenAI Ads measurement. Google may still receive limited cookieless signals. You can change your choice later.
         </p>
         <Link className="inline-flex min-h-11 items-center text-white underline underline-offset-4" to="/privacy-policy/">Privacy Policy</Link>
       </details>
