@@ -424,6 +424,7 @@ export const manualPages: StaticRoute[] = [
       { label: "Same-Day Dental Care", href: "/same-day-dentist/" },
       { label: "Check PPO Benefits", href: "/insurance/" },
       { label: "Schedule a Visit", href: "/schedule-consultation/" },
+      { label: "Explore iTero 3D Scanning", href: "/itero-scanner/" },
       ...CORE_SERVICES_LINKS,
       ...EVENT_LINKS,
       ...defaultNavLinks,

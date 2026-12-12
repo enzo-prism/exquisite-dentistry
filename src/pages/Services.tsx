@@ -130,7 +130,7 @@ const Services = () => {
         'Our advanced iTero 3D imaging system captures thousands of detailed images per second to create a precise digital model of your teeth. Enjoy faster, more comfortable scans and hyper-accurate Invisalign or cosmetic treatment planning.',
       iconLabel: '3D',
       cta: {
-        label: 'Learn More',
+        label: 'Explore iTero 3D Scanning',
         href: '/itero-scanner/'
       }
     },
@@ -425,7 +425,7 @@ const Services = () => {
                               className="h-auto min-h-10 w-full whitespace-normal border-gold/50 text-xs text-gold-dark hover:bg-gold sm:w-auto"
                               asChild
                             >
-                              <Link to={treatment.slug}>{treatment.ctaLabel || 'Learn More'}</Link>
+                              <Link to={treatment.slug}>{treatment.ctaLabel || treatment.name}</Link>
                             </Button>
                           </div>
                         )}
