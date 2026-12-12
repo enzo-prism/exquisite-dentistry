@@ -31,7 +31,7 @@ export const ANXIETY_TO_EASE_TESTIMONIAL: FileVideoTestimonialItem = {
   videoUrl: 'https://res.cloudinary.com/dhqpqfw6w/video/upload/v1761503257/testimonial-painting_omnjcj.mp4',
   thumbnailUrl: 'https://res.cloudinary.com/dhqpqfw6w/image/upload/f_auto,q_auto,w_768/v1761503588/testimonial-thumbnail_lbg1ln.png',
   title: 'From Anxiety to Ease Patient Testimonial',
-  uploadDate: '2025-10-26',
+  uploadDate: '2025-10-26T11:37:43-07:00',
   duration: 'PT1M25S'
 };
 
@@ -41,7 +41,7 @@ export const NICK_SMILE_TESTIMONIAL: FileVideoTestimonialItem = {
   videoUrl: 'https://res.cloudinary.com/dhqpqfw6w/video/upload/v1761590081/Nick_homviy.mp4',
   thumbnailUrl: 'https://res.cloudinary.com/dhqpqfw6w/image/upload/f_auto,q_auto,w_768/v1761590343/Nick_phiely.png',
   title: 'Nick Invisalign Transformation Testimonial',
-  uploadDate: '2025-10-27',
+  uploadDate: '2025-10-27T11:46:55-07:00',
   duration: 'PT15S'
 };
 
@@ -51,7 +51,7 @@ export const BRANDON_TESTIMONIAL: FileVideoTestimonialItem = {
   videoUrl: 'https://videos-hazel-eta.vercel.app/brandon.mp4',
   thumbnailUrl: 'https://videos-hazel-eta.vercel.app/_next/image?url=%2Fbrandon-thumbnail.png&w=750&q=70',
   title: 'Brandon Patient Testimonial',
-  uploadDate: '2025-10-26',
+  uploadDate: '2025-10-26T11:27:44-07:00',
   duration: 'PT15S'
 };
 
@@ -61,7 +61,7 @@ export const VIRGINIA_TESTIMONIAL: FileVideoTestimonialItem = {
   videoUrl: 'https://videos-hazel-eta.vercel.app/virginia.mp4',
   thumbnailUrl: 'https://videos-hazel-eta.vercel.app/_next/image?url=%2Fvirginia-thumbnail.png&w=750&q=70',
   title: 'Virginia Patient Testimonial',
-  uploadDate: '2025-10-26',
+  uploadDate: '2025-10-26T11:23:36-07:00',
   duration: 'PT15S'
 };
 

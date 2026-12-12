@@ -462,7 +462,7 @@ export const transformationStories: TransformationStory[] = [
     shortDescription: 'Rob walked into Exquisite Dentistry expecting dentistry. He found something different: a calm space, a team that knows him, and care that changed how he feels about his smile and his visits.',
     video: {
       src: 'https://videos-hazel-eta.vercel.app/rob.mp4',
-      uploadDate: '2025-10-26',
+      uploadDate: '2025-10-26T11:02:11-07:00',
       duration: 'PT16S',
       poster: '/lovable-uploads/f88f1b17-04d5-4a21-9fd5-0294d68af115.png'
     },
@@ -548,7 +548,7 @@ export const transformationStories: TransformationStory[] = [
     shortDescription: 'Christian came to Exquisite Dentistry wanting to feel great about his smile every day. After his smile-straightening journey with our team, he left feeling more confident, cared for, and part of the Exquisite Dentistry family.',
     video: {
       src: 'https://videos-hazel-eta.vercel.app/christian.mp4',
-      uploadDate: '2025-10-26',
+      uploadDate: '2025-10-26T11:02:11-07:00',
       duration: 'PT19S',
       poster: '/lovable-uploads/c9638a7e-6ecb-4be0-b755-71e2d2918efd.png'
     },
@@ -626,7 +626,7 @@ export const transformationStories: TransformationStory[] = [
     shortDescription: 'After moving to Los Angeles, Taylor needed a new dentist he could trust. From the moment he walked in, the experience felt different: warm faces, easy check-in, and a relaxed energy that made dental visits something to enjoy.',
     video: {
       src: 'https://videos-hazel-eta.vercel.app/taylor.mp4',
-      uploadDate: '2025-10-26',
+      uploadDate: '2025-10-26T11:02:11-07:00',
       duration: 'PT18S',
       poster: '/lovable-uploads/8b7b3e48-76a3-4f37-91e3-2b3a8c681841.png'
     },
@@ -708,7 +708,7 @@ export const transformationStories: TransformationStory[] = [
     shortDescription: 'For Shannon, going to the dentist used to be just another appointment on the calendar. That changed the first time she visited Exquisite Dentistry where it feels like walking into a spa.',
     video: {
       src: 'https://videos-hazel-eta.vercel.app/shannon.mp4',
-      uploadDate: '2025-10-26',
+      uploadDate: '2025-10-26T11:02:11-07:00',
       duration: 'PT17S',
       poster: '/lovable-uploads/01b0ec1f-3c60-4a9f-8700-38dcbe0a3995.png'
     },

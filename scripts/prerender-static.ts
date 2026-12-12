@@ -3,6 +3,8 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import { TreatmentPilotBody } from '../src/components/treatments/HydratedTreatmentPilot';
 import { TWO_FRONT_VENEERS } from '../src/data/twoFrontVeneers';
+import { singleToothVeneer } from '../src/data/singleToothVeneer';
+import { serviceCategories } from '../src/data/services';
 import { PRACTICE_FACTS } from '../src/data/practiceFacts';
 import { getTreatmentCostAnswer } from '../src/data/treatmentPricing';
 import { toMeta, buildSeoTitle } from '../src/utils/seoText';
@@ -408,6 +410,15 @@ export const manualPages: StaticRoute[] = [
     description: getRouteMetadata("/services").description,
     h1: "General & Cosmetic Dentistry in Los Angeles",
     paragraphs: [getRouteMetadata("/services").description],
+    sections: serviceCategories.map(category => ({
+      id: category.id,
+      heading: category.title,
+      paragraphs: [category.description],
+      items: category.treatments.map(({ name, details }) => ({ title: name, description: details })),
+      links: category.treatments.flatMap(treatment => treatment.hasDetailPage && treatment.slug
+        ? [{ label: treatment.ctaLabel || treatment.name, href: treatment.slug }]
+        : []),
+    })),
     links: [
       { label: "Exams and Cleanings", href: "/teeth-cleaning/" },
       { label: "Same-Day Dental Care", href: "/same-day-dentist/" },
@@ -913,8 +924,10 @@ export const manualPages: StaticRoute[] = [
     description:
       "See when a single-tooth veneer is ideal, how shade matching works, and what to expect for treatment in Los Angeles.",
     h1: "Single Tooth Veneer in Los Angeles",
-    paragraphs: [
-      "Get clear guidance on candidacy, design precision, and single-tooth veneer options versus bonding or crowns.",
+    paragraphs: [singleToothVeneer.introduction],
+    sections: [
+      { heading: "When one veneer is a strong fit", bullets: singleToothVeneer.fit },
+      { heading: "Single veneer vs bonding vs crown", paragraphs: [singleToothVeneer.comparison] },
     ],
     links: [...VENEER_CLUSTER_LINKS, ...VENEER_BLOG_LINKS, ...EVENT_LINKS, ...CORE_SERVICES_LINKS, ...defaultNavLinks],
   },

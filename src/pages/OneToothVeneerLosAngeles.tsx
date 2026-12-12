@@ -1,3 +1,4 @@
+import { singleToothVeneer } from '@/data/singleToothVeneer';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { PageSEO } from '@/components/seo/PageSEO';
@@ -37,7 +38,7 @@ const OneToothVeneerLosAngeles = () => {
             <p className="uppercase tracking-[0.2em] text-secondary font-semibold text-sm">Single-Tooth Veneers</p>
             <h1 className="mt-4 text-4xl md:text-5xl font-bold text-foreground">Single Tooth Veneer in Los Angeles</h1>
             <p className="mt-6 text-lg text-muted-foreground max-w-3xl">
-              A single veneer can be the right solution when one front tooth is chipped, discolored, or misshapen. The key is precise shade and shape matching so your smile stays natural.
+              {singleToothVeneer.introduction}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild>
@@ -59,15 +60,13 @@ const OneToothVeneerLosAngeles = () => {
             <div>
               <h2 className="text-2xl font-semibold text-foreground mb-3">When one veneer is a strong fit</h2>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2">
-                <li>Only one visible tooth needs cosmetic correction</li>
-                <li>Adjacent teeth are healthy and esthetically balanced</li>
-                <li>Bite and enamel condition support a conservative approach</li>
+                {singleToothVeneer.fit.map(item => <li key={item}>{item}</li>)}
               </ul>
             </div>
 
             <div>
               <h2 className="text-2xl font-semibold text-foreground mb-3">Single veneer vs bonding vs crown</h2>
-              <p className="text-muted-foreground">Single veneers are often best for high-end esthetics and durability. Bonding may be lower upfront cost; crowns may be better if structure is significantly compromised.</p>
+              <p className="text-muted-foreground">{singleToothVeneer.comparison}</p>
             </div>
 
             <div>

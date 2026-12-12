@@ -283,7 +283,9 @@ const validateDistHtml = async () => {
       assertTruthy(`${pathname}: practice phone`, dentist?.telephone, errors);
       if (/^\/transformation-stories\/.+\/$/.test(pathname)) {
         const video = nodes.find(node => getTypes(node).includes('VideoObject'));
-        assertTruthy(`${pathname}: video date`, video?.uploadDate, errors);
+        if (!/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(video?.uploadDate) || !Number.isFinite(Date.parse(video.uploadDate))) {
+          errors.push(`${pathname}: missing or invalid video upload timestamp with time zone`);
+        }
         assertTruthy(`${pathname}: video duration`, video?.duration, errors);
       }
       if (/^\/(invisalign|dental-implants|teeth-whitening)\/cost-los-angeles\/$/.test(pathname)) {
