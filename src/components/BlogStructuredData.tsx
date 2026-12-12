@@ -1,3 +1,4 @@
+import { hasPrerenderedSchema } from '@/utils/prerenderSchema';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { BlogPost, getBlogPostDateTime, getBlogPostModifiedDateTime } from '@/data/blogPosts';
@@ -8,6 +9,7 @@ interface BlogStructuredDataProps {
 }
 
 const BlogStructuredData: React.FC<BlogStructuredDataProps> = ({ post }) => {
+  if (hasPrerenderedSchema('BlogPosting')) return null;
   const postUrl = getCanonicalUrl(`/blog/${post.slug}`);
   const blogUrl = getCanonicalUrl('/blog');
   const aboutUrl = getCanonicalUrl('/about');

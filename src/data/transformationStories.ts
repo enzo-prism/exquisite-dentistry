@@ -1,4 +1,4 @@
-import { ANXIETY_TO_EASE_TESTIMONIAL } from '../components/video-hero/video-constants';
+import { ANXIETY_TO_EASE_TESTIMONIAL, BRANDON_TESTIMONIAL, NICK_SMILE_TESTIMONIAL, VIRGINIA_TESTIMONIAL } from '../components/video-hero/video-constants';
 import { SCHEDULE_CONSULTATION_PATH } from '@/constants/urls';
 import { PHONE_NUMBER_E164 } from '@/constants/contact';
 
@@ -13,6 +13,8 @@ export interface TransformationStory {
   shortDescription: string;
   video: {
     src: string;
+    uploadDate: string;
+    duration: string;
     poster?: string;
   };
   thumbnailUrl?: string;
@@ -58,6 +60,8 @@ export interface TransformationStory {
   };
 }
 
+// These four short hosted edits replaced the Vimeo versions in ed86ff7.
+// Dates reflect first inclusion on this site. Durations are measured on the MP4s.
 export const transformationStories: TransformationStory[] = [
   {
     id: 'nick-invisalign',
@@ -68,7 +72,9 @@ export const transformationStories: TransformationStory[] = [
     shortDescription:
       'A lifetime of hiding his smile, until Invisalign with Dr. Aguil gave him the confidence to show it off.',
     video: {
-      src: 'https://res.cloudinary.com/dhqpqfw6w/video/upload/v1761590081/Nick_homviy.mp4',
+      src: NICK_SMILE_TESTIMONIAL.videoUrl,
+      uploadDate: NICK_SMILE_TESTIMONIAL.uploadDate,
+      duration: NICK_SMILE_TESTIMONIAL.duration,
       poster: 'https://res.cloudinary.com/dhqpqfw6w/image/upload/v1761590343/Nick_phiely.png'
     },
     thumbnailUrl: 'https://res.cloudinary.com/dhqpqfw6w/image/upload/v1761590343/Nick_phiely.png',
@@ -178,7 +184,9 @@ export const transformationStories: TransformationStory[] = [
     shortDescription:
       'A dental visit that feels more like catching up with friends, and results that make you want to smile.',
     video: {
-      src: 'https://videos-hazel-eta.vercel.app/brandon.mp4',
+      src: BRANDON_TESTIMONIAL.videoUrl,
+      uploadDate: BRANDON_TESTIMONIAL.uploadDate,
+      duration: BRANDON_TESTIMONIAL.duration,
       poster: 'https://videos-hazel-eta.vercel.app/brandon-thumbnail.png'
     },
     thumbnailUrl: 'https://videos-hazel-eta.vercel.app/brandon-thumbnail.png',
@@ -285,7 +293,9 @@ export const transformationStories: TransformationStory[] = [
     title: 'The Art of a Smile: Virginia’s Story at Exquisite Dentistry LA',
     shortDescription: 'Where precision meets artistry, and every detail reflects the person behind the smile.',
     video: {
-      src: 'https://videos-hazel-eta.vercel.app/virginia.mp4',
+      src: VIRGINIA_TESTIMONIAL.videoUrl,
+      uploadDate: VIRGINIA_TESTIMONIAL.uploadDate,
+      duration: VIRGINIA_TESTIMONIAL.duration,
       poster: 'https://videos-hazel-eta.vercel.app/virginia-thumbnail.png'
     },
     thumbnailUrl: 'https://videos-hazel-eta.vercel.app/virginia-thumbnail.png',
@@ -357,9 +367,9 @@ export const transformationStories: TransformationStory[] = [
     title: 'From Anxiety to Ease: Real Patient Stories at Exquisite Dentistry LA',
     shortDescription: 'A comfort-first approach that makes the dentist feel like a place you want to be, and smiles you can\'t wait to show off.',
     video: {
-      src: ANXIETY_TO_EASE_TESTIMONIAL.type === 'file' 
-        ? ANXIETY_TO_EASE_TESTIMONIAL.videoUrl 
-        : `https://player.vimeo.com/video/${ANXIETY_TO_EASE_TESTIMONIAL.vimeoId}`,
+      src: ANXIETY_TO_EASE_TESTIMONIAL.videoUrl,
+      uploadDate: ANXIETY_TO_EASE_TESTIMONIAL.uploadDate,
+      duration: ANXIETY_TO_EASE_TESTIMONIAL.duration,
       poster: ANXIETY_TO_EASE_TESTIMONIAL.thumbnailUrl
     },
     thumbnailUrl: ANXIETY_TO_EASE_TESTIMONIAL.thumbnailUrl,
@@ -452,6 +462,8 @@ export const transformationStories: TransformationStory[] = [
     shortDescription: 'Rob walked into Exquisite Dentistry expecting dentistry. He found something different: a calm space, a team that knows him, and care that changed how he feels about his smile and his visits.',
     video: {
       src: 'https://videos-hazel-eta.vercel.app/rob.mp4',
+      uploadDate: '2025-10-26',
+      duration: 'PT16S',
       poster: '/lovable-uploads/f88f1b17-04d5-4a21-9fd5-0294d68af115.png'
     },
     thumbnailUrl: '/lovable-uploads/f88f1b17-04d5-4a21-9fd5-0294d68af115.png',
@@ -536,6 +548,8 @@ export const transformationStories: TransformationStory[] = [
     shortDescription: 'Christian came to Exquisite Dentistry wanting to feel great about his smile every day. After his smile-straightening journey with our team, he left feeling more confident, cared for, and part of the Exquisite Dentistry family.',
     video: {
       src: 'https://videos-hazel-eta.vercel.app/christian.mp4',
+      uploadDate: '2025-10-26',
+      duration: 'PT19S',
       poster: '/lovable-uploads/c9638a7e-6ecb-4be0-b755-71e2d2918efd.png'
     },
     thumbnailUrl: '/lovable-uploads/c9638a7e-6ecb-4be0-b755-71e2d2918efd.png',
@@ -612,6 +626,8 @@ export const transformationStories: TransformationStory[] = [
     shortDescription: 'After moving to Los Angeles, Taylor needed a new dentist he could trust. From the moment he walked in, the experience felt different: warm faces, easy check-in, and a relaxed energy that made dental visits something to enjoy.',
     video: {
       src: 'https://videos-hazel-eta.vercel.app/taylor.mp4',
+      uploadDate: '2025-10-26',
+      duration: 'PT18S',
       poster: '/lovable-uploads/8b7b3e48-76a3-4f37-91e3-2b3a8c681841.png'
     },
     thumbnailUrl: '/lovable-uploads/8b7b3e48-76a3-4f37-91e3-2b3a8c681841.png',
@@ -692,6 +708,8 @@ export const transformationStories: TransformationStory[] = [
     shortDescription: 'For Shannon, going to the dentist used to be just another appointment on the calendar. That changed the first time she visited Exquisite Dentistry where it feels like walking into a spa.',
     video: {
       src: 'https://videos-hazel-eta.vercel.app/shannon.mp4',
+      uploadDate: '2025-10-26',
+      duration: 'PT17S',
       poster: '/lovable-uploads/01b0ec1f-3c60-4a9f-8700-38dcbe0a3995.png'
     },
     thumbnailUrl: '/lovable-uploads/01b0ec1f-3c60-4a9f-8700-38dcbe0a3995.png',

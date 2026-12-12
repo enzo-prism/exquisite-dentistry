@@ -2,7 +2,9 @@ import React from 'react';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderToString } from 'react-dom/server';
-import { renderRoute, manualPages } from '../../scripts/prerender-static';
+import { getPublishedPosts } from '../data/blogPosts';
+import { sanitizeBlogHtml } from '../utils/blogContent';
+import { buildRoutes, renderRoute, manualPages } from '../../scripts/prerender-static';
 import TwoFrontVeneersContent from '../components/treatments/TwoFrontVeneersContent';
 import { TWO_FRONT_VENEERS, isTwoFrontVeneersPath } from '../data/twoFrontVeneers';
 import { buildSeoTitle, toMeta } from '../utils/seoText';
@@ -48,4 +50,15 @@ test('long client and prerender metadata gets the same complete sentence or elli
   assert.ok(toMeta('a '.repeat(100)).endsWith('…'));
   assert.equal(toMeta('Hello. ' + 'More words '.repeat(40), 40).length <= 41, true);
   assert.equal(toMeta('<script>alert(1)</script><p>Clear answer.</p>'), 'Clear answer.');
+});
+
+test('HTML articles expose their full published body before JavaScript loads', () => {
+  const byPath = new Map(buildRoutes().map(item => [item.path, item]));
+  for (const post of getPublishedPosts()) {
+    if (['single-tooth-veneers', 'veneers-before-after-guide'].includes(post.content)) continue;
+    const page = byPath.get(`/blog/${post.slug}`);
+    assert.ok(page, post.slug);
+    const body = sanitizeBlogHtml(post);
+    assert.ok(body && renderRoute(template, page).includes(body), post.slug);
+  }
 });

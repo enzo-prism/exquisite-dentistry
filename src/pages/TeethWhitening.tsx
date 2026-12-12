@@ -280,7 +280,7 @@ const TeethWhitening = () => {
                   {getTreatmentCostAnswer('whitening')}
                 </p>
                 <p>
-                  Ask whether take-home trays, touch-up gel, and follow-up visits are included in your estimate, and how maintenance supplies are priced.
+                  Read our <Link to="/teeth-whitening/cost-los-angeles/" className={INLINE_LINK}>teeth whitening cost guide</Link>. Ask whether take-home trays, touch-up gel, and follow-up visits are included in your estimate, and how maintenance supplies are priced.
                 </p>
                 <p>
                   If you are also considering veneers, bonding, or Invisalign, discuss the treatment order and request an itemized estimate.

@@ -157,7 +157,7 @@ const About = () => {
                 With more than a decade of experience planning porcelain veneers, Invisalign, whitening, and full smile makeovers, Dr. Aguil starts with digital scans and a conversation about your goals so the final result feels like you, not a template.
               </p>
               <p>
-                Patients often comment on the calm setting and the time our team takes to explain options. From design to aftercare, the focus stays on comfort, clear expectations, and long-term oral health.
+                <Link to="/tour/" className="underline underline-offset-4">Tour our dental studio</Link> before your visit. Patients often comment on the calm setting and the time our team takes to explain options. From design to aftercare, the focus stays on comfort, clear expectations, and long-term oral health.
               </p>
             </Reveal>
 

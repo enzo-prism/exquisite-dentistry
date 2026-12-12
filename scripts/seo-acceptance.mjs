@@ -264,8 +264,45 @@ const validateDistHtml = async () => {
 
   const sitemapLocs = await extractSitemapLocs();
   if (!sitemapLocs.length) {
-    warnings.push('⚠️ sitemap.xml missing or empty; skipping blog prerender checks.');
+    errors.push('sitemap.xml missing or empty');
   } else {
+    // Crawl built anchors from the homepage. A sitemap alone can hide
+    // disconnected groups, even when every page has an incoming link.
+    const submitted = new Set(sitemapLocs);
+    const reachable = new Set([`${CANONICAL_BASE}/`]);
+    const descriptions = [];
+    for (const loc of reachable) {
+      const pathname = new URL(loc).pathname;
+      const html = await readFile(distHtmlPathForRoute(pathname), 'utf8');
+      assertEqual(`${pathname}: sitemap canonical`, extractCanonical(html), loc, errors);
+      if (hasNoindex(html)) errors.push(`Sitemap includes noindex page: ${pathname}`);
+      descriptions.push({ page: pathname, value: extractMetaDescription(html) });
+      const nodes = extractJsonLdBlocks(html).flatMap(block => flattenJsonLdGraph(JSON.parse(block)));
+      const dentist = nodes.find(node => getTypes(node).includes('Dentist'));
+      assertTruthy(`${pathname}: practice address`, dentist?.address?.streetAddress, errors);
+      assertTruthy(`${pathname}: practice phone`, dentist?.telephone, errors);
+      if (/^\/transformation-stories\/.+\/$/.test(pathname)) {
+        const video = nodes.find(node => getTypes(node).includes('VideoObject'));
+        assertTruthy(`${pathname}: video date`, video?.uploadDate, errors);
+        assertTruthy(`${pathname}: video duration`, video?.duration, errors);
+      }
+      if (/^\/(invisalign|dental-implants|teeth-whitening)\/cost-los-angeles\/$/.test(pathname)) {
+        const faq = nodes.find(node => getTypes(node).includes('FAQPage'));
+        const count = (html.match(/<summary\b/gi) || []).length;
+        if (!count || faq?.mainEntity?.length !== count) errors.push(`${pathname}: cost FAQ mismatch`);
+      }
+      const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+      for (const [, href] of body.matchAll(/<a\b[^>]*?\shref=["']([^"']+)["']/gi)) {
+        const target = new URL(href, loc);
+        const canonical = target.origin + target.pathname;
+        if (submitted.has(canonical)) reachable.add(canonical);
+      }
+    }
+    assertUnique('Sitemap description', descriptions, errors);
+    for (const loc of submitted) {
+      if (!reachable.has(loc)) errors.push(`No crawlable path from homepage: ${loc}`);
+    }
+
     const schemaTypesForPathname = async (pathname) => {
       const filePath = distHtmlPathForRoute(pathname);
       if (!existsSync(filePath)) return null;

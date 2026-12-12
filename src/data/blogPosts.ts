@@ -1542,6 +1542,11 @@ const normalizeTitle = (value: string): string => {
     .replace(/^-+|-+$/g, '');
 };
 
+const importedDescriptions: Readonly<Record<string, string>> = {
+  'maintaining-oral-wellness-as-you-age': 'A guide for seniors to daily dental care, what to discuss at routine visits, and options for restoring a smile at Exquisite Dentistry in Los Angeles.',
+  'oral-wellness-with-age-how-to-protect-your-teeth-as-you-grow-older': 'Dr. Alexie Aguil explains how oral health relates to overall wellness and which habits help protect your teeth and gums as you age.',
+};
+
 const buildBlogPosts = (): BlogPost[] => {
   const slugSet = new Set<string>();
   const aliasSet = new Set<string>();
@@ -1556,7 +1561,9 @@ const buildBlogPosts = (): BlogPost[] => {
     if (titleSet.has(normalizedTitle)) return;
 
     const clinicalReview = (clinicalReviews as Record<string, ClinicalReview>)[post.slug] ?? post.clinicalReview ?? { status: 'pending' as const };
-    merged.push({ ...post, clinicalReview });
+    // These two imported posts share the same opening quote and excerpt.
+    const seoDescription = importedDescriptions[post.slug] ?? post.seoDescription;
+    merged.push({ ...post, seoDescription, clinicalReview });
     slugSet.add(post.slug);
     titleSet.add(normalizedTitle);
 

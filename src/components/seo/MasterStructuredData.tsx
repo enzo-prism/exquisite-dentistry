@@ -1,3 +1,4 @@
+import { hasPrerenderedSchema } from '@/utils/prerenderSchema';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import {
@@ -43,6 +44,10 @@ const MasterStructuredData: React.FC<MasterStructuredDataProps> = ({
   includeWebsite = false,
   additionalSchemas = []
 }) => {
+  if (!additionalSchemas.length && hasPrerenderedSchema('Dentist') &&
+    (!includeWebsite || hasPrerenderedSchema('WebSite')) &&
+    (!includeDoctor || hasPrerenderedSchema('Person'))) return null;
+
   const graphEntities: JsonLd[] = [];
 
   // Add business entity (always first in graph if included)

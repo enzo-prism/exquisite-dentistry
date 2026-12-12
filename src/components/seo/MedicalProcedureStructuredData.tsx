@@ -1,3 +1,4 @@
+import { hasPrerenderedSchema } from '@/utils/prerenderSchema';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { getCanonicalUrl } from '@/utils/schemaValidation';
@@ -54,6 +55,7 @@ const MedicalProcedureStructuredData: React.FC<MedicalProcedureStructuredDataPro
   benefits = [],
   recoveryTime
 }) => {
+  if (hasPrerenderedSchema('MedicalProcedure')) return null;
   const canonicalUrl = normalizeUrl(url);
   const procedureData = {
     ...(steps.length > 0 && {
