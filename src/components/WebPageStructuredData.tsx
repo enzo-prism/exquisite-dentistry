@@ -1,3 +1,4 @@
+import { hasPrerenderedSchema } from '@/utils/prerenderSchema';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { getCanonicalUrl } from '@/utils/schemaValidation';
@@ -37,6 +38,7 @@ const WebPageStructuredData: React.FC<WebPageStructuredDataProps> = ({
   pageType = 'WebPage',
   breadcrumbs = []
 }) => {
+  if (hasPrerenderedSchema(pageType) && (!breadcrumbs.length || hasPrerenderedSchema('BreadcrumbList'))) return null;
   const canonicalUrl = normalizeUrl(url);
   const webPageData = {
     '@context': 'https://schema.org',
@@ -53,8 +55,7 @@ const WebPageStructuredData: React.FC<WebPageStructuredDataProps> = ({
     publisher: {
       '@id': 'https://exquisitedentistryla.com/#business'
     },
-    inLanguage: 'en-US',
-    dateModified: new Date().toISOString().split('T')[0]
+    inLanguage: 'en-US'
   };
 
   const breadcrumbData = breadcrumbs.length > 0 ? {

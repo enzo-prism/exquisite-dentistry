@@ -392,7 +392,7 @@ const DentalImplants = () => {
                     If you’d like to spread payments over time, ask about financing options during your visit. If you have dental insurance, we can help submit documentation to support any applicable implant benefits.
                   </p>
                   <p>
-                    Want a deeper breakdown? Read our <Link to="/blog/dental-implant-cost-los-angeles/" className="text-secondary underline-offset-4 hover:underline">dental implant cost guide for Los Angeles</Link>.
+                    See <Link to="/dental-implants/cost-los-angeles/" className="underline underline-offset-4">what an implant quote includes</Link> or read our <Link to="/blog/dental-implant-cost-los-angeles/" className="text-secondary underline-offset-4 hover:underline">dental implant cost guide for Los Angeles</Link>.
                   </p>
                 </CardContent>
               </Card>

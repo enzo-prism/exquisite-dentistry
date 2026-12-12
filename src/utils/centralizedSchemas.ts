@@ -451,7 +451,8 @@ export function createBlogPostingSchema(options: BlogPostingOptions): JsonLd {
     isPartOf: getWebsiteReference(),
     author: {
       '@type': 'Person',
-      name: options.authorName
+      name: options.authorName,
+      ...(options.authorName === MASTER_DOCTOR_ENTITY.name ? { url: getCanonicalUrl('/about') } : {})
     },
     publisher: getBusinessReference(),
     inLanguage: 'en-US'

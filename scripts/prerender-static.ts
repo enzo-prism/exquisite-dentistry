@@ -3,6 +3,8 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import { TreatmentPilotBody } from '../src/components/treatments/HydratedTreatmentPilot';
 import { TWO_FRONT_VENEERS } from '../src/data/twoFrontVeneers';
+import { singleToothVeneer } from '../src/data/singleToothVeneer';
+import { serviceCategories } from '../src/data/services';
 import { PRACTICE_FACTS } from '../src/data/practiceFacts';
 import { getTreatmentCostAnswer } from '../src/data/treatmentPricing';
 import { toMeta, buildSeoTitle } from '../src/utils/seoText';
@@ -28,7 +30,8 @@ import {
   WHITENING_FAQS,
   WHITENING_PROGRAMS
 } from "../src/data/treatmentPageContent";
-import { getBlogPostIsoDate, getPublishedPosts, type BlogPost } from "../src/data/blogPosts";
+import { sanitizeBlogHtml } from "../src/utils/blogContent";
+import { getBlogPostIsoDate, getBlogPostModifiedDateTime, getPublishedPosts, type BlogPost } from "../src/data/blogPosts";
 import { transformationStories } from "../src/data/transformationStories";
 import { getRouteMetadata, ROUTE_METADATA } from "../src/constants/metadata";
 import { isLegacyVeneersPath } from "../src/constants/legacyVeneers";
@@ -85,6 +88,9 @@ import { faqs } from "../src/data/faqs";
 import { reviewArchive } from "../src/data/reviewArchive";
 import { VIDEO_TESTIMONIALS } from "../src/components/video-hero/video-constants";
 import { ZOOM_WHITENING_FAQS } from "../src/data/zoomWhitening";
+import { INVISALIGN_COST_FAQS } from "../src/data/invisalign-cost-faqs";
+import { DENTAL_IMPLANTS_COST_FAQS } from "../src/data/dental-implants-cost-faqs";
+import { TEETH_WHITENING_COST_FAQS } from "../src/data/teeth-whitening-cost-faqs";
 import { VENEERS_COST_FAQS } from "../src/data/veneers-cost-faqs";
 import { DENTAL_IMPLANT_FAQS } from "../src/data/dental-implants-faqs";
 import { CULVER_CITY_TEETH_WHITENING_FAQS } from "../src/data/culver-city-teeth-whitening-faqs";
@@ -127,6 +133,7 @@ export type StaticRoute = {
   robots?: string;
   searchable?: boolean;
   blogPost?: {
+    articleHtml?: string;
     headline: string;
     authorName: string;
     datePublished?: string;
@@ -366,7 +373,7 @@ export const manualPages: StaticRoute[] = [
         items: ABOUT_PHILOSOPHY.map(({ title, body }) => ({ title, description: body })),
       },
     ],
-    links: [...LOCATION_LINKS, ...defaultNavLinks],
+    links: [{ label: "Tour Our Dental Studio", href: "/tour/" }, ...LOCATION_LINKS, ...defaultNavLinks],
   },
   {
     path: "/why-us/team-excellence",
@@ -403,11 +410,21 @@ export const manualPages: StaticRoute[] = [
     description: getRouteMetadata("/services").description,
     h1: "General & Cosmetic Dentistry in Los Angeles",
     paragraphs: [getRouteMetadata("/services").description],
+    sections: serviceCategories.map(category => ({
+      id: category.id,
+      heading: category.title,
+      paragraphs: [category.description],
+      items: category.treatments.map(({ name, details }) => ({ title: name, description: details })),
+      links: category.treatments.flatMap(treatment => treatment.hasDetailPage && treatment.slug
+        ? [{ label: treatment.ctaLabel || treatment.name, href: treatment.slug }]
+        : []),
+    })),
     links: [
       { label: "Exams and Cleanings", href: "/teeth-cleaning/" },
       { label: "Same-Day Dental Care", href: "/same-day-dentist/" },
       { label: "Check PPO Benefits", href: "/insurance/" },
       { label: "Schedule a Visit", href: "/schedule-consultation/" },
+      { label: "Explore iTero 3D Scanning", href: "/itero-scanner/" },
       ...CORE_SERVICES_LINKS,
       ...EVENT_LINKS,
       ...defaultNavLinks,
@@ -474,7 +491,13 @@ export const manualPages: StaticRoute[] = [
     ],
     faqItems: INVISALIGN_FAQS.map(({ question, answer }) => ({ question, answer })),
     faqHeading: "Invisalign FAQs",
-    links: [...VENEER_BLOG_LINKS, ...CORE_SERVICES_LINKS, ...EVENT_LINKS, ...defaultNavLinks],
+    links: [
+      { label: "Invisalign Cost Guide", href: "/invisalign/cost-los-angeles/" },
+      ...VENEER_BLOG_LINKS,
+      ...CORE_SERVICES_LINKS,
+      ...EVENT_LINKS,
+      ...defaultNavLinks,
+    ],
   },
   {
     path: "/teeth-whitening",
@@ -492,6 +515,7 @@ export const manualPages: StaticRoute[] = [
     faqItems: WHITENING_FAQS.map(({ question, answer }) => ({ question, answer })),
     faqHeading: "Teeth Whitening FAQs",
     links: [
+      { label: "Teeth Whitening Cost Guide", href: "/teeth-whitening/cost-los-angeles/" },
       ...CORE_SERVICES_LINKS.filter((link) => link.href !== "/teeth-whitening"),
       ...EVENT_LINKS,
       { label: "Zoom Whitening", href: "/zoom-whitening" },
@@ -534,6 +558,7 @@ export const manualPages: StaticRoute[] = [
     sections: DENTAL_IMPLANTS_HUB_SECTIONS,
     faqItems: DENTAL_IMPLANT_FAQS.map(({ question, answer }) => ({ question, answer })),
     links: [
+      { label: "Dental Implants Cost Guide", href: "/dental-implants/cost-los-angeles/" },
       ...DENTAL_IMPLANTS_HUB_SUPPORTING_LINKS,
       ...CORE_SERVICES_LINKS,
       ...EVENT_LINKS,
@@ -826,7 +851,7 @@ export const manualPages: StaticRoute[] = [
     paragraphs: [
       "Stay informed with the latest in cosmetic dentistry, oral health innovations, and expert guidance from Dr. Alexie Aguil and our Los Angeles dental team near Beverly Hills.",
     ],
-    links: defaultNavLinks,
+    links: [{ label: "Veneer Articles and Care Guides", href: "/veneers/blog/" }, ...defaultNavLinks],
   },
   {
     path: "/tour",
@@ -900,8 +925,10 @@ export const manualPages: StaticRoute[] = [
     description:
       "See when a single-tooth veneer is ideal, how shade matching works, and what to expect for treatment in Los Angeles.",
     h1: "Single Tooth Veneer in Los Angeles",
-    paragraphs: [
-      "Get clear guidance on candidacy, design precision, and single-tooth veneer options versus bonding or crowns.",
+    paragraphs: [singleToothVeneer.introduction],
+    sections: [
+      { heading: "When one veneer is a strong fit", bullets: singleToothVeneer.fit },
+      { heading: "Single veneer vs bonding vs crown", paragraphs: [singleToothVeneer.comparison] },
     ],
     links: [...VENEER_CLUSTER_LINKS, ...VENEER_BLOG_LINKS, ...EVENT_LINKS, ...CORE_SERVICES_LINKS, ...defaultNavLinks],
   },
@@ -915,6 +942,7 @@ export const manualPages: StaticRoute[] = [
     paragraphs: [
       getTreatmentCostAnswer('dentalImplants'),
     ],
+    faqItems: DENTAL_IMPLANTS_COST_FAQS,
     links: [
       { label: "Dental Implants", href: "/dental-implants" },
       { label: "Payment Plans", href: "/payment-plans" },
@@ -933,6 +961,7 @@ export const manualPages: StaticRoute[] = [
     paragraphs: [
       getTreatmentCostAnswer('invisalign'),
     ],
+    faqItems: INVISALIGN_COST_FAQS,
     links: [
       { label: "Invisalign", href: "/invisalign" },
       { label: "Payment Plans", href: "/payment-plans" },
@@ -951,6 +980,7 @@ export const manualPages: StaticRoute[] = [
     paragraphs: [
       getTreatmentCostAnswer('whitening'),
     ],
+    faqItems: TEETH_WHITENING_COST_FAQS,
     links: [
       { label: "Teeth Whitening", href: "/teeth-whitening" },
       { label: "Zoom Whitening", href: "/zoom-whitening" },
@@ -1007,7 +1037,13 @@ export const manualPages: StaticRoute[] = [
     paragraphs: [
       "These interviews highlight real people, their goals, and how their dental experience shifted from anxiety or uncertainty to confidence.",
     ],
-    links: defaultNavLinks,
+    links: [
+      ...transformationStories.map((story) => ({
+        label: story.title,
+        href: `/transformation-stories/${story.slug}/`,
+      })),
+      ...defaultNavLinks,
+    ],
   },
   {
     path: "/share-your-story",
@@ -1118,14 +1154,6 @@ const escapeHtml = (value: string) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
-
-const stripHtml = (value: string) =>
-  value
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
-    .replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, "")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
 
 const parseSeoKeywords = (value?: string) => {
   const raw = (value || "").trim();
@@ -1421,11 +1449,9 @@ const buildTestimonialsSchema = () => {
     };
 
     if (testimonial.type === "vimeo") {
-      base.contentUrl = `https://vimeo.com/${testimonial.vimeoId}`;
       base.embedUrl = `https://player.vimeo.com/video/${testimonial.vimeoId}`;
     } else {
       base.contentUrl = testimonial.videoUrl;
-      base.embedUrl = testimonial.videoUrl;
     }
 
     return base;
@@ -1951,7 +1977,7 @@ const injectRoot = (template: string, contentHtml: string) => {
   if (!rootRegex.test(template)) {
     throw new Error("Could not locate #root element in template.");
   }
-  return template.replace(rootRegex, `<div id="root">${contentHtml}</div>`);
+  return template.replace(rootRegex, () => `<div id="root">${contentHtml}</div>`);
 };
 
 const routeToOutputPath = (routePath: string) => {
@@ -1959,18 +1985,6 @@ const routeToOutputPath = (routePath: string) => {
   return normalized
     ? path.join(DIST_DIR, normalized, "index.html")
     : path.join(DIST_DIR, "index.html");
-};
-
-const extractBlogParagraphs = (content: string, excerpt: string) => {
-  if (content && content.includes("<p")) {
-    const matches = content.match(/<p\b[^>]*>[\s\S]*?<\/p>/gi) || [];
-    const paragraphs = matches
-      .map((p) => stripHtml(p))
-      .filter(Boolean)
-      .slice(0, 2);
-    if (paragraphs.length) return paragraphs;
-  }
-  return [excerpt];
 };
 
 const getBlogSupportLinks = (post: BlogPost): StaticLink[] => {
@@ -2209,19 +2223,25 @@ export const buildRoutes = (): StaticRoute[] => {
       (link) => normalizeInternalHref(link.href) !== normalizeInternalHref(`/blog/${post.slug}`)
     );
     const keywords = parseSeoKeywords(post.seoKeywords);
+    // Use the same repository-authored HTML as BlogPostContainer. Component
+    // posts carry a component identifier instead of article markup.
+    const articleHtml = post.content?.trimStart().startsWith("<") ? sanitizeBlogHtml(post) : undefined;
     routes.push({
       path: `/blog/${post.slug}`,
       title: post.seoTitle || post.title,
       description: post.seoDescription || post.excerpt,
       h1: post.title,
-      paragraphs: extractBlogParagraphs(post.content || "", post.excerpt),
+      paragraphs: articleHtml ? [] : [post.excerpt],
+      faqItems: post.faqs,
       ogType: "article",
       ogImage: post.featuredImage,
       blogPost: {
+        articleHtml,
         headline: post.title,
         authorName: post.author,
         datePublished: getBlogPostIsoDate(post),
-        image: post.featuredImage,
+        dateModified: getBlogPostModifiedDateTime(post),
+        image: post.featuredImage || DEFAULT_OG_IMAGE,
         keywords
       },
       links: uniqueLinks([
@@ -2240,12 +2260,27 @@ export const buildRoutes = (): StaticRoute[] => {
       description: story.seo.description,
       h1: story.title,
       paragraphs: [story.shortDescription],
+      sections: [
+        { heading: "Big Takeaways from the Interview", bullets: story.keyTakeaways },
+        {
+          heading: "What Changed",
+          items: story.whatChanged.map(({ category, description }) => ({ title: category, description })),
+        },
+        {
+          heading: "Our Approach",
+          items: story.approach,
+          bullets: ["Every smile is unique. Your plan will be tailored to your goals and lifestyle. Individual results may vary."],
+        },
+      ],
+      faqItems: story.faqs,
       ogType: "article",
       ogImage: storyOgImage,
       video: {
         name: story.title,
         description: story.shortDescription,
         contentUrl: story.video.src,
+        uploadDate: story.video.uploadDate,
+        duration: story.video.duration,
         thumbnailUrl: story.video.poster || story.thumbnailUrl
       },
       links: uniqueLinks([
@@ -2375,6 +2410,7 @@ export const renderRoute = (template: string, route: StaticRoute) => {
 		      ${renderBreadcrumbs(route.path)}
 		      <h1 class="text-4xl font-semibold tracking-tight text-foreground mb-6">${heroHeading}</h1>
 		      ${paragraphsHtml}
+          ${route.blogPost?.articleHtml ? `<article class="prose prose-lg mx-auto">${route.blogPost.articleHtml}</article>` : ""}
 		      ${sectionsHtml}
 		      ${faqHtml}
 		      ${visitUsHtml}

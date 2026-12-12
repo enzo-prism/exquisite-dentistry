@@ -1,4 +1,6 @@
+import { hasPrerenderedSchema } from '@/utils/prerenderSchema';
 import React from 'react';
+import { createVideoObjectSchema } from '@/utils/centralizedSchemas';
 import { Helmet } from 'react-helmet-async';
 import type { TransformationStory } from '@/data/transformationStories';
 
@@ -11,6 +13,7 @@ const TransformationStoryStructuredData: React.FC<TransformationStoryStructuredD
   transformationStory: caseStudy,
   canonicalUrl
 }) => {
+  if (hasPrerenderedSchema('VideoObject')) return null;
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -22,32 +25,17 @@ const TransformationStoryStructuredData: React.FC<TransformationStoryStructuredD
     }
   };
 
-  const fallbackThumbnail = 'https://exquisitedentistryla.com/lovable-uploads/2e2732fc-c4a6-4f21-9829-3717d9b2b36d.png';
-  const rawThumbnail = caseStudy.video.poster || caseStudy.thumbnailUrl;
-  const thumbnailUrl = rawThumbnail
-    ? rawThumbnail.startsWith('http')
-      ? rawThumbnail
-      : `https://exquisitedentistryla.com${rawThumbnail}`
-    : fallbackThumbnail;
-
   const videoStructuredData = {
     "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": caseStudy.title,
-    "description": caseStudy.shortDescription,
-    "thumbnailUrl": thumbnailUrl,
-    "uploadDate": "2024-01-01",
-    "duration": "PT3M",
-    "contentUrl": caseStudy.video.src,
-    "embedUrl": caseStudy.video.src,
-    "publisher": {
-      "@type": "Organization",
-      "name": "Exquisite Dentistry",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://exquisitedentistryla.com/lovable-uploads/fd45d438-10a2-4bde-9162-a38816b28958.webp"
-      }
-    }
+    ...createVideoObjectSchema({
+      name: caseStudy.title,
+      description: caseStudy.shortDescription,
+      url: new URL(canonicalUrl).pathname,
+      thumbnailUrl: caseStudy.video.poster || caseStudy.thumbnailUrl,
+      contentUrl: caseStudy.video.src,
+      uploadDate: caseStudy.video.uploadDate,
+      duration: caseStudy.video.duration,
+    }),
   };
 
   return (

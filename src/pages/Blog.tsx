@@ -98,7 +98,7 @@ const Blog = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-lg text-muted-foreground mb-8">
-              Access exclusive insights from Los Angeles' leading cosmetic dentist serving Beverly Hills, featuring advanced treatment techniques, patient success stories, and the latest innovations in dental care.
+              Explore patient stories and treatment options, or browse our <a className="underline underline-offset-4" href="/veneers/blog/">veneer articles and care guides</a>.
             </p>
 
             {/* Search Bar */}

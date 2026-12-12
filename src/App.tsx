@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import React, { lazy, Suspense, useEffect } from "react";
 import { HelmetProvider } from "react-helmet-async";
+import { removeStaleSchema } from "@/utils/prerenderSchema";
 import { setupErrorReduction } from "@/utils/errorReduction";
 import { PerformanceProvider } from "@/hooks/use-performance-monitor";
 import { isChatGptAdsLandingPath } from "@/utils/analyticsHost";
@@ -112,6 +113,7 @@ const PageLoaderComponent = () => {
 
 const AppRoutes = () => {
   const location = useLocation();
+  useEffect(() => removeStaleSchema(location.pathname), [location.pathname]);
   const isSitemapPage = location.pathname === '/sitemap';
   const isChatGptAdsLanding = isChatGptAdsLandingPath(location.pathname);
   

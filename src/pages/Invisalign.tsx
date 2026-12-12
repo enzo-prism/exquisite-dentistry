@@ -344,7 +344,7 @@ const Invisalign = () => {
 
                   </p>
                   <p>
-                    Ask the team to check any orthodontic insurance benefits and explain your estimated out-of-pocket cost. Monthly payment options are available on our payment plans page.
+                    Ask the team to check any orthodontic insurance benefits and explain your estimated out-of-pocket cost. See our <Link to="/invisalign/cost-los-angeles/" className="underline underline-offset-4">Invisalign cost guide</Link> and <Link to="/payment-plans/" className="underline underline-offset-4">monthly payment options</Link>.
                   </p>
                   <p>
                     If you are considering Invisalign with veneers, implants, or whitening, ask how the treatments would be sequenced and itemized in your estimate.

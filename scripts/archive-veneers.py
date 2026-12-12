@@ -196,6 +196,9 @@ def repair_metadata(s):
      value['alternateName']='Exquisite Veneers LA'
      value['url']=MAIN+'/'
      value['openingHours']=['Mo-Th 08:00-18:00']
+     value['telephone']=MAIN_PHONE_E164
+     value['address']={'@type':'PostalAddress','streetAddress':'6227 Wilshire Blvd',
+                       'addressLocality':'Los Angeles','addressRegion':'CA','postalCode':'90048','addressCountry':'US'}
     return value
    if isinstance(value,list):return [walk(item) for item in value]
    if isinstance(value,str):

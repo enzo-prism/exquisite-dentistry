@@ -1,3 +1,4 @@
+import { hasPrerenderedSchema } from '@/utils/prerenderSchema';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
@@ -12,28 +13,11 @@ interface FAQStructuredDataProps {
   about?: string;
 }
 
-const normalizePath = (value: string) => (value.replace(/\/+$/, '') || '/');
-
-/**
- * The static prerender (scripts/prerender-static.ts) already ships an FAQPage in
- * the landing page's JSON-LD graph. That script is never removed, so emitting a
- * second FAQPage from React would give Google two FAQPage entities on one URL.
- */
-const hasPrerenderedFaqSchema = (): boolean => {
-  if (typeof document === 'undefined' || typeof window === 'undefined') return false;
-  const current = normalizePath(window.location.pathname);
-  return Array.from(document.querySelectorAll('script[data-prerender-schema]')).some(
-    (node) =>
-      normalizePath(node.getAttribute('data-prerender-schema') || '') === current &&
-      (node.textContent || '').includes('"FAQPage"'),
-  );
-};
-
 const FAQStructuredData: React.FC<FAQStructuredDataProps> = ({ 
   faqs, 
   about = 'Cosmetic Dentistry Services' 
 }) => {
-  if (hasPrerenderedFaqSchema()) return null;
+  if (hasPrerenderedSchema('FAQPage')) return null;
 
   const faqData = {
     '@context': 'https://schema.org',
