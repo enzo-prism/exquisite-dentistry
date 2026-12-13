@@ -1,3 +1,4 @@
+import PrismSignature from "./PrismSignature";
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { SCHEDULE_CONSULTATION_PATH } from '@/constants/urls';
@@ -452,6 +453,7 @@ const Footer = () => {
             </a>
           </div>
         </div>
+        <PrismSignature />
       </div>
     </footer>
   );

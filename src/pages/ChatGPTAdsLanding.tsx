@@ -1,3 +1,4 @@
+import PrismSignature from "../components/PrismSignature";
 import { annotateLeadSubmission } from '@/utils/leadMeasurement';
 import { submitContactRequest } from '@/utils/submitContactRequest';
 import { useContactFormMeasurement } from '@/hooks/useContactFormMeasurement';
@@ -560,6 +561,7 @@ const ChatGPTAdsLanding = () => {
               <Link to="/terms-of-service/" className="hover:text-[#d7c49a]">Terms of Service</Link>
             </div>
           </div>
+          <PrismSignature />
         </footer>
       </div>
     </>
