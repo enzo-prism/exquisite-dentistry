@@ -10,8 +10,8 @@
       "lastModified": "2024-08-23T16:00:03Z",
       "lastmod": "2024-08-23T16:00:03Z",
       "h1": "NAV Test Page",
-      "sha256": "fb4f31e1b44f0c2715c8a4106be27506624a288db2940aeee0e5b5bc707a3411",
-      "bytes": 54110
+      "sha256": "52cbc66d23610031eaba6beb527f4972e40fd06aca33f164e376e36daf69fb35",
+      "bytes": 54578
     },
     {
       "path": "/veneers/resources/",
@@ -24,8 +24,8 @@
       "lastmod": "2024-09-11T17:53:18Z",
       "h1": "Resources",
       "description": "Explore porcelain veneer questions and guides from Exquisite Dentistry in Los Angeles, including treatment planning, smile design, care, and consultation options.",
-      "sha256": "73d3a167620e4c7080e21a99de07b96b337aaf59ab928df08d86f80d3bf800f4",
-      "bytes": 82710
+      "sha256": "d1a99e82ddcf8fbe29bb6aca409bedcfe3feb06f525a509f98970363777671a8",
+      "bytes": 83178
     },
     {
       "path": "/veneers/about/",
@@ -38,8 +38,8 @@
       "lastmod": "2024-09-11T17:46:35Z",
       "h1": "About Dr. Alexie Aguil",
       "description": "Meet Dr. Alexie Aguil at Exquisite Dentistry in Los Angeles. Explore his approach to porcelain veneers, smile design, and personalized consultation planning.",
-      "sha256": "c39f21534aea12b69d103bf182048733e7eae7ec3e60220abd703876b8a66767",
-      "bytes": 62420
+      "sha256": "4eea03d71a7b76aef8f8f9d3d76cd166fa9e5f3fe3794b1bd2b6db8f0819fdbf",
+      "bytes": 62888
     },
     {
       "path": "/veneers/results/",
@@ -52,8 +52,8 @@
       "lastmod": "2024-09-11T17:55:52Z",
       "h1": "Results Beyond Expectations",
       "description": "See real before-and-after veneer results from Exquisite Dentistry in Los Angeles. Explore smile transformations and discuss your goals with Dr. Aguil.",
-      "sha256": "a07b765b9e5fc96c86bebe6140583c5924f0ba1e0a8d6a54b1ebd89709c88397",
-      "bytes": 74419
+      "sha256": "c3bbda7c6770f57a16369496ea3d06cdd4cc4a6ada96f150b4c0c5ee785a6dfb",
+      "bytes": 74887
     },
     {
       "path": "/veneers/process/",
@@ -66,8 +66,8 @@
       "lastmod": "2024-09-11T17:53:45Z",
       "h1": "Our Process: Experience the Power of Precision",
       "description": "Explore the porcelain veneer process at Exquisite Dentistry in Los Angeles, from consultation and smile planning to preparation, placement, and follow-up.",
-      "sha256": "ef19f45ca2073debbad1d993cac63decfa4c0f300464658bffe414f30c71c94d",
-      "bytes": 69623
+      "sha256": "f09d7ad9fd35ffd06b5f1edcaac93476aeb46ed5b07eaa74e448162a0edb04b0",
+      "bytes": 70091
     },
     {
       "path": "/veneers/blog/",
@@ -80,8 +80,8 @@
       "lastmod": "2023-09-25T17:19:38Z",
       "h1": "Blog",
       "description": "Read porcelain veneer articles and care guides from Exquisite Dentistry in Los Angeles. Explore treatment questions and learn what to discuss at your consultation.",
-      "sha256": "f1748e6f144af359ae5adfe90dd381232755329d28e08e9cf2bde780fbf9b43c",
-      "bytes": 89091
+      "sha256": "2b4211d6cba38a0bc648a3e43b01d694aa7af426ef7d072e570b69437fcdba63",
+      "bytes": 89559
     },
     {
       "path": "/veneers/contact/",
@@ -94,8 +94,8 @@
       "lastmod": "2026-12-01T21:11:27-08:00",
       "h1": "CONTACT US AT (323) 272-2388 TO SCHEDULE YOUR VENEER CONSULTATION. YOUR EXQUISITE SMILE AWAITS.",
       "description": "Request a porcelain veneers consultation with Exquisite Dentistry at 6227 Wilshire Boulevard in Los Angeles. Contact the team to discuss your next step.",
-      "sha256": "fc0391e9eb09628e760bcbe8f10f6b4331ad573efd8e38bf09e406a472a8e7ce",
-      "bytes": 63282
+      "sha256": "6645ee26d4e72820923f5ac0bfa9b7aeaac24362f680517c426dfbbd97579faf",
+      "bytes": 63750
     },
     {
       "path": "/veneers/",
@@ -108,8 +108,8 @@
       "lastmod": "2026-12-01T21:11:27-08:00",
       "h1": "Porcelain veneers in Los Angeles",
       "description": "Explore porcelain veneers in Los Angeles with Dr. Alexie Aguil. See the process, real smile results, and how to request a consultation at Exquisite Dentistry.",
-      "sha256": "f2f82a4e6fe1f6556158539e5ae04de95558e6486ffdd79da38900e81f3049d4",
-      "bytes": 77048
+      "sha256": "257e892afd5c2dff1222903d3bcd1b641da24475f4001347965449948e956d75",
+      "bytes": 77516
     },
     {
       "path": "/veneers/common-questions-about-porcelain-veneers-answered/",
@@ -122,8 +122,8 @@
       "lastmod": "2024-09-12T12:48:01Z",
       "h1": "Blog",
       "description": "In this blog, discover answers to the most common questions about porcelain veneers and how they can transform your smile at Exquisite Veneers.",
-      "sha256": "302c7ab811795b25f9fc615446e09e3b93ff30792f29ebe73a06fd35f2ce643c",
-      "bytes": 69321
+      "sha256": "6f55764ce0b540a34f977d7e488d2d853715cc5b14458d0a69127b69a1c9565e",
+      "bytes": 69789
     },
     {
       "path": "/veneers/give-yourself-the-gift-of-porcelain-veneers-for-your-birthday/",
@@ -136,8 +136,8 @@
       "lastmod": "2024-07-31T15:56:14Z",
       "h1": "Blog",
       "description": "Imagine this year, instead of the usual birthday gifts, you give yourself a gift that will keep on giving\u2014a stunning smile.",
-      "sha256": "cd668c8f2fc11365d332544861a17cf56f8dd90837085795014f3be6f0e3f87d",
-      "bytes": 69653
+      "sha256": "b8c6461200b7e0919a987bf81506ed4e87491364243d8fd2114de1f3d2d99247",
+      "bytes": 70121
     },
     {
       "path": "/veneers/pre-vacation-smile-makeover-get-veneers-for-vacation-bliss/",
@@ -150,8 +150,8 @@
       "lastmod": "2024-07-03T13:46:23Z",
       "h1": "Blog",
       "description": "Whether you're heading to a tropical paradise, exploring a bustling city, or simply relaxing at a countryside retreat, there's one thing every vacationer wants\u2014a picture-perfect smile.",
-      "sha256": "f692da293c3733d9414336e8b8b22f6ec913a132cdc36ac69f7ea03b64d138cb",
-      "bytes": 71432
+      "sha256": "8218213185b9df89523526a38251a857f1d6c3d3e516d2680469fc2b2dcd98d2",
+      "bytes": 71900
     },
     {
       "path": "/veneers/7-myths-about-porcelain-veneers-busted/",
@@ -164,8 +164,8 @@
       "lastmod": "2024-06-11T16:03:39Z",
       "h1": "Blog",
       "description": "Here at Exquisite Veneers, we're major advocates for porcelain veneers, which is why knowing that misinformation exists is frustrating, especially knowing it could potentially steer people away from this life-changing dental solution.",
-      "sha256": "156c5348203833254e7beb9c74e7c697e1d1f283a48bfa8f4cf5e663d7b6fd5b",
-      "bytes": 71168
+      "sha256": "f9d9dc1ed2d74a5a803d39cb48d43ad882fcb53da79ecaea4e33caba58451a7d",
+      "bytes": 71636
     },
     {
       "path": "/veneers/broken-porcelain-veneer-heres-what-to-do/",
@@ -178,8 +178,8 @@
       "lastmod": "2024-06-11T15:57:33Z",
       "h1": "Blog",
       "description": "No one wants to go through the experience of breaking a veneer.",
-      "sha256": "f2fe13139a445311697b98402133a558a5c5367469f5fb9a85bf373b4f9f9601",
-      "bytes": 68768
+      "sha256": "d9289ebcd1922c720963e006920aa7dc98bfcb2fa38ceca201e91b6e4b19bd49",
+      "bytes": 69236
     },
     {
       "path": "/veneers/can-veneers-be-used-for-crooked-teeth-answered/",
@@ -192,8 +192,8 @@
       "lastmod": "2024-03-25T20:19:28Z",
       "h1": "Blog",
       "description": "Cosmetic veneers are a great solution for achieving a straight, flawless smile without the need for traditional braces.",
-      "sha256": "f98df60d704dfff60a952000c762f68c04b37ca5f2f2b7f9d8a52b040655050c",
-      "bytes": 69458
+      "sha256": "f9c0bb50daa41825aba96f7f7778c9d14f22fbe6fb0a37fb21d54e7b5ab73af8",
+      "bytes": 69926
     },
     {
       "path": "/veneers/give-yourself-a-smile-makeover-at-exquisite-veneers/",
@@ -206,8 +206,8 @@
       "lastmod": "2024-03-25T20:15:28Z",
       "h1": "Blog",
       "description": "For something more long-lasting and impactful, you may need a smile makeover to boost your appearance and self-esteem.",
-      "sha256": "3a753b452e1005d1c69fc3724bdf90d823f1667f9a30236bc3a6acb244da3bbc",
-      "bytes": 69488
+      "sha256": "5617cbbe87cb8fdc8b9ad2cded7087509f23af414e7177ca49cca25a32f628fb",
+      "bytes": 69956
     },
     {
       "path": "/veneers/porcelain-veneer-process-a-step-by-step-guide/",
@@ -220,8 +220,8 @@
       "lastmod": "2024-03-25T20:08:50Z",
       "h1": "Blog",
       "description": "If you've ever considered enhancing your smile with porcelain veneers, you might have wondered about the process behind it.",
-      "sha256": "3fc797e44af46c64f93ae0f76286ad42cb4e7de594ca9a06b7c1584ef749b154",
-      "bytes": 70930
+      "sha256": "3fe71e150bb9e67e44627e0517b01867c48a5d99a84dd29e936353ccf118ef80",
+      "bytes": 71398
     },
     {
       "path": "/veneers/best-toothpaste-for-porcelain-veneers/",
@@ -234,8 +234,8 @@
       "lastmod": "2024-03-13T14:01:36Z",
       "h1": "Blog",
       "description": "Selecting the right toothpaste for your veneers is key to maintaining the look, feel, and overall health of your teeth and gums.",
-      "sha256": "829806a11e47a26a14b55eca77dce3cd688d191c92797a2325b23858f8b20556",
-      "bytes": 71413
+      "sha256": "5c4e773caa82af096a177e184266fb7fd07a698e4c8b3a18abe9d8a5bec18d9b",
+      "bytes": 71881
     },
     {
       "path": "/veneers/where-can-i-get-the-best-porcelain-veneers-in-los-angeles/",
@@ -248,8 +248,8 @@
       "lastmod": "2024-03-13T14:01:22Z",
       "h1": "Blog",
       "description": "For those considering porcelain veneers to enhance their smile and boost their confidence, it\u2019s also the city chock-a-block with cosmetic dentists.",
-      "sha256": "7205cfc9f46afa9a186fd8be73da0c25f5b56063afde764be7133be02504992c",
-      "bytes": 70296
+      "sha256": "3cf5d4a64a2b98ed0e8b60f25d4f514a679995c632217d88dbf18ce1d3d30df8",
+      "bytes": 70764
     },
     {
       "path": "/veneers/are-porcelain-veneers-right-for-you-find-out-now/",
@@ -262,8 +262,8 @@
       "lastmod": "2024-03-13T14:01:26Z",
       "h1": "Blog",
       "description": "Especially since veneers are permanent, it\u2019s important to spend time considering if they\u2019re the right aesthetic and structural fit for you.",
-      "sha256": "2098e9acbf85c14d184a9cb0fe6aa48ca20690fdec8f19f5783199db1c30246b",
-      "bytes": 70655
+      "sha256": "4add960c9343713f13aa86000985cc48e97186a94082e58c908f371a97fdcb49",
+      "bytes": 71123
     },
     {
       "path": "/veneers/new-year-brighter-smile-boost-your-confidence-in-2024/",
@@ -276,8 +276,8 @@
       "lastmod": "2024-03-13T14:00:18Z",
       "h1": "Blog",
       "description": "Whether you're aiming for career advancements, personal growth, or enhancing your social connections, a set of porcelain veneers can amplify your charisma and leave a lasting impression.",
-      "sha256": "87128b029037b5a1e16e0859667e6e07623d1ffebcdaef5dcfd57e68ace52364",
-      "bytes": 69255
+      "sha256": "1bcffc91cd243e6eb475b69e99b63fa2f4a33afdd6bc290f245c88e02498f276",
+      "bytes": 69723
     },
     {
       "path": "/veneers/award-worthy-celebrity-smiles-lets-rank-the-best-on-the-2024-red-carpets/",
@@ -290,8 +290,8 @@
       "lastmod": "2024-03-13T13:54:33Z",
       "h1": "Blog",
       "description": "An award-winning smile is not just about perfectly aligned teeth; it's about charisma, confidence, and that indescribable sparkle that lights up the room.",
-      "sha256": "8b83d46569fb6a04dcca074e883243aae3f92cd5230da6ea3160ddc8853d0c78",
-      "bytes": 70586
+      "sha256": "8cb500f70cb04708e214786a4d2fa3d9dbfdc9bfc92c9992c84a46e9c6b9b5b9",
+      "bytes": 71054
     },
     {
       "path": "/veneers/how-to-choose-the-right-porcelain-veneers-for-you/",
@@ -304,8 +304,8 @@
       "lastmod": "2023-10-25T18:18:03Z",
       "h1": "Blog",
       "description": "Your smile is your signature. And when something\u2019s not right, porcelain veneers can transform your teeth for a smile that is beautiful, natural-looking and\u2026",
-      "sha256": "9093f0902a25dc38446f33e6774123c51ad4c365cfa739475d84484d1dd06f59",
-      "bytes": 69604
+      "sha256": "b766dcd681d33927c8061403d8adbc6f361551cacdd8015eef96e7f21bcd82bf",
+      "bytes": 70072
     },
     {
       "path": "/veneers/porcelain-veneers-for-a-more-confident-smile/",
@@ -318,8 +318,8 @@
       "lastmod": "2024-03-13T14:01:13Z",
       "h1": "Blog",
       "description": "Your smile is one of the most powerful tools in your social arsenal, with the potential to communicate warmth, approachability, and confidence.",
-      "sha256": "1245cd3d500aaf82cf67bff8a08478d449aed69e01d0653e0fc5b078cb59975c",
-      "bytes": 70528
+      "sha256": "a9a7e0ab38363036d03cbb8cde142347ca7433558357a9e194fa405f84cf5b51",
+      "bytes": 70996
     },
     {
       "path": "/veneers/the-benefits-of-porcelain-veneers-over-other-cosmetic-dentistry-options/",
@@ -332,8 +332,8 @@
       "lastmod": "2023-10-25T18:18:44Z",
       "h1": "Blog",
       "description": "When it comes to enhancing your smile, cosmetic dentistry offers a variety of solutions.",
-      "sha256": "1c9bc955c7938c544a1a9af55a8eb6363e355762bfd7d9cc6d2faa9ed4a1d3e9",
-      "bytes": 69572
+      "sha256": "3924858ddc6ab65aad269632249bdfe6a398bbadc5e32df94c3dc5e24d46274e",
+      "bytes": 70040
     },
     {
       "path": "/veneers/author/nkraus/",
@@ -343,8 +343,8 @@
       "sourceSha256": "f380994b7bbdbc33890aa9a0604e42ba199127973368166a39ea331fc807f6bf",
       "kind": "archive",
       "h1": "Author: Nick Kraus",
-      "sha256": "599dd044597d4900871e1ad0882db6b37f32efff4227d09d9b122216fcbede77",
-      "bytes": 89492
+      "sha256": "b531b7a4b0237f1b2a7e2c1fb1e2aaa6ab07be68c5b20065dad64cd3b593b6fb",
+      "bytes": 89960
     },
     {
       "path": "/veneers/category/choosing-veneers/",
@@ -354,8 +354,8 @@
       "sourceSha256": "f8e98eaf500b257c5696b88bf79cd40c6e1551f17f89d87314ed84bd31d93e36",
       "kind": "archive",
       "h1": "Choosing Veneers",
-      "sha256": "badd16a8712d942f75ea73d8f6505b773d9ae24d2103886ef45dfdc89c94a3ab",
-      "bytes": 66908
+      "sha256": "b348b26cd3cc9e5339ffed4cf30d8b6947ac5e1de91f74f7330d8bd8894e6a14",
+      "bytes": 67376
     },
     {
       "path": "/veneers/category/porcelain-veneers/",
@@ -365,8 +365,8 @@
       "sourceSha256": "98c66ad0a46cb0ba36c3e1aa924448c5193ebf6d1558cffacaf892e756c74740",
       "kind": "archive",
       "h1": "Porcelain Veneers",
-      "sha256": "278aeb58af180d492cf42503754cad46eaf079e62afa0ac8730708dc794c7a36",
-      "bytes": 89084
+      "sha256": "fd87617a6d63be13e0c8d325983081883036e33e46bdda681d524fcd32f0cd6c",
+      "bytes": 89552
     },
     {
       "path": "/veneers/category/cosmetic-dentistry/",
@@ -376,8 +376,8 @@
       "sourceSha256": "2266f3e1084bde625a63dcc9705ba04851404b80a5b8f75a9839bb31f7fcfeff",
       "kind": "archive",
       "h1": "Cosmetic Dentistry",
-      "sha256": "33b658ec6be062db6249fad3b069d1f9f7e048d70e073bcd403c40dfa029610c",
-      "bytes": 66779
+      "sha256": "e2a6c3935398be571d9b880b61ca0e1211a34396d4ea8ab352da9709032a9bd0",
+      "bytes": 67247
     },
     {
       "path": "/veneers/blog/page/2/",
@@ -387,8 +387,8 @@
       "sourceSha256": "5c732c3fb87ed51974f952deeb9d618d3b98e7fbc87ad400f3966c7a63507152",
       "kind": "archive",
       "h1": "Blog",
-      "sha256": "6b0c2fa3bddf23b65e782379130eac55b69234e2acf1e0f1d8bd4ef872737121",
-      "bytes": 76365
+      "sha256": "a883724976ac8d334054d6cfa0a96bd64310c6dbe2c28ed472d1b8d2534fefb9",
+      "bytes": 76833
     },
     {
       "path": "/veneers/author/nkraus/page/2/",
@@ -398,8 +398,8 @@
       "sourceSha256": "b7a125a45405eb9f8b88537d94c8daab8a0028177a8a29754117cae0c79df502",
       "kind": "archive",
       "h1": "Author: Nick Kraus",
-      "sha256": "ea2aeee11e7571d0eb023ceec6a7e2f7b08225dab228ac03c603066cbe27a2e4",
-      "bytes": 67333
+      "sha256": "b23b38ed062b4e71caf9c4bc72e0307de460b409e511b880be9cc715c19cf8d6",
+      "bytes": 67801
     },
     {
       "path": "/veneers/author/rvcreativela/",
@@ -409,8 +409,8 @@
       "sourceSha256": "fa8a9ff615674e849694768a64d5033d2eba809934b7a7423c140421f8faa480",
       "kind": "archive",
       "h1": "Author: rvcreativela",
-      "sha256": "b90f880b6c37e64b0233b9abcc5a7800bf52c59ee0ac452868c72be9bb6e4aa9",
-      "bytes": 67027
+      "sha256": "80bd1204b51ee573215faf7e2c5b75f393b7c1f69fda23257eac7689d5e80262",
+      "bytes": 67495
     },
     {
       "path": "/veneers/category/porcelain-veneers/page/2/",
@@ -420,8 +420,8 @@
       "sourceSha256": "4bab8a1309635217c867851a0a9e7857328f9cd611c16129943dd9f72ff39fd2",
       "kind": "archive",
       "h1": "Porcelain Veneers",
-      "sha256": "bdec0ef79abb5ae3095d50c86517bbb17d05e768ffa9f1199d458b82a2bce7f4",
-      "bytes": 70743
+      "sha256": "203b0103303ce7de48d09889ab02078b4b8259aebcfc73d79ad313d83c4c3b5f",
+      "bytes": 71211
     },
     {
       "path": "/veneers/blog/page/1/",
@@ -431,8 +431,8 @@
       "sourceSha256": "0a7cf44ac722e8770ac71dcc576b2b60518c1efc16995f03e81d35445affec1c",
       "kind": "archive",
       "h1": "Blog",
-      "sha256": "27041cc046e92cf0631508763010c6a28fa5de2e56e60d20d48ba9ede6bfa184",
-      "bytes": 89071
+      "sha256": "f324f96ce56c1d5372bdab817de63a81fea5abbeeebbbef3164282fb476014e9",
+      "bytes": 89539
     },
     {
       "path": "/veneers/author/nkraus/page/1/",
@@ -442,8 +442,8 @@
       "sourceSha256": "f380994b7bbdbc33890aa9a0604e42ba199127973368166a39ea331fc807f6bf",
       "kind": "archive",
       "h1": "Author: Nick Kraus",
-      "sha256": "c9e9944aca133b1ac5706a21e4140ea494510c73fc5a47c2c467727df3c20a4a",
-      "bytes": 89506
+      "sha256": "606fdea1c03798a94ab9d2dbfb5ef5466d170b100b333a424ec6f4ff0340c39b",
+      "bytes": 89974
     },
     {
       "path": "/veneers/category/porcelain-veneers/page/1/",
@@ -453,8 +453,8 @@
       "sourceSha256": "98c66ad0a46cb0ba36c3e1aa924448c5193ebf6d1558cffacaf892e756c74740",
       "kind": "archive",
       "h1": "Porcelain Veneers",
-      "sha256": "2aad1325f963646c0000cb7f84beac97e9379011360c9317e84e1728199396ab",
-      "bytes": 89098
+      "sha256": "c83b9af8a0e4e90c9567a74cdc27c43782a54c34b83d3f825f26a6d38c481f21",
+      "bytes": 89566
     }
   ]
 }
