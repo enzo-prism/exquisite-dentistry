@@ -1,5 +1,3 @@
-import "./prism-signature.css";
-
 export default function PrismSignature() {
   return (
     <div className="prism-signature">

@@ -3,6 +3,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { isTwoFrontVeneersPath } from './data/twoFrontVeneers';
 import './index.css';
+import './components/prism-signature.css';
 // Imported here, not from Navbar: the prerender and unit tests load components in plain Node, which can't import CSS.
 import './components/nav/nav.css';
 import './components/seasonal/seasonal.css';
