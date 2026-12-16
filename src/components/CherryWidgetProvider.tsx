@@ -272,9 +272,9 @@ const createCherryQueue = () => {
 export const CherryWidgetProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const isMobile = useIsMobile();
   const { pathname } = useLocation();
-  // The pill is site-wide (it converts well). Only the isolated ChatGPT Ads
-  // landing page and the bare sitemap opt out.
-  const isExcludedRoute = isChatGptAdsLandingPath(pathname) || pathname.replace(/\/+$/, '') === '/sitemap';
+  // FAQs link to financing inline so the floating pill won't cover answers.
+  const isExcludedRoute = isChatGptAdsLandingPath(pathname) ||
+    ['/sitemap', '/faqs'].includes(pathname.replace(/\/+$/, ''));
   const [isTyping, setIsTyping] = useState(false);
   // On phones, step aside while the keyboard is up so the pill never covers a field.
   const suppressFloating = isMobile && isTyping;

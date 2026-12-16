@@ -587,3 +587,16 @@ test('the isolated ChatGPT Ads landing page never loads Cherry', async ({ page }
   await expectCherryCounts(page, { buttons: 0, mounts: 0 });
   await expect(page.locator('script#_hw')).toHaveCount(0);
 });
+
+test('mobile FAQs keep financing inline and open the payment plans page', async ({ page }) => {
+  await mockCherryRuntime(page);
+  await page.setViewportSize(mobileViewport);
+  await page.goto('/faqs/');
+  await stabilizePage(page);
+  await page.getByRole('button', { name: 'Costs & insurance' }).click();
+  await expectCherryCounts(page, { buttons: 0, mounts: 0 });
+  await expect(page.locator('script#_hw')).toHaveCount(0);
+  await page.getByRole('main').getByRole('link', { name: 'Payment plans' }).click();
+  await expect(page).toHaveURL(/\/payment-plans\/?$/);
+  await expectCherryCounts(page, { buttons: 1, mounts: 1 });
+});
