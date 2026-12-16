@@ -1,6 +1,8 @@
 
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import PhoneLink from '@/components/PhoneLink';
+import { PHONE_NUMBER_DISPLAY } from '@/constants/contact';
 import VideoHero from '@/components/VideoHero';
 import PageSEO from '@/components/seo/PageSEO';
 import FAQStructuredData from '@/components/seo/FAQStructuredData';
@@ -15,6 +17,19 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+
+function renderAnswer(answer: string) {
+  return answer.split(PHONE_NUMBER_DISPLAY).map((part, index) => (
+    <React.Fragment key={index}>
+      {index > 0 && (
+        <PhoneLink phoneNumber={PHONE_NUMBER_DISPLAY} analyticsSource="faq" className="underline">
+          {PHONE_NUMBER_DISPLAY}
+        </PhoneLink>
+      )}
+      {part}
+    </React.Fragment>
+  ));
+}
 
 const FAQs = () => {
   useEffect(() => {
@@ -41,7 +56,7 @@ const FAQs = () => {
       <div className="min-h-screen page-transition-in">
         <VideoHero
           title={<>Your Dental Questions Answered, <span className="text-gold">Patient Care Guide</span></>}
-          subtitle="Get comprehensive answers about our Los Angeles practice near Beverly Hills, treatment procedures, insurance coverage, and what to expect at your visit."
+          subtitle="Explore treatment costs, insurance, dental imaging and what to expect before and after your visit."
           primaryCta={{ text: "Schedule Consultation", href: SCHEDULE_CONSULTATION_PATH }}
           badgeText="PATIENT GUIDANCE"
           height="medium"
@@ -88,7 +103,7 @@ const FAQs = () => {
                     </AccordionTrigger>
                     <AccordionContent className="pb-6 pt-0">
                       <div className="text-black-light/80 whitespace-pre-line leading-relaxed">
-                        {faq.answer}
+                        {renderAnswer(faq.answer)}
                       </div>
                     </AccordionContent>
                   </AccordionItem>

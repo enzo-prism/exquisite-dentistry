@@ -1,3 +1,4 @@
+import { PHONE_NUMBER_DISPLAY } from '@/constants/contact';
 import {
   INSURANCE_FAQ_SHORT_ANSWER,
   INSURANCE_FINANCING_FAQ_ANSWER,
@@ -19,6 +20,26 @@ export const faqs: FAQItem[] = [
     question: "What If I'm a New Patient?",
     answer:
       "Welcome! We're excited to see you! Please arrive 15 minutes early to complete paperwork for your first appointment. Or, you can complete our dental patient forms online and print or email them back to us to save time."
+  },
+  {
+    question: "How Much Will My Treatment Cost?",
+    answer:
+      "Your cost depends on the treatment you choose. Ask us for an itemized estimate before you decide. We can walk you through the fee for each step, including any X-rays or scans, and explain what you may owe after insurance. Your plan determines the final amount it covers."
+  },
+  {
+    question: "How Do I Know Which Treatments Are Optional?",
+    answer:
+      "Ask Dr. Aguil what each recommendation addresses, what needs attention first and what can wait. If you're considering a cosmetic change, we can discuss it separately so you can compare your options and their costs before deciding."
+  },
+  {
+    question: "How Is a Panoramic X-Ray Different From a 3D Scan?",
+    answer:
+      "A panoramic X-ray shows your teeth and jaws in one flat image. A cone beam CT (CBCT) scan shows them in three dimensions. Our iTero scanner makes a digital impression of your teeth and bite, often replacing traditional impression trays for crowns and bridges.\n\nBefore imaging, ask which scan is planned, why it's recommended and what it costs. If you need a copy for another dentist, tell us which image or file format they requested."
+  },
+  {
+    question: "Who Should I Call With Questions After Treatment?",
+    answer:
+      `Call Exquisite Dentistry at ${PHONE_NUMBER_DISPLAY}. Tell us when you came in and what you've noticed, such as a change in how your bite feels after a crown or filling. Our team can help you decide whether to schedule a follow-up visit.`
   },
   {
     question: "Is There Parking Nearby?",
@@ -43,19 +64,8 @@ export const faqs: FAQItem[] = [
     answer: INSURANCE_FINANCING_FAQ_ANSWER
   },
   {
-    question:
-      "What Types of Imaging (X-Rays, CT Scan) are available at Exquisite Dentistry?",
-    answer:
-      "We use digital imaging for routine x-rays and 3D imaging for more advanced diagnosis. Our iTero scanner takes a digital impression of your mouth and records the movement of teeth over time, something that happens to everyone as we age.\n\niTero scanning also allows us to create digital impressions for crowns and bridges. This is great news for our patients because in many cases, we won't have to use traditional trays lined with a gooey material to create these impressions. This is another way our advanced technology helps to make your visit more comfortable."
-  },
-  {
     question: "What if I Can't Make it to My Appointment?",
     answer:
       "Please provide a notice within 48 hours to cancel or reschedule an appointment. Cancellations within 48 hours will be subject to a cancellation fee."
-  },
-  {
-    question: "How Much Will My Treatment Cost?",
-    answer:
-      "Our treatments are customized for your individual needs. Our doctor will determine the best course of treatment and create a personalized treatment plan to fit your budget."
   }
 ];

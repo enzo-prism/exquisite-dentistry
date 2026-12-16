@@ -225,9 +225,9 @@ export const ROUTE_METADATA: Record<string, PageMetadata> = {
   '/faqs': {
     title: 'Dental FAQs Los Angeles | Exquisite Dentistry',
     description:
-      'Get answers to common dental questions: veneer costs, insurance coverage, treatment time, recovery. Expert guidance from our LA dental team.',
+      'Find answers about treatment estimates, optional care, dental X-rays, 3D scans, insurance and follow-up visits at Exquisite Dentistry in Los Angeles.',
     keywords:
-      'dental FAQ, cosmetic dentistry questions, dental insurance Los Angeles, dental appointment questions, teeth whitening FAQ, veneers questions',
+      'dental FAQ, treatment cost estimate, dental insurance Los Angeles, panoramic X-ray, CBCT, iTero scan, follow-up care',
     ogImage:
       'https://exquisitedentistryla.com/lovable-uploads/2e2732fc-c4a6-4f21-9829-3717d9b2b36d.png'
   },
