@@ -404,6 +404,12 @@ body {
   html {
     scroll-behavior: smooth;
   }
+
+  /* A pending WebKit scroll can pull visitors back to the previous booking
+     choice after the router has already positioned the new section. */
+  html:has(#book-online) {
+    scroll-behavior: auto;
+  }
 }
 
 /* Line clamp utilities for text truncation */
