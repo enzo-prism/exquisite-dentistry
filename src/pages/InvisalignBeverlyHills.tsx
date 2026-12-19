@@ -1,3 +1,4 @@
+import { useSectionFragment } from "@/hooks/useSectionFragment";
 import React from "react";
 import { Link } from "react-router-dom";
 import PageSEO from "@/components/seo/PageSEO";
@@ -27,6 +28,7 @@ import {
 import { normalizeInternalHref } from "@/utils/normalizeInternalHref";
 
 const InvisalignBeverlyHills = () => {
+  useSectionFragment();
   const meta = ROUTE_METADATA["/invisalign-beverly-hills"];
   const faqs = INVISALIGN_BEVERLY_HILLS_FAQS;
 

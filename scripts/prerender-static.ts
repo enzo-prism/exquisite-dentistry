@@ -4,6 +4,7 @@ import { StaticRouter } from 'react-router-dom';
 import { TreatmentPilotBody } from '../src/components/treatments/HydratedTreatmentPilot';
 import { TWO_FRONT_VENEERS } from '../src/data/twoFrontVeneers';
 import { singleToothVeneer } from '../src/data/singleToothVeneer';
+import { directorySections } from '../src/utils/siteDirectory';
 import { serviceCategories } from '../src/data/services';
 import { PRACTICE_FACTS } from '../src/data/practiceFacts';
 import { getTreatmentCostAnswer } from '../src/data/treatmentPricing';
@@ -1143,7 +1144,11 @@ export const manualPages: StaticRoute[] = [
     paragraphs: [
       "Use this directory to find every major service, guide, and patient resource on our website.",
     ],
-    links: defaultNavLinks,
+    sections: directorySections,
+    links: [
+      { label: "XML Sitemap", href: "/sitemap.xml" },
+      { label: "Robots.txt", href: "/robots.txt" },
+    ],
   },
 ];
 

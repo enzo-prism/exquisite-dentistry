@@ -86,8 +86,8 @@ const IteroScanner = () => {
         keywords="iTero scanner Los Angeles, digital dental impressions, Invisalign technology, iTero Element 5D, intraoral scanner LA"
         path="/itero-scanner"
       />
-      <main className="bg-background">
-        <section className="bg-gradient-to-br from-black via-slate-900 to-slate-950 text-white py-20">
+      <div className="bg-background">
+        <section className="overflow-clip bg-gradient-to-br from-black via-slate-900 to-slate-950 text-white py-20">
           <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.28em] text-gold">
@@ -233,7 +233,7 @@ const IteroScanner = () => {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 };

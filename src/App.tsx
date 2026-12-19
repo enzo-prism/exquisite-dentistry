@@ -114,7 +114,7 @@ const PageLoaderComponent = () => {
 const AppRoutes = () => {
   const location = useLocation();
   useEffect(() => removeStaleSchema(location.pathname), [location.pathname]);
-  const isSitemapPage = location.pathname === '/sitemap';
+  const isSitemapPage = location.pathname.replace(/\/+$/, '') === '/sitemap';
   const isChatGptAdsLanding = isChatGptAdsLandingPath(location.pathname);
   
 
@@ -131,7 +131,7 @@ const AppRoutes = () => {
       <SkipToContent />
       <LegacyRedirectHandler />
       {!isSitemapPage && !isChatGptAdsLanding && <ScrollProgress />}
-      {!isSitemapPage && <ScrollToTop />}
+      <ScrollToTop />
       {!isSitemapPage && !isChatGptAdsLanding && <Navbar />}
       <main id="main-content" className="flex-grow">
         {!isSitemapPage ? (

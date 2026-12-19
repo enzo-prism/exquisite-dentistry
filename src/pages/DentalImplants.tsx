@@ -1,3 +1,4 @@
+import { useSectionFragment } from '@/hooks/useSectionFragment';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -36,6 +37,7 @@ import {
 } from '@/data/dental-implants-hub';
 
 const DentalImplants = () => {
+  useSectionFragment();
   const meta = ROUTE_METADATA['/dental-implants'];
   const implantAdvantages = [
     {

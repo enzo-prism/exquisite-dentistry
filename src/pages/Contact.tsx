@@ -1,9 +1,10 @@
+import { useSectionFragment } from '@/hooks/useSectionFragment';
 import { annotateLeadSubmission } from '@/utils/leadMeasurement';
 import { useContactFormMeasurement } from '@/hooks/useContactFormMeasurement';
+import { isValidPhone } from '@/utils/phoneValidation';
 import { submitContactRequest } from '@/utils/submitContactRequest';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { useRef, useState } from 'react';
 import { ArrowRight, Phone, Mail, MapPin, Clock, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ConversionButton from '@/components/ConversionButton';
@@ -94,9 +95,10 @@ const BenefitsVerificationForm = () => {
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
-  const [errors, setErrors] = useState({ name: '', email: '', carrier: '' });
+  const [errors, setErrors] = useState({ name: '', email: '', phone: '', carrier: '' });
   const nameRef = useRef<HTMLInputElement | null>(null);
   const emailRef = useRef<HTMLInputElement | null>(null);
+  const phoneRef = useRef<HTMLInputElement | null>(null);
   const carrierRef = useRef<HTMLInputElement | null>(null);
   const submissionInFlightRef = useRef(false);
 
@@ -129,6 +131,7 @@ const BenefitsVerificationForm = () => {
         : EMAIL_PATTERN.test(values.email.trim())
           ? ''
           : 'Please enter a valid email address.',
+      phone: isValidPhone(values.phone, { optional: true }) ? '' : 'Please enter a valid phone number.',
       carrier: values.carrier.trim() ? '' : 'Please enter your insurance carrier.',
     };
 
@@ -146,6 +149,7 @@ const BenefitsVerificationForm = () => {
       const firstInvalid =
         (nextErrors.name && nameRef.current) ||
         (nextErrors.email && emailRef.current) ||
+        (nextErrors.phone && phoneRef.current) ||
         (nextErrors.carrier && carrierRef.current) ||
         null;
       firstInvalid?.focus();
@@ -254,14 +258,18 @@ const BenefitsVerificationForm = () => {
             Phone (optional)
           </label>
           <input
+            ref={phoneRef}
             id="benefits-phone"
             name="phone"
             type="tel"
             value={values.phone}
             onChange={handleChange}
             autoComplete="tel"
-            className={`${inputClassName} mt-2`}
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? 'benefits-phone-error' : undefined}
+            className={`${inputClassName} mt-2 ${errors.phone ? 'border-red-500' : ''}`}
           />
+          {errors.phone && <p id="benefits-phone-error" className="mt-2 text-sm text-red-600">{errors.phone}</p>}
         </div>
 
         <div>
@@ -327,9 +335,9 @@ const BenefitsVerificationForm = () => {
 };
 
 const Contact = () => {
+  useSectionFragment();
   const { recordStart, recordAttempt } = useContactFormMeasurement('contact_form');
   const meta = ROUTE_METADATA['/contact'];
-  const location = useLocation();
   const [formState, setFormState] = useState({
     whichBestDescribesYou: '',
     name: '',
@@ -344,37 +352,17 @@ const Contact = () => {
     whichBestDescribesYou: '',
     name: '',
     email: '',
+    phone: '',
     message: ''
   });
   const formSectionRef = useRef<HTMLDivElement | null>(null);
-  const benefitsSectionRef = useRef<HTMLElement | null>(null);
   const personaFieldsetRef = useRef<HTMLFieldSetElement | null>(null);
   const personaFirstOptionRef = useRef<HTMLInputElement | null>(null);
   const nameFieldRef = useRef<HTMLInputElement | null>(null);
   const emailFieldRef = useRef<HTMLInputElement | null>(null);
+  const phoneFieldRef = useRef<HTMLInputElement | null>(null);
   const messageFieldRef = useRef<HTMLTextAreaElement | null>(null);
   const submissionInFlightRef = useRef(false);
-
-  useEffect(() => {
-    // Run after the app-level route scroll reset so direct hash navigation is
-    // not pulled back to the top of the page.
-    const scrollTimeout = setTimeout(() => {
-      if (location.hash === '#benefits-verification' && benefitsSectionRef.current) {
-        benefitsSectionRef.current.scrollIntoView({ behavior: 'auto', block: 'start' });
-        return;
-      }
-
-      if (location.hash === '#contact-form' && formSectionRef.current) {
-        formSectionRef.current.scrollIntoView({ behavior: 'auto', block: 'start' });
-      }
-      // No hash: the app-level route reset already started us at the top. A
-      // delayed scrollTo(0, 0) here yanked visitors who began scrolling early.
-    }, 120);
-
-    return () => {
-      clearTimeout(scrollTimeout);
-    };
-  }, [location.hash]);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = event.target;
@@ -417,7 +405,7 @@ const Contact = () => {
       setFeedback('Thanks for reaching out! We will respond shortly.');
       setFormState({ whichBestDescribesYou: '', name: '', email: '', phone: '', message: '' });
       setHoneypot('');
-      setFieldErrors({ whichBestDescribesYou: '', name: '', email: '', message: '' });
+      setFieldErrors({ whichBestDescribesYou: '', name: '', email: '', phone: '', message: '' });
       return;
     }
 
@@ -431,6 +419,7 @@ const Contact = () => {
       whichBestDescribesYou: '',
       name: '',
       email: '',
+      phone: isValidPhone(formState.phone, { optional: true }) ? '' : 'Please enter a valid phone number.',
       message: ''
     };
 
@@ -462,6 +451,7 @@ const Contact = () => {
         (nextErrors.whichBestDescribesYou && personaFirstOptionRef.current) ||
         (nextErrors.name && nameFieldRef.current) ||
         (nextErrors.email && emailFieldRef.current) ||
+        (nextErrors.phone && phoneFieldRef.current) ||
         (nextErrors.message && messageFieldRef.current) ||
         null;
 
@@ -514,7 +504,7 @@ const Contact = () => {
       setFeedback('Thanks for reaching out! We will respond shortly.');
       setFormState({ whichBestDescribesYou: '', name: '', email: '', phone: '', message: '' });
       setHoneypot('');
-      setFieldErrors({ whichBestDescribesYou: '', name: '', email: '', message: '' });
+      setFieldErrors({ whichBestDescribesYou: '', name: '', email: '', phone: '', message: '' });
       trackFormSubmission('contact_form', {
         ...measurement,
         whichBestDescribesYou: trimmedPersona,
@@ -845,6 +835,7 @@ const Contact = () => {
                         Phone (optional)
                       </label>
                       <input
+                        ref={phoneFieldRef}
                         id="phone"
                         name="phone"
                         type="tel"
@@ -852,8 +843,11 @@ const Contact = () => {
                         onChange={handleChange}
                         placeholder="(323) 555-0123"
                         autoComplete="tel"
+                        aria-invalid={Boolean(fieldErrors.phone)}
+                        aria-describedby={fieldErrors.phone ? 'phone-error' : undefined}
                         className={CONTACT_FIELD_CLASS}
                       />
+                      {fieldErrors.phone && <p id="phone-error" className="mt-2 text-sm text-red-600">{fieldErrors.phone}</p>}
                     </div>
                   </div>
 
@@ -919,7 +913,6 @@ const Contact = () => {
         </section>
 
         <section
-          ref={benefitsSectionRef}
           id="benefits-verification"
           aria-labelledby="benefits-verification-heading"
           className="scroll-mt-24 border-y border-gold/15 bg-white py-16 md:py-24"

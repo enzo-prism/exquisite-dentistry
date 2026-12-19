@@ -1,5 +1,7 @@
+import { useSectionFragment } from "@/hooks/useSectionFragment";
 import PrismSignature from "../components/PrismSignature";
 import { annotateLeadSubmission } from '@/utils/leadMeasurement';
+import { isValidPhone } from '@/utils/phoneValidation';
 import { submitContactRequest } from '@/utils/submitContactRequest';
 import { useContactFormMeasurement } from '@/hooks/useContactFormMeasurement';
 import React, { useEffect, useRef, useState } from 'react';
@@ -27,7 +29,6 @@ import { trackContactFormFailed, trackContactFormValidationFailed } from '@/util
 
 const FORM_ENDPOINT = 'https://formspree.io/f/xkgknpkl';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_DIGITS_PATTERN = /\d/g;
 const EMAIL_LIKE_PATH = /[^/\s@]+@[^/\s@]+\.[^/\s@]+/;
 const PHONE_LIKE_PATH = /(?:\+?\d[\s().-]*){7,}/;
 
@@ -90,6 +91,7 @@ const appendAttributionMetadata = (formData: FormData) => {
 };
 
 const ChatGPTAdsLanding = () => {
+  useSectionFragment();
   const { headlineArm, headlineDay } = document.documentElement.dataset;
   const { recordStart, recordAttempt } = useContactFormMeasurement('chatgpt_ads_consultation');
   const [values, setValues] = useState<FormValues>(EMPTY_FORM);
@@ -117,12 +119,11 @@ const ChatGPTAdsLanding = () => {
     const nextErrors: FormErrors = { ...EMPTY_ERRORS };
     const name = values.name.trim();
     const email = values.email.trim();
-    const phoneDigits = values.phone.match(PHONE_DIGITS_PATTERN)?.length ?? 0;
 
     if (!name) nextErrors.name = 'Please enter your name.';
     if (!email) nextErrors.email = 'Please enter your email address.';
     else if (!EMAIL_PATTERN.test(email)) nextErrors.email = 'Please enter a valid email address.';
-    if (values.phone.trim() && phoneDigits < 7) nextErrors.phone = 'Please enter a valid phone number.';
+    if (!isValidPhone(values.phone, { optional: true })) nextErrors.phone = 'Please enter a valid phone number.';
 
     return nextErrors;
   };

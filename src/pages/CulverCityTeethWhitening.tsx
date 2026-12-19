@@ -1,3 +1,4 @@
+import { useSectionFragment } from "@/hooks/useSectionFragment";
 import React from "react";
 import { Link } from "react-router-dom";
 import PageSEO from "@/components/seo/PageSEO";
@@ -23,6 +24,7 @@ import {
 } from "@/data/culver-city-teeth-whitening-hub";
 
 const CulverCityTeethWhitening = () => {
+  useSectionFragment();
   const meta = ROUTE_METADATA["/culver-city-teeth-whitening"];
   const faqs = CULVER_CITY_TEETH_WHITENING_FAQS;
 

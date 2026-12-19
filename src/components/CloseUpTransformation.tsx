@@ -33,7 +33,7 @@ const CloseUpTransformationCard: React.FC<CloseUpTransformationCardProps> = ({
         objectPosition="center 30%"
         minAspectRatio={aspectRatioBounds.min}
         maxAspectRatio={aspectRatioBounds.max}
-        aspectRatio={aspectRatioBounds.default}
+        aspectRatio={aspectRatioBounds.closeUp}
       />
       <div className="p-5">
         <h3 className="text-lg font-medium">Smile detail</h3>

@@ -1,3 +1,4 @@
+import { useSectionFragment } from '@/hooks/useSectionFragment';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import PageSEO from '@/components/seo/PageSEO';
@@ -9,6 +10,7 @@ import { SCHEDULE_CONSULTATION_PATH } from '@/constants/urls';
 import { PHONE_NUMBER_E164 } from '@/constants/contact';
 
 const TransformationStoriesPage: React.FC = () => {
+  useSectionFragment();
   return (
     <>
       <PageSEO 
@@ -32,7 +34,7 @@ const TransformationStoriesPage: React.FC = () => {
         }}
       />
       
-      <section className="py-16 md:py-24">
+      <section id="stories" className="py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="inline-block text-sm text-gold font-medium mb-3">TRANSFORMATION STORIES</span>

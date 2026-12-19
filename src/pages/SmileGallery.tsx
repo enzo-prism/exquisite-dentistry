@@ -1,7 +1,8 @@
+import { useSectionFragment } from '@/hooks/useSectionFragment';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import PageSEO from '@/components/seo/PageSEO';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import VideoHero from '@/components/VideoHero';
 import { patientTransformations, type GalleryCategory } from '@/data/patientTransformations';
@@ -20,7 +21,7 @@ import Reveal from '@/components/motion/Reveal';
 import ConsultationCtaBand from '@/components/about/ConsultationCtaBand';
 
 const SmileGallery = () => {
-  const { hash } = useLocation();
+  useSectionFragment();
 
   const [searchParams, setSearchParams] = useSearchParams();
   const filters: { value: GalleryCategory | 'all'; label: string }[] = [
@@ -42,12 +43,6 @@ const SmileGallery = () => {
 
   const meta = ROUTE_METADATA['/smile-gallery'];
   const sliderSectionRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    if (hash === '#smile-gallery-cases') {
-      sliderSectionRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' });
-    }
-  }, [hash]);
 
   const handleViewGallery = () => {
     sliderSectionRef.current?.scrollIntoView({

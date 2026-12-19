@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowDown, ArrowRight, CalendarCheck, MessageSquareText, Phone } from 'lucide-react';
 import PhoneLink from '@/components/PhoneLink';
 import OfficeStatus from '@/components/OfficeStatus';
@@ -37,63 +38,68 @@ const CardCopy: React.FC<CardCopyProps> = ({ title, descriptionId, children, ton
 
 /** The three ways to start, as large, calm, selectable cards. */
 /** On-mount entrance (not scroll-triggered) so the primary actions never wait on a reveal. */
-const ConsultationPathCards: React.FC<{ className?: string }> = ({ className }) => (
-  <ul className={cn('grid gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-1 lg:gap-3 xl:grid-cols-3 xl:gap-4', className)}>
-    <li className="hero-rise" style={{ '--d': '240ms' } as React.CSSProperties}>
-      <a
-        href="#book-online"
-        aria-label="Book Online"
-        aria-describedby="path-book-online-description"
-        className={cn(cardClass, 'border-ink bg-ink text-white hover:border-gold/60')}
-      >
-        <span className={cn(iconClass, 'border-champagne/30 bg-white/[0.06] text-champagne')}>
-          <CalendarCheck className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <CardCopy title="Book Online" descriptionId="path-book-online-description" tone="dark">
-          Choose an appointment time in our online scheduler.
-        </CardCopy>
-        <ArrowDown className={cn(rowArrowClass, 'text-champagne group-hover:translate-y-0.5')} aria-hidden="true" />
-        <ArrowDown className={cn(tileArrowClass, 'text-champagne group-hover:translate-y-0.5')} aria-hidden="true" />
-      </a>
-    </li>
+const ConsultationPathCards: React.FC<{ className?: string }> = ({ className }) => {
+  // Route both jumps through useSectionFragment. A native smooth scroll can
+  // otherwise overwrite the next selection in WebKit.
+  const { search } = useLocation();
+  return (
+    <ul className={cn('grid gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-1 lg:gap-3 xl:grid-cols-3 xl:gap-4', className)}>
+      <li className="hero-rise" style={{ '--d': '240ms' } as React.CSSProperties}>
+        <Link
+          to={{ search, hash: '#book-online' }}
+          aria-label="Book Online"
+          aria-describedby="path-book-online-description"
+          className={cn(cardClass, 'border-ink bg-ink text-white hover:border-gold/60')}
+        >
+          <span className={cn(iconClass, 'border-champagne/30 bg-white/[0.06] text-champagne')}>
+            <CalendarCheck className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <CardCopy title="Book Online" descriptionId="path-book-online-description" tone="dark">
+            Choose an appointment time in our online scheduler.
+          </CardCopy>
+          <ArrowDown className={cn(rowArrowClass, 'text-champagne group-hover:translate-y-0.5')} aria-hidden="true" />
+          <ArrowDown className={cn(tileArrowClass, 'text-champagne group-hover:translate-y-0.5')} aria-hidden="true" />
+        </Link>
+      </li>
 
-    <li className="hero-rise" style={{ '--d': '320ms' } as React.CSSProperties}>
-      <a
-        href="#request-callback"
-        aria-label="Request a callback"
-        aria-describedby="path-callback-description"
-        className={cn(cardClass, 'border-gold/15 bg-white hover:border-gold/45')}
-      >
-        <span className={cn(iconClass, 'border-gold/25 bg-ivory text-gold')}>
-          <MessageSquareText className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <CardCopy title="Request a callback" descriptionId="path-callback-description" tone="light">
-          Leave your number and ask questions before you book.
-        </CardCopy>
-        <ArrowDown className={cn(rowArrowClass, 'text-gold group-hover:translate-y-0.5')} aria-hidden="true" />
-        <ArrowDown className={cn(tileArrowClass, 'text-gold group-hover:translate-y-0.5')} aria-hidden="true" />
-      </a>
-    </li>
+      <li className="hero-rise" style={{ '--d': '320ms' } as React.CSSProperties}>
+        <Link
+          to={{ search, hash: '#request-callback' }}
+          aria-label="Request a callback"
+          aria-describedby="path-callback-description"
+          className={cn(cardClass, 'border-gold/15 bg-white hover:border-gold/45')}
+        >
+          <span className={cn(iconClass, 'border-gold/25 bg-ivory text-gold')}>
+            <MessageSquareText className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <CardCopy title="Request a callback" descriptionId="path-callback-description" tone="light">
+            Leave your number and ask questions before you book.
+          </CardCopy>
+          <ArrowDown className={cn(rowArrowClass, 'text-gold group-hover:translate-y-0.5')} aria-hidden="true" />
+          <ArrowDown className={cn(tileArrowClass, 'text-gold group-hover:translate-y-0.5')} aria-hidden="true" />
+        </Link>
+      </li>
 
-    <li className="hero-rise" style={{ '--d': '400ms' } as React.CSSProperties}>
-      <PhoneLink
-        phoneNumber={PHONE_NUMBER_DISPLAY}
-        aria-label={`Call ${PHONE_NUMBER_DISPLAY}`}
-        aria-describedby="path-call-description"
-        className={cn(cardClass, 'border-gold/15 bg-white hover:border-gold/45')}
-      >
-        <span className={cn(iconClass, 'border-gold/25 bg-ivory text-gold')}>
-          <Phone className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <CardCopy title={`Call ${PHONE_NUMBER_DISPLAY}`} descriptionId="path-call-description" tone="light">
-          <span className="block">Speak with the front desk.</span>
-          <OfficeStatus tone="light" className="mt-1.5" />
-        </CardCopy>
-        <ArrowRight className={cn(rowArrowClass, 'text-gold group-hover:translate-x-0.5')} aria-hidden="true" />
-        <ArrowRight className={cn(tileArrowClass, 'text-gold group-hover:translate-x-0.5')} aria-hidden="true" />
-      </PhoneLink>
-    </li>
-  </ul>
-);
+      <li className="hero-rise" style={{ '--d': '400ms' } as React.CSSProperties}>
+        <PhoneLink
+          phoneNumber={PHONE_NUMBER_DISPLAY}
+          aria-label={`Call ${PHONE_NUMBER_DISPLAY}`}
+          aria-describedby="path-call-description"
+          className={cn(cardClass, 'border-gold/15 bg-white hover:border-gold/45')}
+        >
+          <span className={cn(iconClass, 'border-gold/25 bg-ivory text-gold')}>
+            <Phone className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <CardCopy title={`Call ${PHONE_NUMBER_DISPLAY}`} descriptionId="path-call-description" tone="light">
+            <span className="block">Speak with the front desk.</span>
+            <OfficeStatus tone="light" className="mt-1.5" />
+          </CardCopy>
+          <ArrowRight className={cn(rowArrowClass, 'text-gold group-hover:translate-x-0.5')} aria-hidden="true" />
+          <ArrowRight className={cn(tileArrowClass, 'text-gold group-hover:translate-x-0.5')} aria-hidden="true" />
+        </PhoneLink>
+      </li>
+    </ul>
+  );
+};
 
 export default ConsultationPathCards;

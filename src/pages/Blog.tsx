@@ -182,7 +182,7 @@ const Blog = () => {
       </section>
 
       {/* Blog Content Section */}
-      <main className="py-12 md:py-16 bg-muted/30">
+      <div className="py-12 md:py-16 bg-muted/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Loading State */}
@@ -259,7 +259,7 @@ const Blog = () => {
             </div>
           )}
         </div>
-      </main>
+      </div>
     </div>
   );
 };

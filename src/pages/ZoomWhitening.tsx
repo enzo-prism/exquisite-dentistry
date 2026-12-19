@@ -1,3 +1,4 @@
+import { useSectionFragment } from '@/hooks/useSectionFragment';
 import { getTreatmentCostAnswer } from '@/data/treatmentPricing';
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -26,6 +27,7 @@ import {
 } from '@/data/zoom-whitening-hub';
 
 const ZoomWhitening = () => {
+  useSectionFragment();
   const meta = ROUTE_METADATA['/zoom-whitening'];
   const benefits = [
     {

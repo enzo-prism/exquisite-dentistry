@@ -1,3 +1,4 @@
+import { useSectionFragment } from '@/hooks/useSectionFragment';
 import React from 'react';
 import { Gift, Star, Upload, FileText, Clock, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -44,6 +45,7 @@ const RevealItem: React.FC<{ className?: string; delayClass?: string; children: 
 };
 
 const ShareYourStory = () => {
+  useSectionFragment();
   const heroProps = {
     title: "Share Your Transformation Story",
     subtitle: "Help future patients by sharing your experience at Exquisite Dentistry. Your story could inspire someone to transform their smile too!",

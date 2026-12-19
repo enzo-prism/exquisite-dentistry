@@ -21,6 +21,29 @@ const prepareForm = async (page: Page, benefits: boolean) => {
 for (const benefits of [false, true]) {
   const label = benefits ? 'benefits' : 'contact';
 
+  test(`${label} catches invalid optional phones before sending and allows formatted corrections`, async ({ page }) => {
+    const submit = await prepareForm(page, benefits);
+    const phone = page.locator(benefits ? '#benefits-phone' : '#phone');
+    let submissions = 0;
+    await page.route('https://formspree.io/**', route => {
+      submissions++;
+      return route.fulfill({ json: { ok: true } });
+    });
+    for (const value of ['wrongnumber', '123', '323+555+0123']) {
+      await phone.fill(value);
+      await submit.click();
+      await expect(phone).toBeFocused();
+      await expect(phone).toHaveAttribute('aria-invalid', 'true');
+      await expect(page.getByText('Please enter a valid phone number.')).toBeVisible();
+      expect(submissions).toBe(0);
+    }
+    await phone.fill('+1 (323) 555-0123 ext. 42');
+    await expect(phone).toHaveAttribute('aria-invalid', 'false');
+    await submit.click();
+    await expect(phone).toHaveValue('');
+    expect(submissions).toBe(1);
+  });
+
   test(`${label} timeout preserves input, releases the lock, and emits no lead until accepted`, async ({ page }) => {
     const submit = await prepareForm(page, benefits);
     await page.evaluate(() => {

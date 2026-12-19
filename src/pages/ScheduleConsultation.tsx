@@ -1,3 +1,4 @@
+import { useSectionFragment } from "@/hooks/useSectionFragment";
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -21,6 +22,7 @@ import { CreditCard } from "lucide-react";
 import { getConsultationService } from "@/data/consultation";
 
 const ScheduleConsultation = () => {
+  useSectionFragment();
   const meta = ROUTE_METADATA["/schedule-consultation"];
   const { search } = useLocation();
   const service = getConsultationService(new URLSearchParams(search).get('service'));

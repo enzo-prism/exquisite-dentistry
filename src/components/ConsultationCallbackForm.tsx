@@ -7,6 +7,7 @@ import PhoneLink from '@/components/PhoneLink';
 import { PHONE_NUMBER_DISPLAY } from '@/constants/contact';
 import { CONSULTATION_SERVICES, getConsultationService } from '@/data/consultation';
 import { annotateLeadSubmission } from '@/utils/leadMeasurement';
+import { isValidPhone } from '@/utils/phoneValidation';
 import { submitContactRequest } from '@/utils/submitContactRequest';
 import { trackFormSubmission } from '@/utils/googleAdsTracking';
 import { trackContactFormFailed } from '@/utils/vercelAnalytics';
@@ -15,13 +16,6 @@ import { ATTRIBUTION_FIELDS, getUTMAttribution } from '@/utils/utmTracking';
 const FORM_ENDPOINT = 'https://formspree.io/f/xkgknpkl';
 const SUCCESS_MESSAGE = 'Your callback request was received. Your appointment is not booked yet. Our team will contact you to discuss the next step.';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const isValidPhone = (value: string) => {
-  if (!/^[+\d\s().-]+$/.test(value)) return false;
-  const digits = value.replace(/\D/g, '');
-  return value.trim().startsWith('+')
-    ? digits.length >= 8 && digits.length <= 15
-    : digits.length === 10 || (digits.length === 11 && digits.startsWith('1'));
-};
 
 const ConsultationCallbackForm = ({ initialService }: { initialService?: string }) => {
   const [values, setValues] = useState({ name: '', phone: '', email: '', service: getConsultationService(initialService)?.id ?? '' });

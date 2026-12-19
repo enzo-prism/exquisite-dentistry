@@ -102,6 +102,8 @@ export const getDentalPhotoAspectRatioBounds = () => {
   return {
     min: 0.7,  // Tall portrait-style photos
     max: 1.8,  // Wide landscape photos
-    default: 1.2 // Slightly wider than square, good for smile focus
+    // Reserve the actual frame before lazy images load so later sections stay in place.
+    patient: 700 / 400,
+    closeUp: 1500 / 900
   };
 };

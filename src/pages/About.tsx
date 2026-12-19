@@ -228,7 +228,7 @@ const About = () => {
             description="Dr. Aguil practices cosmetic and restorative dentistry in Los Angeles, planning each case around the details of your teeth, bite, and goals."
           />
 
-          <div className="mx-auto mt-12 grid max-w-5xl items-stretch gap-6 md:mt-16 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
+          <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 items-stretch gap-6 md:mt-16 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
             <Reveal
               variant="wipe"
               className="relative overflow-hidden rounded-2xl bg-black/5"
@@ -251,7 +251,7 @@ const About = () => {
                   With more than a decade of experience in cosmetic and restorative dentistry, Dr. Aguil pairs careful technique with attention to proportion, shade, and balance, so results look natural.
                 </p>
 
-                <div className="mt-8 flex items-end gap-4 border-y border-gold/20 py-5">
+                <div className="mt-8 flex flex-wrap items-end gap-4 border-y border-gold/20 py-5">
                   <CountUp value={1000} suffix="+" className="text-5xl font-semibold tracking-[-0.03em] text-ink" />
                   <p className="pb-1 text-sm leading-5 text-gray-600">smile transformations<br />completed</p>
                 </div>

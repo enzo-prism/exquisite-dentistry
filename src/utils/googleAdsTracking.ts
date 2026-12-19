@@ -11,8 +11,9 @@ import { SCHEDULE_CONSULTATION_PATH, SCHEDULING_URL } from '@/constants/urls';
 
 const navigateToUrl = (url: string, target?: string) => {
   if (target === '_blank') {
-    const opened = window.open(url, '_blank', 'noopener,noreferrer');
-    if (!opened) window.location.href = url;
+    // With noopener a successful open can return null. Redirecting on null
+    // would also replace the original page with a second copy of the form.
+    window.open(url, '_blank', 'noopener,noreferrer');
     return;
   }
 

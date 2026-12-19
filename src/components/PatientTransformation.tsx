@@ -35,7 +35,7 @@ const PatientTransformationCard: React.FC<PatientTransformationCardProps> = ({
         objectPosition={objectPosition}
         minAspectRatio={aspectRatioBounds.min}
         maxAspectRatio={aspectRatioBounds.max}
-        aspectRatio={aspectRatioBounds.default}
+        aspectRatio={aspectRatioBounds.patient}
       />
       
       <div className="flex flex-1 flex-col p-6">

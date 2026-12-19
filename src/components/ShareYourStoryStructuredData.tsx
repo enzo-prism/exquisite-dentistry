@@ -1,13 +1,15 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { getCanonicalUrl } from '@/utils/schemaValidation';
 
 const ShareYourStoryStructuredData: React.FC = () => {
+  const url = getCanonicalUrl('/share-your-story');
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: 'Share Your Transformation Story | Exquisite Dentistry',
     description: 'Share your dental transformation story with Exquisite Dentistry and receive rewards. Help future patients by sharing your experience with Dr. Alexie Aguil.',
-    url: 'https://exquisitedentistry.com/share-your-story',
+    url,
     mainEntity: {
       '@type': 'Service',
       name: 'Patient Story Submission Program',
@@ -42,13 +44,13 @@ const ShareYourStoryStructuredData: React.FC = () => {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: 'https://exquisitedentistry.com'
+          item: getCanonicalUrl('/')
         },
         {
           '@type': 'ListItem', 
           position: 2,
           name: 'Share Your Story',
-          item: 'https://exquisitedentistry.com/share-your-story'
+          item: url
         }
       ]
     },

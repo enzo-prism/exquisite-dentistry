@@ -12,7 +12,7 @@ const NotFound: React.FC = () => {
         path="/not-found"
         noindex={true}
       />
-      <main className="max-w-2xl text-center space-y-6">
+      <div className="max-w-2xl text-center space-y-6">
         <NotFoundOrnament />
         <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground">
           Page Not Found
@@ -63,7 +63,7 @@ const NotFound: React.FC = () => {
             </li>
           </ul>
         </nav>
-      </main>
+      </div>
     </div>
   );
 };

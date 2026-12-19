@@ -1,3 +1,4 @@
+import { useSectionFragment } from "@/hooks/useSectionFragment";
 import React from "react";
 import { Link } from "react-router-dom";
 import PageSEO from "@/components/seo/PageSEO";
@@ -86,6 +87,7 @@ const HubSectionBlock = ({ section }: { section: HubSection }) => (
 );
 
 const SmileMakeoverLosAngeles = () => {
+  useSectionFragment();
   const meta = ROUTE_METADATA["/smile-makeover-los-angeles"];
   const faqs = SMILE_MAKEOVER_LOS_ANGELES_FAQS;
 
