@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 import LoadingSkeleton from '@/components/ui/loading-skeleton';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { generateResponsiveImageUrls } from '@/utils/imageOptimization';
 
 export interface ImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src: string;
@@ -47,50 +48,31 @@ const ImageComponent: React.FC<ImageProps> = ({
   loadingVariant = 'elegant',
   responsive = false,
   logoType,
+  srcSet: providedSrcSet,
   onLoad,
   onError,
   ...props
 }) => {
-  // URL encode image paths to handle special characters
-  const encodeImagePath = (path: string): string => {
-    const parts = path.split('/');
-    const filename = parts[parts.length - 1];
-    const encodedFilename = encodeURIComponent(filename).replace(/%2E/g, '.');
-    return parts.slice(0, -1).join('/') + '/' + encodedFilename;
-  };
-
-  // Resolve sources synchronously. WebP is universally supported by every
-  // browser we target, so we optimistically serve it (with an error-fallback to
-  // the original) instead of gating the <img src> behind an async support probe
-  // — that async gate previously left priority/LCP images with an empty src
-  // until a Promise resolved, delaying paint and defeating the preload scanner.
-  const generateSources = () => {
-    const encodedSrc = encodeImagePath(src);
-
-    if (!src.includes('.webp')) {
-      const webpSrc = encodedSrc.replace(/\.(png|jpg|jpeg)$/i, '.webp');
-      return { primary: webpSrc, fallback: encodedSrc };
-    }
-
-    return { primary: encodedSrc, fallback: encodedSrc };
-  };
-
   const [isLoaded, setIsLoaded] = useState(false);
   const [isVisible, setIsVisible] = useState(priority || fill);
   const [error, setError] = useState(false);
-  const [currentSrc, setCurrentSrc] = useState(() => generateSources().primary);
   const [fallbackAttempt, setFallbackAttempt] = useState(0);
   const isMobile = useIsMobile();
   const imgRef = useRef<HTMLImageElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Re-resolve when the source changes (keeps priority images painting immediately).
+  // The build publishes WebP sizes under /optimized, not alongside uploads.
+  // Keep the supplied URL intact for originals, signed URLs and external images.
+  const webp = import.meta.env.PROD && /^\/lovable-uploads\/[^?#]+\.(png|jpe?g)$/i.test(src)
+    ? generateResponsiveImageUrls(src).webp
+    : undefined;
+  const currentSrc = fallbackAttempt === 2 ? '/placeholder.svg' : src;
+  const srcSet = fallbackAttempt === 0 ? providedSrcSet ?? webp : undefined;
+
   useEffect(() => {
-    setCurrentSrc(generateSources().primary);
     setIsLoaded(false);
     setError(false);
     setFallbackAttempt(0);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src]);
 
   // Intersection observer for lazy loading
@@ -122,34 +104,14 @@ const ImageComponent: React.FC<ImageProps> = ({
     onLoad?.(event);
   };
 
-  const handleError = () => {
-    if (fallbackAttempt === 0) {
-      // Try fallback source (original format if the optimistic .webp 404s)
-      const sources = generateSources();
-      if (sources.fallback !== currentSrc) {
-        setCurrentSrc(sources.fallback);
-        setFallbackAttempt(1);
-        return;
-      }
-    }
-
-    if (fallbackAttempt === 1 && logoType) {
-      // Try logo fallback
-      setCurrentSrc(LOGO_SOURCES[logoType].fallback);
+  const handleError = (event: React.SyntheticEvent<HTMLImageElement>) => {
+    if (srcSet) {
+      setFallbackAttempt(1);
+    } else if (currentSrc !== '/placeholder.svg') {
       setFallbackAttempt(2);
-      return;
-    }
-
-    // Final fallback
-    if (fallbackAttempt < 2 && currentSrc !== '/placeholder.svg') {
-      setCurrentSrc('/placeholder.svg');
-      setFallbackAttempt(2);
-      return;
-    }
-
-    setError(true);
-    if (onError) {
-      onError({} as React.SyntheticEvent<HTMLImageElement>);
+    } else {
+      setError(true);
+      onError?.(event);
     }
   };
 
@@ -234,6 +196,7 @@ const ImageComponent: React.FC<ImageProps> = ({
         {(isVisible || priority) && !error && (
           <img
             ref={imgRef}
+            srcSet={srcSet}
             src={currentSrc}
             alt={alt}
             loading={priority ? 'eager' : 'lazy'}
@@ -281,6 +244,7 @@ const ImageComponent: React.FC<ImageProps> = ({
       {(isVisible || priority) && !error && (
         <img
           ref={imgRef}
+          srcSet={srcSet}
           src={currentSrc}
           alt={alt}
           width={dimensions.width}

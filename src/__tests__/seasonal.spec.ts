@@ -142,14 +142,14 @@ for (const viewport of [
     expect(copy.length).toBeGreaterThan(4);
 
     const RIBBON_HALF_WIDTH = 7;
+    // Check every sample without generating a Playwright trace step per point.
+    const ribbonBoxes = ribbon.map(point => ({
+      x: point.x - RIBBON_HALF_WIDTH, y: point.y - RIBBON_HALF_WIDTH,
+      width: RIBBON_HALF_WIDTH * 2, height: RIBBON_HALF_WIDTH * 2,
+    }));
     for (const text of copy) {
-      for (const piece of art) {
-        expect(overlaps(piece, text), `art ${JSON.stringify(piece)} overlaps ${JSON.stringify(text)}`).toBe(false);
-      }
-      for (const point of ribbon) {
-        const reach = { x: point.x - RIBBON_HALF_WIDTH, y: point.y - RIBBON_HALF_WIDTH, width: RIBBON_HALF_WIDTH * 2, height: RIBBON_HALF_WIDTH * 2 };
-        expect(overlaps(reach, text), `ribbon ${JSON.stringify(point)} overlaps ${JSON.stringify(text)}`).toBe(false);
-      }
+      expect(art.find(piece => overlaps(piece, text)), `art overlaps ${JSON.stringify(text)}`).toBeUndefined();
+      expect(ribbonBoxes.find(box => overlaps(box, text)), `ribbon overlaps ${JSON.stringify(text)}`).toBeUndefined();
     }
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
