@@ -63,7 +63,7 @@ const ImageComponent: React.FC<ImageProps> = ({
 
   // The build publishes WebP sizes under /optimized, not alongside uploads.
   // Keep the supplied URL intact for originals, signed URLs and external images.
-  const webp = import.meta.env.PROD && /^\/lovable-uploads\/[^?#]+\.(png|jpe?g)$/i.test(src)
+  const webp = !import.meta.env?.DEV && /^\/lovable-uploads\/[^?#]+\.(png|jpe?g)$/i.test(src)
     ? generateResponsiveImageUrls(src).webp
     : undefined;
   const currentSrc = fallbackAttempt === 2 ? '/placeholder.svg' : src;
