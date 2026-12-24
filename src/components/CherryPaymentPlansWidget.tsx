@@ -45,13 +45,14 @@ const CherryWidgetStatusMessage: React.FC<{ status: WidgetStatus }> = ({ status 
     return (
       <div className="mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-900">
         Cherry did not load correctly. Please refresh the page or call{' '}
-        <PhoneLink
+        <span className="whitespace-nowrap">
+          <PhoneLink
           phoneNumber={PHONE_NUMBER_DISPLAY}
           className="font-semibold underline underline-offset-4"
         >
           {PHONE_NUMBER_DISPLAY}
-        </PhoneLink>
-        .
+        </PhoneLink>.
+        </span>
       </div>
     );
   }
@@ -127,13 +128,14 @@ const CherryPaymentPlansPreviewCard: React.FC<{ className?: string }> = ({ class
           <CircleCheckBig className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
           <p className="text-sm leading-6 text-foreground/85">
             If you would rather talk with the office first, call{' '}
-            <PhoneLink
+            <span className="whitespace-nowrap">
+              <PhoneLink
               phoneNumber={PHONE_NUMBER_DISPLAY}
               className="font-semibold text-secondary underline underline-offset-4 hover:no-underline"
             >
               {PHONE_NUMBER_DISPLAY}
-            </PhoneLink>
-            .
+            </PhoneLink>.
+            </span>
           </p>
         </div>
       </div>
@@ -186,13 +188,14 @@ const CherryPaymentPlansFloatingCard: React.FC<{ className?: string }> = ({ clas
         </div>
         <p className="mt-3 text-sm leading-6 text-foreground/80">
           If nothing appears after a moment, refresh the page. If you want help first, call{' '}
-          <PhoneLink
+          <span className="whitespace-nowrap">
+            <PhoneLink
             phoneNumber={PHONE_NUMBER_DISPLAY}
             className="font-semibold text-secondary underline underline-offset-4 hover:no-underline"
           >
             {PHONE_NUMBER_DISPLAY}
-          </PhoneLink>
-          .
+          </PhoneLink>.
+          </span>
         </p>
       </div>
 

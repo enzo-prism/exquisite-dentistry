@@ -46,7 +46,7 @@ const TreatmentDecisionBand: React.FC<TreatmentDecisionBandProps> = ({
 }) => (
   <section className={cn('scroll-mt-24 bg-white py-12 sm:py-14', className)}>
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:items-center">
+      <div className="grid gap-8 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] xl:items-center">
         <div className="max-w-xl">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-secondary">
             {eyebrow}
@@ -82,7 +82,7 @@ const TreatmentDecisionBand: React.FC<TreatmentDecisionBandProps> = ({
         </div>
       </div>
 
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <Button asChild>
           <Link to={SCHEDULE_CONSULTATION_PATH}>Schedule Consultation</Link>
         </Button>

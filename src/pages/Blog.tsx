@@ -86,7 +86,7 @@ const Blog = () => {
 
       {/* Hero Section */}
       <VideoHero
-        title={<>Expert Dental Insights & <span className="text-primary">Patient Education</span></>}
+        title={<>Expert Dental Insights & <span className="text-gold">Patient Education</span></>}
         subtitle="Stay informed with the latest in cosmetic dentistry, oral health innovations, and expert guidance from Dr. Alexie Aguil and our Los Angeles dental team near Beverly Hills."
         height="medium"
         badgeText="EXPERT INSIGHTS"

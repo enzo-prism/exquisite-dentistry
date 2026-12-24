@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, Calendar, Camera, FileText, Heart, Sparkles, Star, type LucideIcon } from 'lucide-react';
 import { SCHEDULE_CONSULTATION_PATH } from '@/constants/urls';
 import { cn } from '@/lib/utils';
 
@@ -11,6 +12,15 @@ interface LinkItem {
   priority?: number;
   seasonal?: boolean;
 }
+
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  service: Star,
+  blog: FileText,
+  experience: Heart,
+  consultation: Calendar,
+  gallery: Camera,
+  special: Sparkles,
+};
 
 interface InternalLinkingWidgetProps {
   currentPage?: string;
@@ -782,22 +792,8 @@ const InternalLinkingWidget: React.FC<InternalLinkingWidgetProps> = ({
 
   // Unicode icons instead of Lucide SVGs (~200 bytes saved per icon)
   const getCategoryIcon = (category: string) => {
-    switch (category) {
-      case 'service':
-        return <span className="text-gold" aria-hidden="true">★</span>;
-      case 'blog':
-        return <span className="text-blue-500" aria-hidden="true">📄</span>;
-      case 'experience':
-        return <span className="text-red-500" aria-hidden="true">♥</span>;
-      case 'consultation':
-        return <span className="text-green-600" aria-hidden="true">📅</span>;
-      case 'gallery':
-        return <span className="text-purple-600" aria-hidden="true">📷</span>;
-      case 'special':
-        return <span className="text-pink-500" aria-hidden="true">✨</span>;
-      default:
-        return <span className="text-gray-500" aria-hidden="true">→</span>;
-    }
+    const Icon = CATEGORY_ICONS[category] ?? ArrowRight;
+    return <Icon className="h-[1.125rem] w-[1.125rem]" strokeWidth={1.8} aria-hidden="true" />;
   };
 
   if (displayLinks.length === 0) return null;
@@ -822,7 +818,7 @@ const InternalLinkingWidget: React.FC<InternalLinkingWidgetProps> = ({
   };
 
   const containerClasses = cn(
-    'bg-gradient-to-r from-gold/5 via-gold/10 to-white rounded-xl p-6 my-8 shadow-sm border border-gold/15',
+    'my-8 rounded-2xl border border-gold/15 bg-ivory p-5 text-left sm:p-6',
     className
   );
 
@@ -833,9 +829,9 @@ const InternalLinkingWidget: React.FC<InternalLinkingWidgetProps> = ({
     'grid-cols-1 sm:grid-cols-2'
   );
 
-  const cardClasses = 'group flex h-full min-w-0 flex-col gap-3 overflow-hidden rounded-lg border border-white/60 bg-white/95 p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-md';
-  const iconWrapperClasses = 'flex h-10 w-10 items-center justify-center rounded-full bg-gold/10 text-gold';
-  const seasonalBadgeClasses = 'text-xs bg-gold/15 text-gold/90 px-2 py-1 rounded-full font-medium uppercase tracking-wide';
+  const cardClasses = 'group flex h-full min-w-0 flex-col gap-3 overflow-hidden rounded-xl border border-gold/15 bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-md';
+  const iconWrapperClasses = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold/10 text-gold';
+  const seasonalBadgeClasses = 'text-xs bg-gold/10 text-gold-dark px-2 py-1 rounded-full font-medium uppercase tracking-wide';
 
   return (
     <div className={containerClasses}>
@@ -871,7 +867,7 @@ const InternalLinkingWidget: React.FC<InternalLinkingWidgetProps> = ({
                   </p>
                 </div>
               </div>
-              <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-gold transition-colors group-hover:text-gold/80">
+              <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-gold-dark">
                 Explore
                 <span className="inline-block transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
               </span>

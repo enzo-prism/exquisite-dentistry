@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Star, GraduationCap, Check } from 'lucide-react';
+import { Calendar, Star, GraduationCap, Check, Sun, Sparkles, Smile } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { OptimizedImage } from '@/components/seo';
 import VideoHero from '@/components/VideoHero';
@@ -166,64 +166,64 @@ const Graduation = () => {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <div className="flex flex-col md:flex-row gap-6 bg-white p-6 rounded-sm shadow-sm">
-                <div className="md:w-1/3">
-                  <div className="w-full h-full min-h-[200px] rounded-sm bg-gradient-to-br from-[#9A8360] via-black/10 to-black/5" />
-                </div>
-                <div className="md:w-2/3">
+              <div className="flex flex-col gap-5 rounded-2xl border border-gold/15 bg-white p-6 shadow-[0_24px_60px_-40px_rgba(23,18,10,0.35)] sm:flex-row md:p-8">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/25 bg-ivory text-gold">
+                  <Sun className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="flex min-w-0 flex-1 flex-col">
                   <h3 className="text-xl font-medium mb-3">In-Office Whitening</h3>
                   <p className="text-black-light mb-4">
                     An in-office whitening session that can lighten natural teeth by up to 8 shades in a single appointment.
                   </p>
-                  <div className="flex items-center text-sm text-black-light mt-auto">
+                  <div className="mt-auto text-sm text-black-light">
                     <span className="font-medium mr-2">Treatment Time:</span>
                     <span>60 to 90 minutes, single appointment</span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-col md:flex-row gap-6 bg-white p-6 rounded-sm shadow-sm">
-                <div className="md:w-1/3">
-                  <div className="w-full h-full min-h-[200px] rounded-sm bg-gradient-to-br from-black/10 via-[#9A8360] to-black/5" />
-                </div>
-                <div className="md:w-2/3">
+              <div className="flex flex-col gap-5 rounded-2xl border border-gold/15 bg-white p-6 shadow-[0_24px_60px_-40px_rgba(23,18,10,0.35)] sm:flex-row md:p-8">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/25 bg-ivory text-gold">
+                  <GraduationCap className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="flex min-w-0 flex-1 flex-col">
                   <h3 className="text-xl font-medium mb-3">Graduation Smile Package</h3>
                   <p className="text-black-light mb-4">
                     A combined visit that includes professional cleaning, in-office whitening, and minor cosmetic bonding to prepare your smile for graduation photos.
                   </p>
-                  <div className="flex items-center text-sm text-black-light mt-auto">
+                  <div className="mt-auto text-sm text-black-light">
                     <span className="font-medium mr-2">Treatment Time:</span>
                     <span>2 to 3 hours, can be done in one day</span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-col md:flex-row gap-6 bg-white p-6 rounded-sm shadow-sm">
-                <div className="md:w-1/3">
-                  <div className="w-full h-full min-h-[200px] rounded-sm bg-gradient-to-br from-[#9A8360] to-black/10" />
-                </div>
-                <div className="md:w-2/3">
+              <div className="flex flex-col gap-5 rounded-2xl border border-gold/15 bg-white p-6 shadow-[0_24px_60px_-40px_rgba(23,18,10,0.35)] sm:flex-row md:p-8">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/25 bg-ivory text-gold">
+                  <Sparkles className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="flex min-w-0 flex-1 flex-col">
                   <h3 className="text-xl font-medium mb-3">Express Cosmetic Bonding</h3>
                   <p className="text-black-light mb-4">
                     Repair chips, close small gaps, or reshape teeth in a single visit with composite bonding. No anesthesia is required.
                   </p>
-                  <div className="flex items-center text-sm text-black-light mt-auto">
+                  <div className="mt-auto text-sm text-black-light">
                     <span className="font-medium mr-2">Treatment Time:</span>
                     <span>30 to 60 minutes per tooth, same-day results</span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-col md:flex-row gap-6 bg-white p-6 rounded-sm shadow-sm">
-                <div className="md:w-1/3">
-                  <div className="w-full h-full min-h-[200px] rounded-sm bg-gradient-to-br from-black/5 via-[#9A8360] to-black/10" />
-                </div>
-                <div className="md:w-2/3">
+              <div className="flex flex-col gap-5 rounded-2xl border border-gold/15 bg-white p-6 shadow-[0_24px_60px_-40px_rgba(23,18,10,0.35)] sm:flex-row md:p-8">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/25 bg-ivory text-gold">
+                  <Smile className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="flex min-w-0 flex-1 flex-col">
                   <h3 className="text-xl font-medium mb-3">Front Teeth Veneers</h3>
                   <p className="text-black-light mb-4">
                     A limited veneer set focused on the front 4 to 6 teeth, which keeps treatment time shorter than a full set.
                   </p>
-                  <div className="flex items-center text-sm text-black-light mt-auto">
+                  <div className="mt-auto text-sm text-black-light">
                     <span className="font-medium mr-2">Treatment Time:</span>
                     <span>Two appointments over 2 to 3 weeks</span>
                   </div>

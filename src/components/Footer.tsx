@@ -109,6 +109,9 @@ const FOOTER_SECTIONS: { id: string; title: string; links: FooterLink[] }[] = [
   }
 ];
 
+const legalLinkClassName =
+  'inline-flex min-h-11 items-center transition-colors hover:text-champagne lg:min-h-8';
+
 const reviewStars = Array.from({ length: 5 });
 
 const Footer = () => {
@@ -133,7 +136,7 @@ const Footer = () => {
             <li key={link.label}>
               <a
                 href={link.href}
-                className="flex min-h-7 items-center justify-between text-white/70 transition-colors hover:text-gold group"
+                className="flex min-h-7 items-center justify-between text-white/70 transition-colors hover:text-champagne group"
                 target={link.href.startsWith('http') ? '_blank' : undefined}
                 rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
               >
@@ -147,7 +150,7 @@ const Footer = () => {
           <li key={link.label}>
             <Link
               to={link.to as string}
-              className="flex min-h-7 items-center justify-between text-white/70 transition-colors hover:text-gold group"
+              className="flex min-h-7 items-center justify-between text-white/70 transition-colors hover:text-champagne group"
             >
               {content}
             </Link>
@@ -183,7 +186,7 @@ const Footer = () => {
                 </p>
                 <OfficeStatus className="mt-5" />
               </div>
-              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:shrink-0">
                 <Button className="h-12 w-full whitespace-nowrap bg-gold px-7 text-[15px] font-semibold sm:w-auto" asChild>
                   <Link
                     to={SCHEDULE_CONSULTATION_PATH}
@@ -212,7 +215,7 @@ const Footer = () => {
         {/* Reviews + Social */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex text-gold">
+            <div className="flex shrink-0 text-champagne" aria-hidden="true">
               {reviewStars.map((_, index) => (
                 <Star key={index} size={18} fill="currentColor" />
               ))}
@@ -236,7 +239,7 @@ const Footer = () => {
                   <a
                     key={href}
                     href={generateUTMUrl(href, utm)}
-                    className="h-11 w-11 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:text-black hover:bg-gold transition-all duration-200 hover:scale-105 active:scale-95"
+                    className="h-11 w-11 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:bg-gold transition-all duration-200 hover:scale-105 active:scale-95"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Visit our ${
@@ -252,14 +255,14 @@ const Footer = () => {
         </div>
 
         <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm leading-6 text-white/70">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-light">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-champagne">
             Insurance Accepted
           </p>
           <p className="mt-2">
             {INSURANCE_FOOTER_SUMMARY}{' '}
             <Link
               to="/insurance/"
-              className="font-semibold text-gold-light underline underline-offset-4 hover:no-underline"
+              className="font-semibold text-champagne underline underline-offset-4 hover:no-underline"
             >
               Verify your benefits
             </Link>
@@ -269,8 +272,8 @@ const Footer = () => {
 
         {/* Mobile Accordion */}
         <div className="lg:hidden">
-          <Accordion type="multiple" className="divide-y divide-white/10">
-            <AccordionItem value="popular-pages">
+          <Accordion type="multiple">
+            <AccordionItem value="popular-pages" className="border-white/10">
               <AccordionTrigger
                 className="text-lg font-semibold text-white"
                 textClassName="text-white"
@@ -281,7 +284,7 @@ const Footer = () => {
               <AccordionContent>{renderLinks(POPULAR_PAGES)}</AccordionContent>
             </AccordionItem>
             {FOOTER_SECTIONS.map((section) => (
-              <AccordionItem key={section.id} value={section.id}>
+              <AccordionItem key={section.id} value={section.id} className="border-white/10">
                 <AccordionTrigger
                   className="text-lg font-semibold text-white"
                   textClassName="text-white"
@@ -296,91 +299,62 @@ const Footer = () => {
         </div>
 
         {/* Desktop Layout */}
-        <div className="hidden lg:grid grid-cols-12 gap-8">
-          <div className="col-span-3 space-y-5">
-            <div
-              className="flex items-center"
-              style={{ width: '220px', height: '40px' }}
-            >
+        <div className="hidden space-y-12 lg:block">
+          <div className="grid grid-cols-5 gap-8">
+            {[{ id: 'popular-pages', title: 'Popular Pages', links: POPULAR_PAGES }, ...FOOTER_SECTIONS].map((section) => (
+              <div key={section.id} className="min-w-0">
+                <h3 className="mb-4 border-b border-gold/40 pb-3 text-base font-semibold text-white">
+                  {section.title}
+                </h3>
+                {renderLinks(section.links)}
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.9fr)_auto_auto] gap-x-8 xl:gap-x-14 border-t border-white/10 pt-10 text-sm">
+            <div className="min-w-0 space-y-4">
               <ImageComponent
                 src="/lovable-uploads/fd45d438-10a2-4bde-9162-a38816b28958.png"
                 alt="Exquisite Dentistry"
                 responsive
                 logoType="main"
-                className="w-full h-full object-contain"
+                className="block w-[200px] object-contain"
                 loading="lazy"
                 decoding="async"
               />
+              <p className="max-w-xs leading-relaxed text-white/70">
+                Cosmetic and restorative dentistry in the heart of Los
+                Angeles, blending artistry, technology, and concierge comfort.
+              </p>
             </div>
-            <p className="text-white/70 leading-relaxed text-sm">
-              Cosmetic and restorative dentistry in the heart of Los
-              Angeles, blending artistry, technology, and concierge comfort.
-            </p>
-            <div>
-              <h3 className="text-lg font-semibold text-white mb-4 border-b border-gold/30 pb-2">
-                Popular Pages
-              </h3>
-              {renderLinks(POPULAR_PAGES)}
-            </div>
-          </div>
 
-          {FOOTER_SECTIONS.map((section) => (
-            <div
-              key={section.id}
-              className="col-span-2"
-            >
-              <h3 className="text-lg font-semibold text-white mb-4 border-b border-gold/30 pb-2">
-                {section.title}
-              </h3>
-              {renderLinks(section.links)}
-            </div>
-          ))}
-
-          <div className="col-span-3 space-y-5">
-            <h3 className="text-lg font-semibold text-white mb-2 border-b border-gold/30 pb-2">
-              Visit Us
-            </h3>
-
-            <div className="rounded-2xl border border-white/10 p-4 bg-white/5 space-y-3">
-              <div className="flex items-start gap-3">
-                <MapPin className="text-gold mt-1" size={18} />
-                <div>
-                  <p className="text-sm font-semibold">Exquisite Dentistry</p>
-                  <a
-                    href={generateUTMUrl(
-                      GOOGLE_MAPS_SHORT_URL,
-                      UTM_PARAMETERS.googleBusinessProfile
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white/70 hover:text-gold text-sm"
-                  >
-                    {ADDRESS}
-                  </a>
-                </div>
+            <div className="flex min-w-0 items-start gap-3">
+              <MapPin className="mt-0.5 shrink-0 text-champagne" size={18} aria-hidden="true" />
+              <div className="min-w-0">
+                <h3 className="font-semibold text-white">Visit</h3>
+                <p className="mt-1 leading-relaxed text-white/70">{ADDRESS}</p>
+                <a
+                  href={generateUTMUrl(
+                    GOOGLE_MAPS_SHORT_URL,
+                    UTM_PARAMETERS.googleBusinessProfile
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex min-h-8 items-center font-semibold text-champagne transition-colors hover:text-white"
+                >
+                  Open in Maps <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                </a>
               </div>
-
-              <a
-                href={generateUTMUrl(
-                  GOOGLE_MAPS_SHORT_URL,
-                  UTM_PARAMETERS.googleBusinessProfile
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center text-gold text-sm font-semibold"
-              >
-                Open in Maps <ArrowRight className="ml-2 h-4 w-4" />
-              </a>
             </div>
 
-            <div className="space-y-3 text-sm">
+            <div className="space-y-4">
               <div className="flex items-start gap-3">
-                <Phone className="text-gold mt-1" size={18} />
+                <Phone className="mt-0.5 shrink-0 text-champagne" size={18} aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-white">Call</p>
+                  <h3 className="font-semibold text-white">Call</h3>
                   <PhoneLink
                     phoneNumber={PHONE_NUMBER_DISPLAY}
-                    className="text-white/70 hover:text-gold"
+                    className="min-h-8 text-white/70 hover:text-champagne"
                   >
                     {PHONE_NUMBER_DISPLAY}
                   </PhoneLink>
@@ -388,29 +362,29 @@ const Footer = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <Mail className="text-gold mt-1" size={18} />
-                <div>
-                  <p className="font-semibold text-white">Email</p>
+                <Mail className="mt-0.5 shrink-0 text-champagne" size={18} aria-hidden="true" />
+                <div className="min-w-0">
+                  <h3 className="font-semibold text-white">Email</h3>
                   <a
                     href={`mailto:${EMAIL}`}
-                    className="text-white/70 hover:text-gold"
+                    className="inline-flex min-h-8 items-center text-white/70 transition-colors hover:text-champagne"
                   >
                     {EMAIL}
                   </a>
                 </div>
               </div>
+            </div>
 
-              <div className="flex items-start gap-3">
-                <Clock className="text-gold mt-1" size={18} />
-                <div>
-                  <p className="font-semibold text-white">Hours</p>
-                  <div className="text-white/70 space-y-1">
-                    {BUSINESS_HOURS.map(({ label, value }) => (
-                      <div key={label}>
-                        <span className="text-gold">{label}:</span> {value}
-                      </div>
-                    ))}
-                  </div>
+            <div className="flex items-start gap-3">
+              <Clock className="mt-0.5 shrink-0 text-champagne" size={18} aria-hidden="true" />
+              <div className="min-w-0">
+                <h3 className="font-semibold text-white">Hours</h3>
+                <div className="mt-1 space-y-1 text-white/70">
+                  {BUSINESS_HOURS.map(({ label, value }) => (
+                    <div key={label} className="whitespace-nowrap">
+                      <span className="text-champagne">{label}:</span> {value}
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -420,35 +394,23 @@ const Footer = () => {
 
       {/* Legal */}
       <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between text-xs text-white/60">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between text-xs text-white/60">
           <p>© {currentYear} Exquisite Dentistry. All rights reserved.</p>
-          <div className="flex flex-wrap gap-3 items-center">
-            <Link to="/privacy-policy/" className="inline-flex min-h-6 items-center hover:text-gold transition-colors">
+          {/* Gaps, not bullet characters: a bullet dangled at the end of each wrapped line. */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <Link to="/privacy-policy/" className={legalLinkClassName}>
               Privacy Policy
             </Link>
-            <span className="text-gold/50">•</span>
-            <button
-              type="button"
-              className="inline-flex min-h-11 items-center hover:text-gold transition-colors"
-              onClick={openAnalyticsPreferences}
-            >
+            <button type="button" className={legalLinkClassName} onClick={openAnalyticsPreferences}>
               Privacy choices
             </button>
-            <span className="text-gold/50">•</span>
-            <Link to="/terms-of-service/" className="inline-flex min-h-6 items-center hover:text-gold transition-colors">
+            <Link to="/terms-of-service/" className={legalLinkClassName}>
               Terms of Service
             </Link>
-            <span className="text-gold/50">•</span>
-            <Link to="/hipaa-compliance/" className="inline-flex min-h-6 items-center hover:text-gold transition-colors">
+            <Link to="/hipaa-compliance/" className={legalLinkClassName}>
               HIPAA Compliance
             </Link>
-            <span className="text-gold/50">•</span>
-            <a
-              href="/sitemap.xml"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-6 items-center hover:text-gold transition-colors"
-            >
+            <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" className={legalLinkClassName}>
               XML Sitemap
             </a>
           </div>

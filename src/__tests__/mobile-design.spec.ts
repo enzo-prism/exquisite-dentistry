@@ -364,6 +364,54 @@ test('mobile pages do not add a redundant floating navigation button', async ({ 
   await expect(page.getByRole('button', { name: 'Open navigation menu' })).toBeVisible();
 });
 
+test.describe('phone surfaces keep their real colors', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  // A legacy phone-only rule used to repaint every `div[class*="bg-gradient"]`
+  // white: white hero copy on white, and a white sheet over blog card photos.
+  for (const path of ['/invisalign-beverly-hills/', '/smile-makeover-los-angeles/', '/blog/']) {
+    test(`gradient layers are not painted white on ${path}`, async ({ page }) => {
+      await preparePage(page);
+      await page.goto(path);
+      await stabilizePage(page);
+
+      const layers = page.locator('main div[class*="bg-gradient"]');
+      await expect(layers.first()).toBeAttached();
+      const painted = await layers.evaluateAll((nodes) =>
+        nodes
+          .filter((node) => !/(^|\s)bg-white(\s|$)/.test(node.className))
+          .filter((node) => getComputedStyle(node).backgroundColor === 'rgb(255, 255, 255)')
+          .map((node) => node.className)
+      );
+      expect(painted).toEqual([]);
+    });
+  }
+});
+
+test.describe('buttons never shrink below their label', () => {
+  for (const width of [320, 768, 1024]) {
+    test(`button labels fit at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await preparePage(page);
+      for (const path of ['/testimonials/', '/client-experience/']) {
+        await page.goto(path);
+        await stabilizePage(page);
+        const clipped = await page.locator('main .cta-glow').evaluateAll((nodes) =>
+          nodes.flatMap((node) => {
+            const box = node.getBoundingClientRect();
+            if (box.width === 0) return [];
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            const label = range.getBoundingClientRect();
+            return label.left < box.left - 1 || label.right > box.right + 1 ? [node.textContent] : [];
+          })
+        );
+        expect(clipped, path).toEqual([]);
+      }
+    });
+  }
+});
+
 test.describe('reduced motion mobile behavior', () => {
   // `reducedMotion` is a browser-context option, not a top-level test option, so
   // it has to go through `contextOptions` — passed at the top level Playwright

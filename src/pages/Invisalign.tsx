@@ -213,7 +213,7 @@ const Invisalign = () => {
         <section className="py-16 bg-muted/30">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground">Why Professionals Choose Invisalign</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Why Professionals Choose Invisalign</h2>
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
                 Every aligner set is trimmed for comfort and stain-resistant, and the team stays available between visits to answer questions.
               </p>
@@ -280,7 +280,7 @@ const Invisalign = () => {
                       <div className="absolute -left-6 top-0 flex items-center justify-center w-12 h-12 rounded-full border-2 border-secondary bg-white text-secondary font-semibold text-sm">
                         {String(index + 1).padStart(2, '0')}
                       </div>
-                      <span className="inline-flex items-center rounded-full bg-secondary/10 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-secondary">
+                      <span className="inline-flex items-center rounded-full bg-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-gold-dark">
                         {milestone.step}
                       </span>
                       <h4 className="mt-3 text-lg font-semibold text-foreground">{milestone.title}</h4>
@@ -318,7 +318,7 @@ const Invisalign = () => {
                 <p className="mt-3 text-muted-foreground leading-relaxed">
                   If you’re coming from Beverly Hills, explore our location guide and a dedicated overview of Invisalign planning designed for Beverly Hills schedules.
                 </p>
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <Button variant="outline" asChild>
                     <Link to="/invisalign-beverly-hills/">Invisalign Beverly Hills guide</Link>
                   </Button>
@@ -333,7 +333,7 @@ const Invisalign = () => {
 
         <section className="py-16 bg-background">
           <div className="container mx-auto px-4">
-            <div className="grid lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
+            <div className="grid items-start lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
               <Card className="bg-gradient-to-br from-white to-secondary/5 shadow-lg border-border/60">
                 <CardHeader>
                   <CardTitle className="text-2xl text-foreground">Investment & Flexible Payments</CardTitle>

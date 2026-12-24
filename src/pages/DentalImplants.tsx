@@ -236,7 +236,7 @@ const DentalImplants = () => {
                         href={GOOGLE_MAPS_SHORT_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-muted-foreground underline-offset-4 hover:underline"
+                        className="inline-block py-0.5 text-muted-foreground underline-offset-4 hover:underline"
                       >
                         {ADDRESS}
                       </a>
@@ -249,7 +249,7 @@ const DentalImplants = () => {
                       <p className="font-semibold text-foreground">Phone</p>
                       <a
                         href={`tel:${PHONE_NUMBER_E164}`}
-                        className="text-muted-foreground underline-offset-4 hover:underline"
+                        className="inline-block py-0.5 text-muted-foreground underline-offset-4 hover:underline"
                       >
                         {PHONE_NUMBER_DISPLAY}
                       </a>
@@ -270,7 +270,7 @@ const DentalImplants = () => {
                   </div>
                 </div>
 
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                   <Button variant="outline" asChild>
                     <a href={GOOGLE_MAPS_SHORT_URL} target="_blank" rel="noopener noreferrer">
                       Get directions
@@ -374,7 +374,7 @@ const DentalImplants = () => {
 
         <section id="cost" className="py-16 bg-background">
           <div className="container mx-auto px-4">
-            <div className="grid lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
+            <div className="grid items-start lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
               <Card className="bg-gradient-to-br from-white to-secondary/10 border border-border/60 shadow-lg">
                 <CardHeader>
                   <CardTitle className="text-2xl text-foreground">Investment & Financial Guidance</CardTitle>
@@ -567,7 +567,7 @@ const DentalImplants = () => {
               <p className="mt-3 text-muted-foreground leading-relaxed">
                 Coming from Santa Monica? Explore implant options built around Westside schedules, including 3D imaging, guided placement, and restoration-first planning.
               </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Button variant="outline" asChild>
                   <Link to="/santa-monica-dental-implants/">Santa Monica Implant Guide</Link>
                 </Button>

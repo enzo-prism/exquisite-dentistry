@@ -143,7 +143,7 @@ const FrontTeethVeneers = () => {
             <p className="mt-6 text-lg text-muted-foreground max-w-3xl">
               {FRONT_TEETH_COMPARISON}
             </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-4">
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-4">
               <Button size="lg" asChild>
                 <Link to={SCHEDULE_CONSULTATION_PATH} onClick={() => trackCTAClick('veneers_front_teeth_book_click', 'Schedule Consultation')}>
                   Schedule Consultation
@@ -159,7 +159,7 @@ const FrontTeethVeneers = () => {
             <p className="mt-4 text-sm text-muted-foreground">Need clarity first? Call {PHONE_NUMBER_DISPLAY} for pricing and timelines.</p>
             <p className="mt-3 text-sm text-muted-foreground">
               This page covers the front 2 to 4 teeth. If you are weighing a wider plan, start with{' '}
-              <Link to="/veneers/" className="text-secondary hover:underline">
+              <Link to="/veneers/" className="inline-flex min-h-6 items-center text-secondary hover:underline">
                 dental veneers in Los Angeles
               </Link>
               .
@@ -210,7 +210,7 @@ const FrontTeethVeneers = () => {
             <div className="mt-6 p-6 rounded-lg bg-white border border-gold/20 shadow-sm">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <Shield className="h-5 w-5 text-secondary" />
+                  <Shield className="h-5 w-5 shrink-0 text-secondary" />
                   <p className="text-sm text-gray-700">
                     Includes digital design, temporaries, lab-crafted porcelain, bonding, and bite calibration. Whitening, minor gum contouring, and nightguard protection are recommended when indicated.
                   </p>
@@ -223,9 +223,9 @@ const FrontTeethVeneers = () => {
                 </Button>
               </div>
               <div className="mt-4 flex flex-wrap gap-3 text-sm">
-                <Link to="/veneers/2-front-teeth-veneers-cost-los-angeles/" className="text-secondary hover:underline">2-front-teeth cost guide</Link>
-                <Link to="/veneers/1-tooth-veneer-los-angeles/" className="text-secondary hover:underline">Single-tooth veneer page</Link>
-                <Link to="/veneers/" className="text-secondary hover:underline">Porcelain veneers overview</Link>
+                <Link to="/veneers/2-front-teeth-veneers-cost-los-angeles/" className="inline-flex min-h-6 items-center text-secondary hover:underline">2-front-teeth cost guide</Link>
+                <Link to="/veneers/1-tooth-veneer-los-angeles/" className="inline-flex min-h-6 items-center text-secondary hover:underline">Single-tooth veneer page</Link>
+                <Link to="/veneers/" className="inline-flex min-h-6 items-center text-secondary hover:underline">Porcelain veneers overview</Link>
               </div>
             </div>
           </div>
@@ -379,7 +379,7 @@ const FrontTeethVeneers = () => {
             <p className="text-white/80 text-lg max-w-3xl mx-auto">
               Book a complimentary consult to plan your exact veneer count, timeline, and total investment with Dr. Aguil.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center">
               <Button size="lg" asChild>
                 <Link to={SCHEDULE_CONSULTATION_PATH}>
                   Schedule Consultation

@@ -31,34 +31,22 @@ const TopicClusterWidget: React.FC<TopicClusterWidgetProps> = ({
       case 'service':
         return <Star className="w-4 h-4 text-gold" />;
       case 'blog':
-        return <FileText className="w-4 h-4 text-blue-500" />;
+        return <FileText className="w-4 h-4 text-gold" />;
       case 'gallery':
-        return <Camera className="w-4 h-4 text-purple-600" />;
+        return <Camera className="w-4 h-4 text-gold" />;
       case 'testimonial':
-        return <Heart className="w-4 h-4 text-red-500" />;
+        return <Heart className="w-4 h-4 text-gold" />;
       case 'consultation':
-        return <Calendar className="w-4 h-4 text-green-600" />;
+        return <Calendar className="w-4 h-4 text-gold" />;
       case 'special':
-        return <Sparkles className="w-4 h-4 text-pink-500" />;
+        return <Sparkles className="w-4 h-4 text-gold" />;
       default:
-        return <ArrowRight className="w-4 h-4 text-gray-500" />;
-    }
-  };
-
-  const getTypeColor = (type: string) => {
-    switch (type) {
-      case 'service': return 'border-gold/20 bg-gold/5';
-      case 'blog': return 'border-blue-200 bg-blue-50';
-      case 'gallery': return 'border-purple-200 bg-purple-50';
-      case 'testimonial': return 'border-red-200 bg-red-50';
-      case 'consultation': return 'border-green-200 bg-green-50';
-      case 'special': return 'border-pink-200 bg-pink-50';
-      default: return 'border-gray-200 bg-gray-50';
+        return <ArrowRight className="w-4 h-4 text-gold" />;
     }
   };
 
   return (
-    <div className={`bg-white rounded-lg shadow-lg p-6 ${className}`}>
+    <div className={`rounded-2xl border border-gold/15 bg-ivory p-5 sm:p-6 ${className}`}>
       <div className="text-center mb-6">
         <h3 className="text-xl font-semibold text-gray-900 mb-2">{title}</h3>
         <p className="text-gray-600 text-sm">{description}</p>
@@ -68,7 +56,7 @@ const TopicClusterWidget: React.FC<TopicClusterWidgetProps> = ({
       <div className="mb-6">
         <Link
           to={normalizeInternalHref(centralHub.href)}
-          className="block p-4 bg-gradient-to-r from-gold/10 to-gold/20 rounded-lg border-2 border-gold/30 hover:border-gold/50 transition-all group"
+          className="group block rounded-xl border border-gold/40 bg-white p-4 transition-all hover:border-gold hover:shadow-sm"
         >
           <div className="flex items-center gap-3">
             <div className="flex-shrink-0">
@@ -82,7 +70,7 @@ const TopicClusterWidget: React.FC<TopicClusterWidgetProps> = ({
                 {centralHub.description}
               </p>
             </div>
-            <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-gold transition-colors" />
+            <ArrowRight className="w-4 h-4 text-gold shrink-0 group-hover:text-gold transition-colors" />
           </div>
         </Link>
       </div>
@@ -94,28 +82,28 @@ const TopicClusterWidget: React.FC<TopicClusterWidgetProps> = ({
           <Link
             key={index}
             to={normalizeInternalHref(spoke.href)}
-            className={`block p-3 rounded-md border transition-all hover:shadow-sm group ${getTypeColor(spoke.type)}`}
+            className="group block rounded-xl border border-gold/15 bg-white p-4 transition-all hover:border-gold/50 hover:shadow-sm"
           >
             <div className="flex items-start gap-3">
               <div className="flex-shrink-0 mt-0.5">
                 {getTypeIcon(spoke.type)}
               </div>
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <h5 className="font-medium text-gray-900 group-hover:text-gold transition-colors text-sm">
                     {spoke.title}
                   </h5>
                   {spoke.featured && (
-                    <span className="text-xs bg-gold text-white px-2 py-1 rounded-full">
+                    <span className="rounded-full bg-gold/10 px-2 py-0.5 text-xs font-medium text-gold-dark">
                       Featured
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-gray-600 mt-1">
+                <p className="mt-1 text-sm text-gray-600">
                   {spoke.description}
                 </p>
               </div>
-              <ArrowRight className="w-3 h-3 text-gray-400 group-hover:text-gold transition-colors flex-shrink-0 mt-1" />
+              <ArrowRight className="w-3 h-3 text-gold shrink-0 transition-colors mt-1" />
             </div>
           </Link>
         ))}

@@ -267,7 +267,7 @@ const CustomVideoPlayer: React.FC<CustomVideoPlayerProps> = ({
 
         {/* Loading overlay */}
         {isLoading && (
-          <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-30 allow-gradient-transparency">
+          <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-30">
             <div className="bg-black/80 backdrop-blur-none md:backdrop-blur-sm rounded-full p-4">
               <Loader2 className="h-8 w-8 text-gold animate-spin" />
             </div>
@@ -286,16 +286,16 @@ const CustomVideoPlayer: React.FC<CustomVideoPlayerProps> = ({
           >
             {/* Top gradient for better control visibility */}
             {isSafe ? (
-              <div className="hidden lg:block absolute top-0 left-0 right-0 h-8 md:h-20 bg-gradient-to-b from-black/60 to-transparent allow-gradient-transparency pointer-events-none" />
+              <div className="hidden lg:block absolute top-0 left-0 right-0 h-8 md:h-20 bg-gradient-to-b from-black/60 to-transparent pointer-events-none" />
             ) : (
-              <div className="absolute top-0 left-0 right-0 h-8 md:h-20 bg-gradient-to-b from-black/60 to-transparent allow-gradient-transparency pointer-events-none" />
+              <div className="absolute top-0 left-0 right-0 h-8 md:h-20 bg-gradient-to-b from-black/60 to-transparent pointer-events-none" />
             )}
             
             {/* Bottom area */}
             {isSafe ? (
               <>
                 {/* Desktop gradient + controls */}
-                <div className="hidden lg:block absolute bottom-0 left-0 right-0 h-12 md:h-24 bg-gradient-to-t from-black/80 to-transparent allow-gradient-transparency">
+                <div className="hidden lg:block absolute bottom-0 left-0 right-0 h-12 md:h-24 bg-gradient-to-t from-black/80 to-transparent">
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-auto">
                     {/* Left controls */}
                     <div className="flex items-center gap-3 pointer-events-auto">
@@ -361,7 +361,7 @@ const CustomVideoPlayer: React.FC<CustomVideoPlayerProps> = ({
                 </div>
               </>
             ) : (
-              <div className="absolute bottom-0 left-0 right-0 h-12 md:h-24 bg-gradient-to-t from-black/80 to-transparent allow-gradient-transparency">
+              <div className="absolute bottom-0 left-0 right-0 h-12 md:h-24 bg-gradient-to-t from-black/80 to-transparent">
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-auto">
                   {/* Left controls */}
                   <div className="flex items-center gap-3 pointer-events-auto">

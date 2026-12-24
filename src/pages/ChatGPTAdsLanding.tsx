@@ -238,7 +238,7 @@ const ChatGPTAdsLanding = () => {
                 responsive
                 logoType="main"
                 priority
-                className="h-7 w-auto max-w-[176px] object-contain sm:h-8 sm:max-w-[205px]"
+                className="block w-[150px] object-contain sm:w-[190px]"
               />
             </Link>
             <PhoneLink
@@ -555,11 +555,11 @@ const ChatGPTAdsLanding = () => {
           <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 text-xs sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
             <p>© {new Date().getFullYear()} Exquisite Dentistry. All rights reserved.</p>
             <div className="flex flex-wrap gap-4">
-              <Link to="/privacy-policy/" className="hover:text-[#d7c49a]">Privacy Policy</Link>
-              <button type="button" className="hover:text-[#d7c49a]" onClick={openAnalyticsPreferences}>
+              <Link to="/privacy-policy/" className="inline-flex min-h-11 items-center hover:text-[#d7c49a]">Privacy Policy</Link>
+              <button type="button" className="inline-flex min-h-11 items-center hover:text-[#d7c49a]" onClick={openAnalyticsPreferences}>
                 Privacy choices
               </button>
-              <Link to="/terms-of-service/" className="hover:text-[#d7c49a]">Terms of Service</Link>
+              <Link to="/terms-of-service/" className="inline-flex min-h-11 items-center hover:text-[#d7c49a]">Terms of Service</Link>
             </div>
           </div>
           <PrismSignature />

@@ -125,7 +125,7 @@ const ClientExperience = () => {
         <section className="bg-gradient-to-b from-black to-black/90 text-white py-16 md:py-24">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
             <div className="space-y-4">
-              <span className="inline-flex items-center gap-2 text-xs tracking-[0.35em] uppercase text-gold/80">
+              <span className="inline-flex items-center gap-2 text-xs tracking-[0.35em] uppercase text-champagne">
                 Comfort First
               </span>
               <h1 className="text-4xl md:text-5xl font-semibold leading-tight">
@@ -135,8 +135,8 @@ const ClientExperience = () => {
                 Private suites, spa rituals, concierge scheduling, and immersive entertainment turn every visit into a restorative ritual tailored to you.
               </p>
             </div>
-	            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-	              <Button className="bg-gold text-black hover:bg-gold/90 px-8 w-full sm:w-auto" asChild>
+	            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 justify-center">
+	              <Button className="bg-gold hover:bg-gold/90 px-8 w-full sm:w-auto" asChild>
 	                <Link to={SCHEDULE_CONSULTATION_PATH}>Schedule Consultation</Link>
 	              </Button>
 	              <Button variant="outline" className="border-white/30 text-white hover:text-black hover:bg-white w-full sm:w-auto" asChild>
@@ -160,14 +160,12 @@ const ClientExperience = () => {
               </p>
             </div>
             <div className="relative -mx-4 px-4 sm:mx-0 sm:px-0">
-              <div className="pointer-events-none absolute inset-y-0 left-4 w-8 bg-gradient-to-r from-white to-transparent hidden sm:block" />
-              <div className="pointer-events-none absolute inset-y-0 right-4 w-8 bg-gradient-to-l from-white to-transparent hidden sm:block" />
-              <div className="overflow-x-auto snap-x snap-mandatory">
-                <div className="flex gap-4 sm:gap-6">
+              <div className="-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:snap-none sm:overflow-visible sm:px-0 sm:pb-0">
+                <div className="flex gap-4 sm:grid sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
                   {comfortHighlights.map((item) => (
                     <div
                       key={item.title}
-                      className="snap-center min-w-[260px] sm:min-w-[280px] lg:min-w-[320px] p-6 rounded-2xl border border-black/5 shadow-sm bg-white flex flex-col gap-4"
+                      className="w-[260px] shrink-0 snap-start sm:w-auto sm:shrink p-6 rounded-2xl border border-black/5 shadow-sm bg-white flex flex-col gap-4"
                     >
                       <div className="w-12 h-12 rounded-full bg-gold/10 text-gold flex items-center justify-center flex-shrink-0">
                         {item.icon}
@@ -185,7 +183,7 @@ const ClientExperience = () => {
         </section>
 
         {/* Journey */}
-        <section className="py-16 md:py-24 bg-gray-50">
+        <section className="py-16 md:py-24 bg-ivory">
           <div className="section-container space-y-12">
             <div className="max-w-3xl mx-auto text-center">
               <span className="inline-block text-sm text-gold font-medium mb-3">Your Visit</span>
@@ -193,23 +191,22 @@ const ClientExperience = () => {
               <p className="paragraph">Every stage is choreographed with transparency, calm, and concierge-level service.</p>
             </div>
             <div className="relative max-w-5xl mx-auto">
-              <div className="hidden lg:block absolute inset-y-0 left-1/2 transform -translate-x-1/2 w-px bg-gradient-to-b from-transparent via-gold/40 to-transparent" />
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {experienceJourney.map((step, index) => (
                   <div key={step.title} className="relative bg-white rounded-2xl p-6 border border-black/5 shadow-sm w-full max-w-md mx-auto">
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 rounded-full bg-gold text-black flex items-center justify-center font-semibold">
+                      <div className="w-10 h-10 rounded-full shrink-0 bg-gold text-white flex items-center justify-center font-semibold">
                         {index + 1}
                       </div>
                       <div>
-                        <p className="text-xs uppercase tracking-[0.35em] text-black-light/60">Stage {index + 1}</p>
+                        <p className="text-xs uppercase tracking-[0.35em] text-black-light/80">Stage {index + 1}</p>
                         <h3 className="text-xl font-semibold">{step.title}</h3>
                       </div>
                     </div>
                     <p className="text-sm text-gold font-medium mb-3">{step.summary}</p>
                     <p className="text-sm text-black-light/80 mb-4">{step.details}</p>
                     <div className="rounded-lg bg-gray-50 p-4 border border-gray-100">
-                      <div className="text-xs uppercase tracking-[0.35em] text-black-light/60 mb-1">Concierge Tip</div>
+                      <div className="text-xs uppercase tracking-[0.35em] text-black-light/80 mb-1">Concierge Tip</div>
                       <p className="text-sm text-black-light/80">{step.tip}</p>
                     </div>
                   </div>
@@ -261,9 +258,9 @@ const ClientExperience = () => {
                   ))}
                 </div>
               </div>
-              <div className="space-y-5">
+              <div className="space-y-5 lg:sticky lg:top-28 lg:self-start">
                 <h3 className="text-xl font-semibold text-black">Patient experiences</h3>
-                <FeaturedReviewWall reviews={featuredReviews.filter((review) => ['Ziggy Valdez', 'Deena Bowman', 'Jody Kieler'].includes(review.name))} />
+                <FeaturedReviewWall stacked reviews={featuredReviews.filter((review) => ['Ziggy Valdez', 'Deena Bowman', 'Jody Kieler'].includes(review.name))} />
               </div>
             </div>
           </div>
@@ -274,7 +271,7 @@ const ClientExperience = () => {
           <div className="section-container space-y-12">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
-                <span className="inline-block text-sm text-gold font-medium mb-2">Comfort Menu</span>
+                <span className="inline-block text-sm text-champagne font-medium mb-2">Comfort Menu</span>
                 <h2 className="text-3xl md:text-4xl font-semibold">Customize Every Sensory Detail</h2>
               </div>
               <p className="text-white/80 max-w-xl">
@@ -282,12 +279,10 @@ const ClientExperience = () => {
               </p>
             </div>
             <div className="relative">
-              <div className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-black/80 via-black/30 to-transparent hidden md:block" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-black/80 via-black/30 to-transparent hidden md:block" />
-              <div className="overflow-x-auto -mx-4 px-4 snap-x snap-mandatory">
+              <div className="-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:overflow-visible sm:px-0 sm:pb-0">
                 <div className="flex gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3">
                   {comfortMenu.map((item) => (
-                    <div key={item.title} className="min-w-[260px] rounded-2xl border border-white/15 bg-white/5 p-5 snap-center min-h-[160px]">
+                    <div key={item.title} className="w-[260px] shrink-0 snap-start rounded-2xl border border-white/15 bg-white/5 p-5 sm:w-auto sm:shrink min-h-[160px]">
                       <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
                       <p className="text-sm text-white/80">{item.description}</p>
                     </div>
@@ -311,13 +306,13 @@ const ClientExperience = () => {
                 <ul className="space-y-3">
                   {safetyAssurances.map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <ShieldCheck className="text-gold mt-1" size={18} />
+                      <ShieldCheck className="mt-1 shrink-0 text-gold" size={18} />
                       <span className="text-sm text-black-light/80">{item}</span>
                     </li>
                   ))}
                 </ul>
-                <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-	                  <Button className="bg-black text-white hover:bg-black/90 w-full sm:w-auto" asChild>
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 w-full sm:w-auto">
+	                  <Button className="w-full sm:w-auto" asChild>
 	                    <Link to={SCHEDULE_CONSULTATION_PATH}>Schedule Consultation</Link>
 	                  </Button>
 	                  <Button variant="outline" className="border-black/30 text-black hover:bg-black hover:text-white w-full sm:w-auto" asChild>
@@ -330,7 +325,7 @@ const ClientExperience = () => {
               <div className="rounded-3xl border border-black/5 bg-gray-50 p-6 space-y-6">
                 <div className="flex items-center gap-3">
                   <HeartPulse className="text-gold" size={24} />
-                  <p className="text-sm uppercase tracking-[0.35em] text-gold/80">Calm Checklist</p>
+                  <p className="text-sm uppercase tracking-[0.35em] text-gold">Calm Checklist</p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-black-light/80">
                   <div className="rounded-2xl border border-black/5 p-4 bg-white min-h-[140px]">

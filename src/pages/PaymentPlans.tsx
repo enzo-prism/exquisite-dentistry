@@ -110,7 +110,7 @@ const PaymentPlans = () => {
                     Cherry, and approval is handled by Cherry.
                   </p>
 
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <Button asChild>
                       <a href="#payment-plan-options">See How Cherry Works</a>
                     </Button>
@@ -169,7 +169,7 @@ const PaymentPlans = () => {
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col">
                   <Button asChild>
                     <Link to={CONTACT_PATH}>Check Your Plan</Link>
                   </Button>
@@ -252,7 +252,7 @@ const PaymentPlans = () => {
                   >
                     <div
                       aria-hidden="true"
-                      className="flex h-11 w-11 items-center justify-center rounded-full bg-gold text-base font-bold text-black"
+                      className="flex h-11 w-11 items-center justify-center rounded-full bg-gold text-base font-bold text-white"
                     >
                       {index + 1}
                     </div>
@@ -356,7 +356,7 @@ const PaymentPlans = () => {
                 completely fine too. A consultation is the place to talk them through.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Button asChild>
                   <Link to={SCHEDULE_CONSULTATION_PATH}>Schedule Consultation</Link>
                 </Button>

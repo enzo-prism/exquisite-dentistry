@@ -64,7 +64,7 @@ const Locations = () => {
                 .
               </p>
 
-              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+              <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
                 <Button asChild className="w-full sm:w-auto">
                   <Link to="/schedule-consultation/">Schedule Consultation</Link>
                 </Button>

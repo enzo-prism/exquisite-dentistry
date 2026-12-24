@@ -94,7 +94,7 @@ const MobileActionBar: React.FC = () => {
         aria-label="Quick contact"
         className="relative border-t border-white/10 bg-[rgba(12,11,9,0.92)] px-3 pb-[calc(env(safe-area-inset-bottom,0px)+10px)] pt-2.5 shadow-[0_-18px_40px_-20px_rgba(0,0,0,0.7)] backdrop-blur-xl"
       >
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-champagne/60 to-transparent allow-gradient-transparency" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-champagne/60 to-transparent" aria-hidden="true" />
         <div className="mx-auto flex max-w-lg items-stretch gap-2">
           <PhoneLink
             phoneNumber={PHONE_NUMBER_DISPLAY}

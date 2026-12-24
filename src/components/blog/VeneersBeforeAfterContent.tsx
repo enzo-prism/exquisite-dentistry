@@ -208,7 +208,7 @@ const VeneersBeforeAfterContent = () => {
             The gallery shows what is possible. A one-on-one consultation with Dr. Alexie Aguil delivers your custom
             veneer count, quote, and smile preview, without guesswork or pressure.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center">
             <Button size="lg" asChild>
               <Link to={SCHEDULE_CONSULTATION_PATH}>Schedule Consultation</Link>
             </Button>

@@ -40,6 +40,13 @@ export default {
 					DEFAULT: 'hsl(var(--secondary))',
 					foreground: 'hsl(var(--secondary-foreground))'
 				},
+				// Light neutrals carry a trace of the brand warmth so gray panels
+				// don't read as blue beside the ivory sections.
+				gray: {
+					50: '#faf9f7',
+					100: '#f4f2ef',
+					200: '#e8e5e0',
+				},
 				champagne: 'hsl(39 48% 72%)',
 				ivory: 'hsl(var(--ivory))',
 				ink: 'hsl(var(--ink))',

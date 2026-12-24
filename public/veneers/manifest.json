@@ -3864,8 +3864,8 @@
   "integrationFiles": [
     {
       "path": "/veneers/shell.css",
-      "sha256": "3e17a77e1beb9d362c0c69948d3ee28ce0088cdd086e4847aaf9cf32c9c133ea",
-      "bytes": 11880
+      "sha256": "5c52d2ca5b9601c290822e4244ab2694aa0ff9d510c94f4168ab5c281728be71",
+      "bytes": 13815
     },
     {
       "path": "/veneers/shell.js",

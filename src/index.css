@@ -46,14 +46,14 @@
   --primary-foreground: 0 0% 100%;
   --secondary: 38 24% 37%;
   --secondary-foreground: 0 0% 100%;
-  --muted: 215 10% 85%;
+  --muted: 38 16% 86%; /* warm neutral, matches ivory and gold */
   --muted-foreground: 30 5% 38%;
-  --accent: 215 10% 85%;
-  --accent-foreground: 0 0% 100%; /* Fixed to white for proper contrast */
+  --accent: 38 16% 86%;
+  --accent-foreground: 30 8% 12%; /* dark ink: white was unreadable on the pale accent (menu highlight, ghost hover) */
   --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 100%;
-  --border: 215 10% 85%;
-  --input: 215 10% 85%;
+  --border: 38 14% 85%;
+  --input: 38 14% 85%;
   --ring: 38 23% 40%;
   --radius: 0.5rem;
 }
@@ -206,6 +206,9 @@ body {
   .cta-glow {
     position: relative;
     overflow: hidden;
+    /* `clip` keeps the sheen inside without making the button a scroll
+       container, so flex rows can't squeeze it narrower than its label. */
+    overflow: clip;
     isolation: isolate;
   }
 
@@ -344,14 +347,10 @@ body {
     overscroll-behavior: contain;
   }
 
-  /* Prevent purple backgrounds on mobile loading states */
-  body, #root, .min-h-screen, [data-loading] {
-    background-color: hsl(var(--background)) !important;
-  }
-
-  /* Limit this fix to gradient containers only so animation utility classes
-     like slide-in-from-right do not get caught and force white backgrounds. */
-  div[class*="bg-gradient"]:not(.allow-gradient-transparency) {
+  /* Keep the page canvas white while content loads. Never extend this to
+     .min-h-screen or gradient elements: that painted opaque white over blog
+     card photos, dark heroes and ivory pages on phones. */
+  body, #root, [data-loading] {
     background-color: hsl(var(--background)) !important;
   }
 
@@ -905,10 +904,10 @@ a[class*="border-gold"]:not([class*="bg-"]):hover,
 
 /* LINK BUTTONS - Dark gold text (~4.7:1 on white, passes WCAG AA) */
 .button-variant-link,
-button[class*="text-primary"],
-button[class*="text-gold"],
-[data-radix-slot][class*="text-primary"],
-[data-radix-slot][class*="text-gold"] {
+button[class~="text-primary"],
+button[class~="text-gold"],
+[data-radix-slot][class~="text-primary"],
+[data-radix-slot][class~="text-gold"] {
   color: hsl(38 21% 42%) !important;
   background-color: transparent !important;
 }

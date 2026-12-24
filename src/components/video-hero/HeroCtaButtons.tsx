@@ -39,7 +39,7 @@ const HeroCtaButtons: React.FC<CtaButtonsProps> = ({
   const containerClass = isMobile ? "flex w-full flex-col gap-3 sm:w-auto sm:flex-row" : "flex flex-wrap items-center gap-3";
   const primaryButtonClass = isMobile ? "w-full min-w-0 sm:w-auto" : "";
   const mobileButtonClass = isMobile
-    ? "h-auto min-h-12 min-w-0 w-full whitespace-normal [overflow-wrap:anywhere] px-4 py-3 text-center text-[15px] font-semibold"
+    ? "h-auto min-h-12 min-w-0 w-full whitespace-normal [overflow-wrap:anywhere] px-3 py-3 min-[360px]:px-4 text-center text-[15px] font-semibold"
     : "h-12 px-7 text-[15px] font-semibold tracking-[0.01em]";
 
   const trackHeroCta = (source: string, ctaText: string, destination?: string) => {
@@ -100,7 +100,7 @@ const HeroCtaButtons: React.FC<CtaButtonsProps> = ({
             {primaryCta.text}
             <ArrowRight
               size={16}
-              className="ml-2 transition-transform duration-300 ease-out motion-reduce:transform-none group-hover:translate-x-1.5"
+              className="ml-0 min-[360px]:ml-2 transition-transform duration-300 ease-out motion-reduce:transform-none group-hover:translate-x-1.5"
             />
           </Button>
         </div>
@@ -120,7 +120,7 @@ const HeroCtaButtons: React.FC<CtaButtonsProps> = ({
               {primaryCta.text}
               <ArrowRight
                 size={16}
-                className="ml-2 transition-transform duration-300 ease-out motion-reduce:transform-none group-hover:translate-x-1.5"
+                className="ml-0 min-[360px]:ml-2 transition-transform duration-300 ease-out motion-reduce:transform-none group-hover:translate-x-1.5"
               />
             </a>
           </Button>
@@ -147,7 +147,7 @@ const HeroCtaButtons: React.FC<CtaButtonsProps> = ({
               {primaryCta.text}
               <ArrowRight
                 size={16}
-                className="ml-2 transition-transform duration-300 ease-out motion-reduce:transform-none group-hover:translate-x-1.5"
+                className="ml-0 min-[360px]:ml-2 transition-transform duration-300 ease-out motion-reduce:transform-none group-hover:translate-x-1.5"
               />
             </a>
           </Button>
@@ -171,7 +171,7 @@ const HeroCtaButtons: React.FC<CtaButtonsProps> = ({
             {primaryCta.text}
             <ArrowRight
               size={16}
-              className="ml-2 transition-transform duration-300 ease-out motion-reduce:transform-none group-hover:translate-x-1.5"
+              className="ml-0 min-[360px]:ml-2 transition-transform duration-300 ease-out motion-reduce:transform-none group-hover:translate-x-1.5"
             />
           </Link>
         </Button>
@@ -206,7 +206,7 @@ const HeroCtaButtons: React.FC<CtaButtonsProps> = ({
                 {secondaryCta.text}
                 <ArrowRight
                   size={16}
-                  className="ml-2 transition-transform duration-300 ease-out motion-reduce:transform-none group-hover:translate-x-1.5"
+                  className="ml-0 min-[360px]:ml-2 transition-transform duration-300 ease-out motion-reduce:transform-none group-hover:translate-x-1.5"
                 />
               </Button>
             </div>
@@ -230,7 +230,7 @@ const HeroCtaButtons: React.FC<CtaButtonsProps> = ({
                   {secondaryCta.text}
                   <ArrowRight
                     size={16}
-                    className="ml-2 transition-transform duration-300 ease-out motion-reduce:transform-none group-hover:translate-x-1.5"
+                    className="ml-0 min-[360px]:ml-2 transition-transform duration-300 ease-out motion-reduce:transform-none group-hover:translate-x-1.5"
                   />
                 </a>
               </Button>
@@ -256,7 +256,7 @@ const HeroCtaButtons: React.FC<CtaButtonsProps> = ({
                   {secondaryCta.text}
                   <ArrowRight
                     size={16}
-                    className="ml-2 transition-transform duration-300 ease-out motion-reduce:transform-none group-hover:translate-x-1.5"
+                    className="ml-0 min-[360px]:ml-2 transition-transform duration-300 ease-out motion-reduce:transform-none group-hover:translate-x-1.5"
                   />
                 </a>
               </Button>
@@ -279,7 +279,7 @@ const HeroCtaButtons: React.FC<CtaButtonsProps> = ({
                 {secondaryCta.text}
                 <ArrowRight
                   size={16}
-                  className="ml-2 transition-transform duration-300 ease-out motion-reduce:transform-none group-hover:translate-x-1.5"
+                  className="ml-0 min-[360px]:ml-2 transition-transform duration-300 ease-out motion-reduce:transform-none group-hover:translate-x-1.5"
                 />
               </Link>
             </Button>

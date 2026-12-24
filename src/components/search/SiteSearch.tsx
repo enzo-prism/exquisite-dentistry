@@ -547,7 +547,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ open, onOpenChange, restoreFocu
               key={action.id}
               value={action.id}
               onSelect={() => openSearchAction(action)}
-              className="flex items-center gap-3 rounded-md px-3 py-3 text-white data-[selected=true]:bg-gold/15"
+              className="flex items-center gap-3 rounded-md px-3 py-3 text-white data-[selected=true]:bg-gold/25 data-[selected=true]:text-white"
             >
               <action.icon className="h-4 w-4 text-gold" aria-hidden="true" />
               <div className="min-w-0">
@@ -603,7 +603,7 @@ const SearchResultRow: React.FC<{ item: SearchIndexItem; onSelect: (item: Search
     <CommandItem
       value={item.id}
       onSelect={() => onSelect(item)}
-      className="flex items-start gap-3 rounded-md px-3 py-3 text-white data-[selected=true]:bg-gold/15"
+      className="flex items-start gap-3 rounded-md px-3 py-3 text-white data-[selected=true]:bg-gold/25 data-[selected=true]:text-white"
     >
       <Icon className="mt-0.5 h-4 w-4 flex-shrink-0 text-gold" aria-hidden="true" />
       <div className="min-w-0">

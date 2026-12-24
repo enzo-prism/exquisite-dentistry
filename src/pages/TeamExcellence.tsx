@@ -48,7 +48,7 @@ const TeamExcellence: React.FC = () => {
       <header className="bg-black py-20 text-white md:py-28">
         <div className="section-container grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.32em] text-gold">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.32em] text-champagne">
               Team Excellence
             </p>
             <h1 className="text-4xl font-semibold leading-tight md:text-6xl">
@@ -57,8 +57,8 @@ const TeamExcellence: React.FC = () => {
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/80">
               Dr. Alexie Aguil and the Exquisite Dentistry team pair careful treatment planning with a calm setting, clear explanations, and thoughtful follow-through.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button className="bg-gold text-black hover:bg-gold/90" asChild>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button className="bg-gold hover:bg-gold/90" asChild>
                 <Link to={SCHEDULE_CONSULTATION_PATH}>Schedule Consultation</Link>
               </Button>
               <Button variant="outline" className="border-white/40 text-white hover:bg-white hover:text-black" asChild>
@@ -66,12 +66,13 @@ const TeamExcellence: React.FC = () => {
               </Button>
             </div>
           </div>
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl">
             <ImageComponent
               src={drAguilImages.patientConsultation.src}
               alt={drAguilImages.patientConsultation.alt}
-              className="aspect-[4/3] h-full w-full object-cover"
-              responsive
+              fill
+              priority
+              objectFit="cover"
             />
           </div>
         </div>
@@ -79,12 +80,13 @@ const TeamExcellence: React.FC = () => {
 
       <section className="py-16 md:py-24">
         <div className="section-container grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-          <div className="overflow-hidden rounded-2xl bg-gray-100">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-gray-100">
             <ImageComponent
               src={drAguilImages.clinicalPortrait.src}
               alt={drAguilImages.clinicalPortrait.alt}
-              className="aspect-[3/4] h-full w-full object-cover"
-              responsive
+              fill
+              objectFit="cover"
+              objectPosition="center top"
             />
           </div>
           <div>

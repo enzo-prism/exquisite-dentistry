@@ -174,7 +174,7 @@
   .veneers-shell-header-inner { min-height: 79px; padding: 5px 25px; justify-content: space-between; gap: 20px; }
   .veneers-shell-brand { flex: 0 1 205px; }
   .veneers-shell-logo { width: 205px; max-width: 100%; }
-  .veneers-shell-context { font-size: 10px; line-height: 1.4; margin-top: 3px; }
+  .veneers-shell-context { font-size: 11px; line-height: 1.4; margin-top: 3px; }
   .veneers-shell-desktop-nav,
   .veneers-shell-header-actions { display: none; }
   .veneers-shell-menu { display: block; }
@@ -330,4 +330,34 @@
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
   }
+}
+
+/* Readability repairs for the retained page content. The archived theme files
+   stay byte-for-byte unchanged; these rules only correct text that was too
+   pale to read, links too small to tap, and copy touching the phone edge. */
+.blog-entry .blog-entry-title a,
+.blog-entry .blog-entry-readmore a,
+.page-header .site-breadcrumbs a,
+.sidebar-container .wp-block-latest-posts__post-title,
+.home-section .elementor-widget-text-editor p a[href*="/veneers/cost-"] { color: #7b6342; }
+.blog-entry .blog-entry-title a:hover,
+.blog-entry .blog-entry-readmore a:hover,
+.page-header .site-breadcrumbs a:hover,
+.sidebar-container .wp-block-latest-posts__post-title:hover { color: #282622; }
+.home-section .elementor-widget-text-editor p a[href*="/veneers/cost-"] { text-decoration: underline; text-underline-offset: 3px; }
+.page-header .site-breadcrumbs .breadcrumb-sep { color: #6f6f6f; }
+.blog-entry .meta li,
+.blog-entry .meta li i,
+.blog-entry .meta .owp-sep { color: #5c5c5c; }
+.sidebar-container .wp-block-search__button { background-color: #7b6342; border-color: #7b6342; color: #fff; }
+.elementor .cta-button .elementor-button { background-color: #7b6342; border-color: #7b6342; }
+.elementor .cta-button .elementor-button:hover,
+.elementor .cta-button .elementor-button:focus { background-color: #282622; border-color: #282622; color: #fff; }
+.elementor .elementor-post__read-more { display: inline-flex; align-items: center; min-height: 28px; color: #b39a75 !important; }
+.elementor .elementor-form .elementor-field-group > label,
+.elementor .elementor-form .elementor-field-subgroup label { color: #b39a75 !important; }
+.elementor .elementor-form .elementor-button:not(:hover) { color: #b39a75 !important; }
+.elementor .elementor-post-navigation__link a { min-height: 44px; align-items: center; }
+@media (max-width: 1024px) {
+  .elementor-11 .elementor-element-af0bb93 > .e-con-inner { padding-left: 20px; padding-right: 20px; }
 }

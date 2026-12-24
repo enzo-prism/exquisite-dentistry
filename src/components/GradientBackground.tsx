@@ -19,7 +19,7 @@ const GradientBackground: React.FC<GradientBackgroundProps> = ({
   
   // Check for reduced motion preference
   const prefersReducedMotion = typeof window !== 'undefined' && 
-    window.matchMedia('(prefers-reduced-motion: reduce').matches;
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const getGradientClasses = () => {
     const baseClasses = 'absolute inset-0 w-full h-full';

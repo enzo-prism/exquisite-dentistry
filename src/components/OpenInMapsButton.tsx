@@ -28,7 +28,7 @@ const OpenInMapsButton: React.FC<OpenInMapsButtonProps> = ({
   className,
   size = 'sm',
 }) => (
-  <Button asChild variant="outline" size={size} className={cn('button-static', className)}>
+  <Button asChild variant="outline" size={size} className={cn('button-static max-w-full max-[359px]:px-2', className)}>
     <a
       href={GOOGLE_MAPS_SHORT_URL}
       target="_blank"

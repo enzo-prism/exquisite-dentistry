@@ -110,7 +110,9 @@ public/lovable-uploads/  # Referenced image ORIGINALS only (not a dumping ground
 - **Colors**: Custom gold theme with black variants
 - **Animations**: use `<Reveal>` / `<SectionHeading>` (see "Motion & conversion system"); the legacy `fade-in`/`gpu-slide-in`/`section-animate` classes still exist for old pages but don't add new uses
 - **Tokens**: `text-ink` (headings), `bg-ivory` (warm section background), `text-champagne` (gold accent on dark backgrounds), `text-gold`/`text-gold-dark` on light. Accent words in headings use the gold display serif (`<em>` inside `SectionHeading`, or `accent-serif`). Cards: `rounded-2xl border border-gold/15` + soft long shadow
-- **Mobile gradient gotcha**: below 768px a legacy rule forces `div[class*="bg-gradient"]` to a white background. Give decorative gradient divs `allow-gradient-transparency`, or use `bg-[linear-gradient(...)]` / a non-div element
+- **Gradients on phones**: the legacy phone rule that repainted every `div[class*="bg-gradient"]` and `.min-h-screen` white is gone (2026-12). It had turned dark heroes white-on-white and washed out blog card photos. Never reintroduce a class-substring override; `mobile-design.spec.ts` guards it
+- **Neutrals are warm**: Tailwind `gray-50/100/200` and the `--muted`/`--accent`/`--border`/`--input` tokens are warm grays that sit with `bg-ivory`. Don't add blue, purple or green utility colors to page sections
+- **Buttons**: `.cta-glow` uses `overflow: clip` so a flex button can't shrink below its label; rows of two or more buttons need `sm:flex-wrap`
 
 ### CTA & Button System
 - Use `Button` component (or `ConversionButton`) for CTAs—includes lift/scale transition and `.cta-glow` sheen

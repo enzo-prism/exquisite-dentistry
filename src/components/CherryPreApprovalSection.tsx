@@ -324,13 +324,14 @@ const CherryPreApprovalSection: React.FC<CherryPreApprovalSectionProps> = ({
           <div className="relative border-t border-border/70 bg-white/60 px-8 py-4 text-xs leading-5 text-muted-foreground md:px-10">
             {CHERRY_CREDIT_REPORTING_DISCLOSURE} {CHERRY_TERMS_REASSURANCE} Prefer to talk it
             through? Call{' '}
-            <PhoneLink
+            <span className="whitespace-nowrap">
+              <PhoneLink
               phoneNumber={PHONE_NUMBER_DISPLAY}
               className="font-semibold text-gold-dark underline underline-offset-4 hover:no-underline"
             >
               {PHONE_NUMBER_DISPLAY}
-            </PhoneLink>
-            .
+            </PhoneLink>.
+            </span>
           </div>
         </div>
       </div>

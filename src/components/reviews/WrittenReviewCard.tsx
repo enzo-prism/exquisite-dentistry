@@ -19,16 +19,16 @@ const WrittenReviewCard: React.FC<WrittenReviewCardProps> = ({ review, className
       className
     )}
   >
-    <div className="flex items-center justify-between gap-3">
-      <div>
+    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+      <div className="min-w-0">
         <p className="text-base font-semibold text-black">{review.name}</p>
-        <p className="text-xs uppercase tracking-[0.2em] text-gold/80">
+        <p className="text-xs uppercase tracking-[0.2em] text-gold">
           {review.source ? `${review.source} review` : 'Patient review'}
           {review.publishedDate ? ` · ${review.publishedDate}` : ''}
         </p>
       </div>
       <div
-        className="flex items-center gap-1 text-gold"
+        className="flex shrink-0 items-center gap-1 text-gold"
         role="img"
         aria-label={`${review.rating} star review`}
       >

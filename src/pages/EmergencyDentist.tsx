@@ -101,7 +101,7 @@ const EmergencyDentist = () => {
         height="medium"
       />
 
-      <section className="-mt-8 sm:-mt-14 relative z-20">
+      <section className="-mt-4 sm:-mt-6 relative z-20">
         <div className="container mx-auto px-4">
           <div className="bg-white border border-border/60 shadow-xl rounded-2xl p-6 sm:p-8 grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
 	            <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
@@ -133,8 +133,8 @@ const EmergencyDentist = () => {
                 Rapid Relief for Los Angeles Smiles
               </h2>
               <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-                Dental emergencies can strike at the worst times: a board presentation, a flight out of LAX, or a weekend getaway in Malibu.
-                {PRACTICE_FACTS.emergencyAvailability}
+                Dental emergencies can strike at the worst times: a board presentation, a flight out of LAX, or a weekend getaway in Malibu.{' '}
+                {PRACTICE_FACTS.emergencyAvailability}{' '}
                 From severe toothaches to cracked veneers, our team resolves pain, restores appearance, and coordinates follow-up so you can get back to what matters.
               </p>
               <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
@@ -239,14 +239,14 @@ const EmergencyDentist = () => {
 
         <section className="py-16 bg-background">
           <div className="container mx-auto px-4">
-            <div className="grid lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
+            <div className="grid items-start lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
               <Card className="bg-gradient-to-br from-white to-secondary/10 border border-border/60 shadow-lg">
                 <CardHeader>
                   <CardTitle className="text-2xl text-foreground">Emergency Visit Details</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
                   <p>
-                    {getTreatmentCostAnswer('emergencyExam')}
+                    {getTreatmentCostAnswer('emergencyExam')}{' '}
                     Pain management, medication, or temporary restorations are provided immediately, with transparent pricing for definitive treatment before any procedure.
                   </p>
                   <p>
@@ -264,29 +264,29 @@ const EmergencyDentist = () => {
                   <h3 className="text-2xl font-semibold text-foreground mb-4">Emergency Readiness Checklist</h3>
                   <ul className="space-y-3 text-muted-foreground leading-relaxed">
 	                    <li className="flex items-start gap-3">
-	                      <Compass className="w-5 h-5 text-secondary mt-1" />
+	                      <Compass className="mt-1 h-5 w-5 shrink-0 text-secondary" />
 	                      <span>
 	                        Store our number{' '}
-	                        <a className="text-secondary underline-offset-4 hover:underline" href={`tel:${PHONE_NUMBER_E164}`}>
+	                        <a className="text-secondary underline-offset-4 hover:underline inline-block py-0.5" href={`tel:${PHONE_NUMBER_E164}`}>
 	                          {PHONE_NUMBER_DISPLAY}
 	                        </a>{' '}
 	                        in your phone under “Emergency Dentist LA.”
 	                      </span>
 	                    </li>
                     <li className="flex items-start gap-3">
-                      <Compass className="w-5 h-5 text-secondary mt-1" />
+                      <Compass className="mt-1 h-5 w-5 shrink-0 text-secondary" />
                       <span>Keep a small dental travel kit with floss, pain relievers, and a clean container in your bag or car.</span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <Compass className="w-5 h-5 text-secondary mt-1" />
+                      <Compass className="mt-1 h-5 w-5 shrink-0 text-secondary" />
                       <span>Wear custom athletic mouthguards during workouts, cycling, or filming action scenes to prevent trauma.</span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <Compass className="w-5 h-5 text-secondary mt-1" />
+                      <Compass className="mt-1 h-5 w-5 shrink-0 text-secondary" />
                       <span>Schedule regular checkups. Most emergencies stem from untreated decay or cracked restorations.</span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <Compass className="w-5 h-5 text-secondary mt-1" />
+                      <Compass className="mt-1 h-5 w-5 shrink-0 text-secondary" />
                       <span>Communicate jaw pain or bite changes early; proactive care prevents late-night flare-ups.</span>
                     </li>
                   </ul>
