@@ -51,7 +51,7 @@ class BlogErrorBoundary extends Component<Props, State> {
               <p className="text-gray-600">
                 We encountered an error while loading this blog post. Please try again.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 justify-center">
                 <Button onClick={this.handleRetry} className="flex items-center gap-2">
                   <RefreshCw className="w-4 h-4" />
                   Try Again

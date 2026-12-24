@@ -73,14 +73,14 @@ const renderAction = (
 
   if (href.startsWith('/')) {
     return (
-      <Button asChild size="lg" variant={variant}>
+      <Button asChild size="lg" variant={variant} className="h-auto min-h-11 whitespace-normal py-2.5 text-center">
         <Link to={normalizedHref} onClick={handleClick}>{label}</Link>
       </Button>
     );
   }
 
   return (
-    <Button asChild size="lg" variant={variant}>
+    <Button asChild size="lg" variant={variant} className="h-auto min-h-11 whitespace-normal py-2.5 text-center">
       <a
         href={href}
         target={href.startsWith('http') ? '_blank' : undefined}
@@ -174,8 +174,8 @@ const FinancingOptionsSection: React.FC<FinancingOptionsSectionProps> = ({
             <div className="absolute bottom-[-14rem] right-[-10rem] h-[24rem] w-[24rem] bg-[radial-gradient(closest-side,hsl(var(--primary)/0.10),transparent)]" />
           </div>
 
-          <div className="relative grid gap-8 p-8 md:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start">
-            <div className="max-w-3xl">
+          <div className="relative grid grid-cols-[minmax(0,1fr)] gap-8 p-5 min-[400px]:p-8 md:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start">
+            <div className="min-w-0 max-w-3xl">
               <p className="eyebrow">
                 {eyebrow}
               </p>

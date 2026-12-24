@@ -212,7 +212,7 @@ const CosmeticDentistry = () => {
 
         <section className="py-16 bg-background">
           <div className="container mx-auto px-4">
-            <div className="grid lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
+            <div className="grid items-start lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
               <Card className="bg-gradient-to-br from-white to-secondary/10 border border-border/60 shadow-lg">
                 <CardHeader>
                   <CardTitle className="text-2xl text-foreground">Investment Transparency</CardTitle>

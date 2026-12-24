@@ -38,7 +38,7 @@ const ScrollProgress: React.FC = () => {
     <div
       ref={barRef}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[60] h-0.5 w-full origin-left bg-gradient-to-r from-gold via-champagne to-gold opacity-0 transition-opacity duration-300 allow-gradient-transparency"
+      className="pointer-events-none fixed left-0 top-0 z-[60] h-0.5 w-full origin-left bg-gradient-to-r from-gold via-champagne to-gold opacity-0 transition-opacity duration-300"
       style={{ transform: 'scaleX(0)' }}
     />
   );

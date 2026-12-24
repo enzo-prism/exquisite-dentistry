@@ -87,7 +87,7 @@ const IteroScanner = () => {
         path="/itero-scanner"
       />
       <div className="bg-background">
-        <section className="overflow-clip bg-gradient-to-br from-black via-slate-900 to-slate-950 text-white py-20">
+        <section className="overflow-clip bg-gradient-to-br from-black via-neutral-900 to-neutral-950 text-white py-20">
           <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.28em] text-gold">
@@ -109,7 +109,7 @@ const IteroScanner = () => {
               </div>
             </div>
             <div className="relative">
-              <div className="allow-gradient-transparency absolute -inset-8 rounded-[48px] bg-[radial-gradient(closest-side,hsl(var(--gold)/0.3),transparent)] opacity-70" />
+              <div className="absolute -inset-8 rounded-[48px] bg-[radial-gradient(closest-side,hsl(var(--gold)/0.3),transparent)] opacity-70" />
               <div className="relative rounded-[28px] border border-gold/30 bg-black/40 p-4 backdrop-blur">
                 <OptimizedImage
                   src={heroImage}
@@ -134,16 +134,16 @@ const IteroScanner = () => {
           </div>
         </section>
 
-        <section className="py-20 bg-slate-50">
+        <section className="py-20 bg-gray-50">
           <div className="max-w-6xl mx-auto px-4">
             <div className="grid md:grid-cols-3 gap-8">
               {visitImprovements.map((item) => (
-                <div key={item.title} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div key={item.title} className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
                   <div className="w-12 h-12 rounded-full bg-gold/10 text-gold flex items-center justify-center mb-4">
                     <Sparkles className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-semibold text-slate-900">{item.title}</h3>
-                  <p className="mt-3 text-slate-600 leading-relaxed">{item.description}</p>
+                  <h3 className="text-xl font-semibold text-ink">{item.title}</h3>
+                  <p className="mt-3 text-gray-600 leading-relaxed">{item.description}</p>
                 </div>
               ))}
             </div>
@@ -165,7 +165,7 @@ const IteroScanner = () => {
                 That means seating appointments are shorter, adjustments are minimal, and your smile design remains perfectly on track.
               </p>
             </div>
-            <div className="bg-slate-900 text-white rounded-3xl p-8 space-y-6">
+            <div className="bg-ink text-white rounded-3xl p-8 space-y-6">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center">
                   <Cpu className="w-6 h-6" />
@@ -197,7 +197,7 @@ const IteroScanner = () => {
           </div>
         </section>
 
-        <section className="py-20 bg-slate-50">
+        <section className="py-20 bg-gray-50">
           <div className="max-w-4xl mx-auto px-4">
             <h2 className="text-3xl font-bold text-center text-gray-900 mb-10">Patient Benefits</h2>
             <ul className="space-y-4 max-w-3xl mx-auto">

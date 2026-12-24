@@ -45,11 +45,11 @@ const ConsultationCtaBand: React.FC<ConsultationCtaBandProps> = ({
   return (
     <section id={id} aria-labelledby={headingId} className={cn('bg-ivory py-16 md:py-24', className)}>
       <div className="section-container">
-        <div className="mx-auto grid max-w-5xl gap-10 rounded-2xl border border-gold/15 bg-white p-7 shadow-[0_24px_60px_-40px_rgba(23,18,10,0.35)] sm:p-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:items-center md:gap-12 md:p-12">
+        <div className="mx-auto grid max-w-5xl gap-10 rounded-2xl border border-gold/15 bg-white p-7 shadow-[0_24px_60px_-40px_rgba(23,18,10,0.35)] sm:p-10 md:p-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center lg:gap-12">
           <SectionHeading align="left" id={headingId} eyebrow={eyebrow} title={title} description={description} />
 
-          <Reveal variant="up" delay={220} className="flex flex-col gap-3 md:border-l md:border-gold/20 md:pl-12">
-            <Button asChild size="lg" className="group w-full justify-center">
+          <Reveal variant="up" delay={220} className="flex flex-col gap-3 lg:border-l lg:border-gold/20 lg:pl-12">
+            <Button asChild size="lg" className="group w-full justify-center px-4">
               <Link
                 to={SCHEDULE_CONSULTATION_PATH}
                 onClick={() => trackConsultationIntent({ source, ctaText, destination: SCHEDULE_CONSULTATION_PATH })}
@@ -58,7 +58,7 @@ const ConsultationCtaBand: React.FC<ConsultationCtaBandProps> = ({
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="w-full justify-center">
+            <Button asChild size="lg" variant="outline" className="w-full justify-center px-4">
               <PhoneLink phoneNumber={PHONE_NUMBER_DISPLAY} analyticsSource={source}>
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 Call {PHONE_NUMBER_DISPLAY}

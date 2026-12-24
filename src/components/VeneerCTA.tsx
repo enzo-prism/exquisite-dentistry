@@ -22,7 +22,7 @@ const VeneerCTA: React.FC<VeneerCTAProps> = ({ variant = 'inline', className = '
             </p>
             <a
               href={veneerSiteUrl}
-              className="inline-flex items-center gap-2 text-gold hover:text-gold/80 transition-colors text-sm font-medium"
+              className="inline-flex min-h-6 items-center gap-2 text-gold-dark hover:text-ink transition-colors text-sm font-medium"
             >
               Learn about veneers
               <ExternalLink size={14} />
@@ -72,7 +72,7 @@ const VeneerCTA: React.FC<VeneerCTAProps> = ({ variant = 'inline', className = '
         <p className="text-gray-700 text-lg mb-8">
           Explore veneer options and before-and-after results.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center">
           <Button asChild size="lg" variant="default">
             <a href={veneerSiteUrl}>
               Learn about veneers

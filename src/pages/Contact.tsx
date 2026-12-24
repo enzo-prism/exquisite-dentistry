@@ -283,7 +283,7 @@ const BenefitsVerificationForm = () => {
             type="text"
             value={values.carrier}
             onChange={handleChange}
-            placeholder="For example, Guardian or MetLife"
+            placeholder="Guardian, MetLife…"
             autoComplete="organization"
             aria-invalid={Boolean(errors.carrier)}
             aria-describedby={errors.carrier ? 'benefits-carrier-error' : undefined}
@@ -302,9 +302,13 @@ const BenefitsVerificationForm = () => {
             type="text"
             value={values.planName}
             onChange={handleChange}
-            placeholder="Use the plan name only, not your member ID"
+            placeholder="PPO plan name"
+            aria-describedby="benefits-plan-name-hint"
             className={`${inputClassName} mt-2`}
           />
+          <p id="benefits-plan-name-hint" className="mt-2 text-sm text-gray-600">
+            Use the plan name only, not your member ID.
+          </p>
         </div>
       </div>
 
@@ -317,7 +321,7 @@ const BenefitsVerificationForm = () => {
         </p>
       </div>
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
         <Button type="submit" size="lg" disabled={status === 'submitting'} className="h-12 w-full px-8 text-[15px] font-semibold sm:w-auto">
           {status === 'submitting' ? 'Sending...' : 'Request Benefits Review'}
         </Button>
@@ -604,7 +608,7 @@ const Contact = () => {
           <div className="section-container">
             <Reveal
               variant="up"
-              className="grid overflow-hidden rounded-2xl border border-gold/15 bg-white shadow-[0_40px_90px_-50px_rgba(23,18,10,0.55)] lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]"
+              className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-2xl border border-gold/15 bg-white shadow-[0_40px_90px_-50px_rgba(23,18,10,0.55)] lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]"
             >
               {/* Contact Details */}
               <div className="border-b border-gold/15 bg-ivory/70 p-5 sm:p-8 lg:border-b-0 lg:border-r lg:p-10">
@@ -632,9 +636,10 @@ const Contact = () => {
                     <dd className="min-w-0 pt-1.5 sm:pt-2">
                       <a
                         href={`mailto:${EMAIL}`}
-                        className="group inline-flex min-h-6 max-w-full items-center text-[15px] font-medium text-ink transition-colors hover:text-gold-dark [overflow-wrap:anywhere]"
+                        className="group inline-flex min-h-6 max-w-full items-center text-[15px] font-medium text-ink transition-colors hover:text-gold-dark"
                       >
-                        <span className="link-sweep">{EMAIL}</span>
+                        {/* Wrap after the @ on narrow phones, never inside a word. */}
+                        <span className="link-sweep">{EMAIL.split('@')[0]}@<wbr />{EMAIL.split('@')[1]}</span>
                       </a>
                     </dd>
                   </div>

@@ -138,7 +138,7 @@ const LocationPageTemplate: React.FC<LocationPageTemplateProps> = ({ config }) =
               className="flex items-baseline justify-between gap-4 px-5 py-4 text-left sm:flex-col-reverse sm:items-center sm:justify-end sm:gap-2 sm:px-6 sm:py-7 sm:text-center"
             >
               <dt className="min-w-0 text-xs font-medium uppercase leading-5 tracking-[0.16em] text-white/65">{stat.label}</dt>
-              <dd className="shrink-0 text-xl font-semibold tracking-[-0.01em] text-champagne sm:text-3xl">{stat.value}</dd>
+              <dd className="shrink-0 text-xl font-semibold tracking-[-0.01em] text-champagne sm:text-2xl lg:text-3xl">{stat.value}</dd>
             </div>
           ))}
         </dl>

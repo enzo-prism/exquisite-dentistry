@@ -10,7 +10,7 @@ export default function TwoFrontVeneersContent() {
       <section className="bg-gradient-to-b from-gold/10 to-white py-12 md:py-20">
         <div className="section-container max-w-5xl">
           <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
-            <a href="/" className="underline">Home</a> / <a href="/veneers/" className="underline">Porcelain veneers</a> / Two front teeth cost
+            <a href="/" className="inline-block py-1 underline">Home</a> / <a href="/veneers/" className="inline-block py-1 underline">Porcelain veneers</a> / Two front teeth cost
           </nav>
           <p className="text-sm font-semibold uppercase tracking-widest text-secondary">Two-tooth veneer planning</p>
           <h1 className="mt-4 text-3xl font-bold leading-tight text-foreground md:text-5xl">{TWO_FRONT_VENEERS.h1}</h1>

@@ -66,7 +66,7 @@ const DoctorIntroSection: React.FC = () => {
             </div>
 
             {/* CTA Buttons - Mobile Optimized */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start">
               <Button 
                 asChild 
                 size="lg" 

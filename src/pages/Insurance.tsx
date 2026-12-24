@@ -88,7 +88,7 @@ const Insurance = () => {
           <div className="container mx-auto px-4">
             <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.28em] text-gold">
+                <p className="text-sm font-semibold uppercase tracking-[0.28em] text-champagne">
                   PPO Benefits + Flexible Financing
                 </p>
                 <h2
@@ -103,8 +103,8 @@ const Insurance = () => {
                   Cherry financing may help eligible patients with costs insurance does not cover.
                 </p>
               </div>
-              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-                <Button asChild size="lg" className="bg-gold text-black hover:bg-gold/90">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col">
+                <Button asChild size="lg" className="bg-gold hover:bg-gold/90">
                   <Link to={INSURANCE_PAGE_LINKS.contact}>Verify My Benefits</Link>
                 </Button>
                 <Button
@@ -132,7 +132,7 @@ const Insurance = () => {
               <p className="mt-4 text-lg leading-8 text-muted-foreground">
                 {INSURANCE_HERO_SUPPORT}
               </p>
-              <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+              <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
                 <Button asChild size="lg">
                   <Link to={INSURANCE_PAGE_LINKS.contact}>Verify My Benefits</Link>
                 </Button>
@@ -252,7 +252,7 @@ const Insurance = () => {
                 Send us your insurance information and our team will help verify your PPO benefits
                 before your visit.
               </p>
-              <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+              <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
                 <Button asChild size="lg">
                   <Link to={INSURANCE_PAGE_LINKS.contact}>Verify My Benefits</Link>
                 </Button>
@@ -392,7 +392,7 @@ const Insurance = () => {
                 your visit. If you already know you want to move forward, book a consultation and
                 we will map out insurance and payment options from there.
               </p>
-              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
                 <Button asChild size="lg">
                   <Link to={INSURANCE_PAGE_LINKS.contact}>Verify My Benefits</Link>
                 </Button>

@@ -163,7 +163,7 @@ const ShareYourStory = () => {
             {/* Written Testimonial Path */}
             <Card className="p-8 relative overflow-hidden group hover:shadow-xl transition-all duration-300">
               <div className="absolute top-4 right-4">
-                <Badge variant="secondary" className="bg-green-100 text-green-800">
+                <Badge variant="secondary" className="bg-gold/10 text-gold-dark">
                   Quick & Easy
                 </Badge>
               </div>

@@ -221,7 +221,7 @@ const SmileMakeoverLosAngeles = () => {
                     <OpenInMapsButton source="smile_makeover_office_card" />
                     <p className="text-sm text-muted-foreground">
                       Prefer a call?{" "}
-                      <a className="text-secondary underline-offset-4 hover:underline" href={`tel:${PHONE_NUMBER_E164}`}>
+                      <a className="text-secondary underline-offset-4 hover:underline inline-block py-0.5" href={`tel:${PHONE_NUMBER_E164}`}>
                         {PHONE_NUMBER_DISPLAY}
                       </a>
                       {" · "}
@@ -248,7 +248,7 @@ const SmileMakeoverLosAngeles = () => {
                       </Link>
                       .
                     </p>
-                    <div className="flex flex-col gap-3 sm:flex-row">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                       <Button asChild>
                         <Link to={SCHEDULE_CONSULTATION_PATH}>Schedule Consultation</Link>
                       </Button>
@@ -361,7 +361,7 @@ const SmileMakeoverLosAngeles = () => {
                       <Phone className="mt-1 h-5 w-5 text-secondary" />
                       <div>
                         <p className="font-semibold text-foreground">Phone</p>
-                        <a className="text-muted-foreground underline-offset-4 hover:underline" href={`tel:${PHONE_NUMBER_E164}`}>
+                        <a className="text-muted-foreground underline-offset-4 hover:underline inline-block py-0.5" href={`tel:${PHONE_NUMBER_E164}`}>
                           {PHONE_NUMBER_DISPLAY}
                         </a>
                       </div>
@@ -481,7 +481,7 @@ const SmileMakeoverLosAngeles = () => {
               <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
                 Book a consultation to review your goals, timeline, and best options. We’ll map the most predictable sequence for a natural-looking result.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center">
                 <Button size="lg" asChild>
                   <Link to={SCHEDULE_CONSULTATION_PATH}>Schedule Consultation</Link>
                 </Button>

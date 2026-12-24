@@ -360,7 +360,7 @@ const SingleToothVeneersBlog = () => {
               If you have a single tooth that's affecting your confidence, a custom veneer might be
               a good fit. Schedule a consultation with Dr. Alexie Aguil to explore your options.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center">
               <Button asChild variant="default" size="lg" className="text-lg px-8 py-4">
                 <Link to={SCHEDULE_CONSULTATION_PATH} className="flex items-center justify-center">
                   Schedule Consultation

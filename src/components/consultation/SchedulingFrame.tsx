@@ -49,7 +49,7 @@ const SchedulingFrame: React.FC = () => {
       <div className="flex min-h-12 items-center justify-between gap-3 border-b border-gold/10 bg-ivory/70 px-4 py-2 sm:px-5">
         <span className="flex min-w-0 items-center gap-2 text-sm font-medium text-ink">
           <CalendarDays className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-          <span className="hidden truncate sm:inline">Online scheduling</span>
+          <span className="hidden truncate sm:inline lg:hidden xl:inline">Online scheduling</span>
         </span>
         <a
           href={SCHEDULING_URL}

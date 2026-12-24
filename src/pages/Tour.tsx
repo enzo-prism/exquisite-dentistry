@@ -82,14 +82,14 @@ const Tour = () => {
           </p>
           <Link
             to="/testimonials/"
-            className="inline-flex justify-center text-xs uppercase tracking-[0.35em] text-white/70 hover:text-white transition"
+            className="inline-flex min-h-11 items-center justify-center text-xs uppercase tracking-[0.35em] text-white/70 hover:text-white transition"
           >
             Read patient experiences
           </Link>
           <div>
             <Link
               to="/schedule-consultation/"
-              className="inline-flex min-h-11 items-center justify-center rounded-sm bg-gold px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-gold/90"
+              className="inline-flex min-h-11 items-center justify-center rounded-sm bg-gold px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-gold/90"
             >
               Schedule Consultation
             </Link>

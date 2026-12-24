@@ -111,13 +111,13 @@ const TransformationStoriesPage: React.FC = () => {
           </div>
           
           {/* Bottom CTA */}
-          <div className="text-center bg-muted rounded-lg p-8">
+          <div className="rounded-2xl border border-gold/15 bg-ivory p-8 text-center">
             <h3 className="text-2xl font-semibold mb-4">Ready to Start Your Own Transformation?</h3>
             <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
               Whether you want a straighter look, a confidence boost, or a complete smile refresh, 
               we'll meet you where you are and guide you step-by-step.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center">
               <Button asChild size="lg" variant="default">
                 <Link to={SCHEDULE_CONSULTATION_PATH}>Schedule Consultation</Link>
               </Button>

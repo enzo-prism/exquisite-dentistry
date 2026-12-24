@@ -715,7 +715,7 @@ const Services = () => {
                 {
                   title: "Porcelain Veneers",
                   href: "/veneers",
-                  description: "Perfect teeth in just visits",
+                  description: "Improve your smile in just a few visits",
                   type: "service",
                   featured: true
                 },

@@ -1,7 +1,7 @@
 
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Star, Heart, Check } from 'lucide-react';
+import { Calendar, Star, Heart, Check, Users, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import VideoHero from '@/components/VideoHero';
 import PageSEO from '@/components/seo/PageSEO';
@@ -207,64 +207,64 @@ const Wedding = () => {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <div className="flex flex-col md:flex-row gap-6 bg-white p-6 rounded-sm shadow-sm">
-                <div className="md:w-1/3">
-                  <div className="w-full h-full min-h-[200px] rounded-sm bg-gradient-to-br from-[#9A8360] via-black/10 to-black/5" />
-                </div>
-                <div className="md:w-2/3">
+              <div className="flex flex-col gap-5 rounded-2xl border border-gold/15 bg-white p-6 shadow-[0_24px_60px_-40px_rgba(23,18,10,0.35)] sm:flex-row md:p-8">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/25 bg-ivory text-gold">
+                  <Heart className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="flex min-w-0 flex-1 flex-col">
                   <h3 className="text-xl font-medium mb-3">Bridal Radiance Package</h3>
                   <p className="text-black-light mb-4">
                     A comprehensive package designed specifically for brides, including professional whitening, cosmetic bonding, and a full smile analysis to plan the look you want for your wedding day.
                   </p>
-                  <div className="flex items-center text-sm text-black-light mt-auto">
+                  <div className="mt-auto text-sm text-black-light">
                     <span className="font-medium mr-2">Timeline:</span>
                     <span>2 to 3 appointments over 4 to 6 weeks</span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-col md:flex-row gap-6 bg-white p-6 rounded-sm shadow-sm">
-                <div className="md:w-1/3">
-                  <div className="w-full h-full min-h-[200px] rounded-sm bg-gradient-to-br from-black/10 via-[#9A8360] to-black/5" />
-                </div>
-                <div className="md:w-2/3">
+              <div className="flex flex-col gap-5 rounded-2xl border border-gold/15 bg-white p-6 shadow-[0_24px_60px_-40px_rgba(23,18,10,0.35)] sm:flex-row md:p-8">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/25 bg-ivory text-gold">
+                  <Star className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="flex min-w-0 flex-1 flex-col">
                   <h3 className="text-xl font-medium mb-3">Groom's Confidence Package</h3>
                   <p className="text-black-light mb-4">
                     Tailored for grooms who want to look their best, this package includes professional whitening, dental cleaning, and minor cosmetic enhancements for a naturally handsome smile.
                   </p>
-                  <div className="flex items-center text-sm text-black-light mt-auto">
+                  <div className="mt-auto text-sm text-black-light">
                     <span className="font-medium mr-2">Timeline:</span>
                     <span>1 to 2 appointments over 2 to 3 weeks</span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-col md:flex-row gap-6 bg-white p-6 rounded-sm shadow-sm">
-                <div className="md:w-1/3">
-                  <div className="w-full h-full min-h-[200px] rounded-sm bg-gradient-to-br from-[#9A8360] to-black/10" />
-                </div>
-                <div className="md:w-2/3">
+              <div className="flex flex-col gap-5 rounded-2xl border border-gold/15 bg-white p-6 shadow-[0_24px_60px_-40px_rgba(23,18,10,0.35)] sm:flex-row md:p-8">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/25 bg-ivory text-gold">
+                  <Users className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="flex min-w-0 flex-1 flex-col">
                   <h3 className="text-xl font-medium mb-3">Wedding Party Glow Package</h3>
                   <p className="text-black-light mb-4">
                     Group rates for bridesmaids, groomsmen, and family members, with professional cleaning and whitening for the whole wedding party.
                   </p>
-                  <div className="flex items-center text-sm text-black-light mt-auto">
+                  <div className="mt-auto text-sm text-black-light">
                     <span className="font-medium mr-2">Timeline:</span>
                     <span>Single appointment, 90 minutes per person</span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-col md:flex-row gap-6 bg-white p-6 rounded-sm shadow-sm">
-                <div className="md:w-1/3">
-                  <div className="w-full h-full min-h-[200px] rounded-sm bg-gradient-to-br from-black/5 via-[#9A8360] to-black/10" />
-                </div>
-                <div className="md:w-2/3">
+              <div className="flex flex-col gap-5 rounded-2xl border border-gold/15 bg-white p-6 shadow-[0_24px_60px_-40px_rgba(23,18,10,0.35)] sm:flex-row md:p-8">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/25 bg-ivory text-gold">
+                  <Clock className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="flex min-w-0 flex-1 flex-col">
                   <h3 className="text-xl font-medium mb-3">Last-Minute Touch-Up</h3>
                   <p className="text-black-light mb-4">
                     Perfect for those final weeks before the wedding. Quick whitening treatments and cosmetic touch-ups to brighten your smile for the big day.
                   </p>
-                  <div className="flex items-center text-sm text-black-light mt-auto">
+                  <div className="mt-auto text-sm text-black-light">
                     <span className="font-medium mr-2">Timeline:</span>
                     <span>Same-day treatment, 60 to 90 minutes</span>
                   </div>

@@ -70,7 +70,7 @@ const FirstVisitSteps: React.FC = () => {
         </div>
 
         <Reveal variant="up" delay={200} className="mt-14 flex flex-col items-center gap-5 md:mt-20">
-          <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+          <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             <Button asChild size="lg" className="group h-12 px-8 text-[15px] font-semibold">
               <Link
                 to={SCHEDULE_CONSULTATION_PATH}

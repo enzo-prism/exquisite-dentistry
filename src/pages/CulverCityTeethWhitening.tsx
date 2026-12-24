@@ -155,7 +155,7 @@ const CulverCityTeethWhitening = () => {
                     <OpenInMapsButton source="culver_city_office_card" />
                     <p className="text-sm text-muted-foreground">
                       Prefer a call?{" "}
-                      <a className="text-secondary underline-offset-4 hover:underline" href={`tel:${PHONE_NUMBER_E164}`}>
+                      <a className="text-secondary underline-offset-4 hover:underline inline-block py-0.5" href={`tel:${PHONE_NUMBER_E164}`}>
                         {PHONE_NUMBER_DISPLAY}
                       </a>
                       {" · "}
@@ -176,7 +176,7 @@ const CulverCityTeethWhitening = () => {
                       Most in-office whitening appointments take about 60 to 90 minutes. If you’re coming from Culver City,
                       we can recommend appointment timing that fits your schedule.
                     </p>
-                    <div className="flex flex-col gap-3 sm:flex-row">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                       <Button asChild>
                         <Link to={SCHEDULE_CONSULTATION_PATH}>Schedule Consultation</Link>
                       </Button>
@@ -277,7 +277,7 @@ const CulverCityTeethWhitening = () => {
                       If you’re prone to sensitivity, custom take-home trays let you brighten gradually while controlling the pace.
                       We’ll recommend the option that matches your comfort threshold and timeline.
                     </p>
-                    <div className="flex flex-col gap-3 sm:flex-row">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                       <Button variant="outline" asChild>
                         <Link to="/teeth-whitening/">Compare programs</Link>
                       </Button>
@@ -309,7 +309,7 @@ const CulverCityTeethWhitening = () => {
                     <li>Set a realistic target shade for natural teeth</li>
                     <li>Discuss sequencing if replacements are needed for a match</li>
                   </ul>
-                  <div className="flex flex-col gap-3 sm:flex-row">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <Button variant="outline" asChild>
                       <Link to="/veneers/">Explore veneers</Link>
                     </Button>
@@ -376,7 +376,7 @@ const CulverCityTeethWhitening = () => {
                       Validated parking is available in our building, and ride-share drop-offs are easy. If you’re unsure what to book, start with a consult. We’ll
                       confirm the best approach for enamel and restorations.
                     </p>
-                    <div className="flex flex-col gap-3 sm:flex-row">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                       <Button asChild>
                         <Link to={SCHEDULE_CONSULTATION_PATH}>Schedule Consultation</Link>
                       </Button>
@@ -438,7 +438,7 @@ const CulverCityTeethWhitening = () => {
                         <p className="font-semibold text-foreground">Phone</p>
                         <a
                           href={`tel:${PHONE_NUMBER_E164}`}
-                          className="text-muted-foreground underline-offset-4 hover:underline"
+                          className="inline-block py-0.5 text-muted-foreground underline-offset-4 hover:underline"
                         >
                           {PHONE_NUMBER_DISPLAY}
                         </a>
@@ -459,7 +459,7 @@ const CulverCityTeethWhitening = () => {
                     </div>
                   </div>
 
-                  <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                     <Button variant="outline" asChild>
                       <a href={GOOGLE_MAPS_SHORT_URL} target="_blank" rel="noopener noreferrer">
                         Get directions

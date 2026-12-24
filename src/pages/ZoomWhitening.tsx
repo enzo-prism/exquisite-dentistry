@@ -216,7 +216,7 @@ const ZoomWhitening = () => {
                     <OpenInMapsButton source="zoom_whitening_office_card" />
 	                    <p className="text-sm text-muted-foreground">
 	                      Call{' '}
-	                      <a className="text-secondary underline-offset-4 hover:underline" href={`tel:${PHONE_NUMBER_E164}`}>
+	                      <a className="text-secondary underline-offset-4 hover:underline inline-block py-0.5" href={`tel:${PHONE_NUMBER_E164}`}>
 	                        {PHONE_NUMBER_DISPLAY}
 	                      </a>{' '}
 	                      ·{' '}
@@ -392,7 +392,7 @@ const ZoomWhitening = () => {
 		                      If sensitivity is a big concern, we can recommend a slower plan with custom take-home trays or a hybrid approach.
 		                      The goal is a bright, natural shade that still feels comfortable day to day.
 		                    </p>
-		                    <div className="flex flex-col gap-3 sm:flex-row">
+		                    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
 		                      <Button variant="outline" asChild>
 		                        <Link to="/teeth-whitening/">Compare whitening options</Link>
 		                      </Button>
@@ -426,7 +426,7 @@ const ZoomWhitening = () => {
 		                    <li>Existing veneers, crowns, or bonding may require shade matching to keep results consistent</li>
 		                    <li>Maintenance items (touch-up gel or trays) can extend longevity for coffee/tea/wine habits</li>
 		                  </ul>
-		                  <div className="flex flex-col gap-3 sm:flex-row">
+		                  <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
 		                    <Button asChild>
 		                      <Link to={SCHEDULE_CONSULTATION_PATH}>Schedule Consultation</Link>
 		                    </Button>
@@ -516,7 +516,7 @@ const ZoomWhitening = () => {
 		                        <p className="font-semibold text-foreground">Phone</p>
 		                        <a
 		                          href={`tel:${PHONE_NUMBER_E164}`}
-		                          className="text-muted-foreground underline-offset-4 hover:underline"
+		                          className="inline-block py-0.5 text-muted-foreground underline-offset-4 hover:underline"
 		                        >
 		                          {PHONE_NUMBER_DISPLAY}
 		                        </a>
@@ -537,7 +537,7 @@ const ZoomWhitening = () => {
 		                    </div>
 		                  </div>
 
-		                  <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+		                  <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
 		                    <Button variant="outline" asChild>
 		                      <a href={GOOGLE_MAPS_SHORT_URL} target="_blank" rel="noopener noreferrer">
 		                        Get directions
@@ -627,7 +627,7 @@ const ZoomWhitening = () => {
                 Schedule your Zoom whitening appointment, and we’ll plan the session
                 around your shade goals and comfort.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center">
                 <Button 
                   variant="default" 
                   size="lg"
