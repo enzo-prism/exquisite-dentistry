@@ -48,7 +48,7 @@ const VeneersBeforeAfterContent = () => {
                 text: 'Look for translucency, smooth smile arcs, and gum harmony, the subtle cues of premium veneers.'
               }
             ].map(item => (
-              <div key={item.title} className="bg-slate-50 border border-slate-100 rounded-xl p-6 h-full shadow-sm">
+              <div key={item.title} className="bg-gray-50 border border-gray-100 rounded-xl p-6 h-full shadow-sm">
                 <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
                 <p className="text-gray-600">{item.text}</p>
               </div>
@@ -79,7 +79,7 @@ const VeneersBeforeAfterContent = () => {
         </div>
       </section>
 
-      <section className="bg-slate-50 py-14 md:py-20">
+      <section className="bg-gray-50 py-14 md:py-20">
         <div className={`${wideContainer}`}>
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-10">
             <div>
@@ -147,7 +147,7 @@ const VeneersBeforeAfterContent = () => {
                 text: 'Line angles, edge definition, texture, and translucency are refined so veneers mirror enamel.'
               }
             ].map(item => (
-              <div key={item.title} className="bg-white shadow-sm border border-slate-100 rounded-xl p-6 h-full">
+              <div key={item.title} className="bg-white shadow-sm border border-gray-100 rounded-xl p-6 h-full">
                 <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
                 <p className="text-gray-600">{item.text}</p>
               </div>
@@ -191,7 +191,7 @@ const VeneersBeforeAfterContent = () => {
                 a: 'No. Most patients request subtle, camera-ready upgrades that feel authentic, not flashy.'
               }
             ].map(item => (
-              <div key={item.q} className="border border-slate-200 rounded-lg p-4">
+              <div key={item.q} className="border border-gray-200 rounded-lg p-4">
                 <p className="font-semibold text-gray-900">{item.q}</p>
                 <p className="text-gray-600 mt-2">{item.a}</p>
               </div>
