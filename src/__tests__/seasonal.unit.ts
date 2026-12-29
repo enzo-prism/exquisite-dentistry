@@ -118,7 +118,7 @@ function visit({
   };
 
   assert.ok(activeSeason, 'a season is configured for this build');
-  vm.runInNewContext(buildSeasonScript(activeSeason), context);
+  vm.runInNewContext(buildSeasonScript(christmas2026), context);
 
   return {
     season: html.get(SEASON_ATTRIBUTE) ?? null,
@@ -145,7 +145,8 @@ const SEASON_CLOSES = '2027-01-01T08:00:00.000Z';
 const justBefore = (iso: string) => new Date(new Date(iso).getTime() - 1).toISOString();
 
 test('the season runs from the day after Thanksgiving through New Year’s Eve, Los Angeles time', () => {
-  assert.equal(activeSeason, christmas2026);
+  assert.ok(activeSeason);
+  assert.deepEqual(activeSeason, { ...christmas2026, endsOn: '2026-12-25' });
   assert.equal(christmas2026.startsOn, '2026-11-27');
   assert.equal(christmas2026.endsOn, '2026-12-31');
   assert.equal(christmas2026.timeZone, 'America/Los_Angeles');

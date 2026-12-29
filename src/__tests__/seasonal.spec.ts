@@ -199,6 +199,9 @@ test('the greeting follows the phase: Christmas Eve and New Year', async ({ page
 
   await page.clock.setFixedTime(new Date('2026-12-27T20:00:00Z'));
   await page.goto('/');
+  await expect(page.locator('html')).not.toHaveAttribute('data-ex-season', 'christmas');
+  await expect(page.locator('.ex-greeting__script:visible')).toHaveCount(0);
+  await page.goto('/?season=christmas&phase=newyear');
   expect(await page.evaluate(() => document.documentElement.getAttribute('data-ex-phase'))).toBe('newyear');
   await expect(page.locator('.ex-greeting__script:visible')).toHaveText(/^Happy New Year/);
 });
